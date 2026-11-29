@@ -134,6 +134,7 @@
     var h = location.hash.slice(1);
     if (h.indexOf("muokkaa-") === 0) { muokkausNakyma(h.slice(8)); return; }
     listaNakyma();
+    if (window.VTSome) window.VTSome.piirra(app);
   }
   function yla(oikea) {
     return '<div class="h-yla"><span class="h-yla__nimi">viinitasting</span><div class="h-rivi">' + oikea + "</div></div>";
@@ -403,7 +404,8 @@
         }).join("") + "</div>";
     });
     return h + '<button class="vt-painike vt-painike--pieni vt-painike--toissijainen" data-act="kooste-kopioi" data-id="' + esc(t.id) + '">Kopioi tekstinä</button>' +
-      '<p class="h-ohje" style="margin-top:var(--vali-2)">Hyvä pohja Instagram-postaukseen tai asiakkaalle lähetettävään kiitosviestiin.</p></section>';
+      '<p class="h-ohje" style="margin-top:var(--vali-2)">Hyvä pohja Instagram-postaukseen tai asiakkaalle lähetettävään kiitosviestiin.</p>' +
+      (window.VTSome ? window.VTSome.html(t, K) : "") + "</section>";
   }
 
   /* ---------- Muokkaus ---------- */
@@ -692,6 +694,8 @@
         var teksti = koosteTeksti(kt, kooste(kt, koosteet[kt.id] || {}));
         (navigator.clipboard ? navigator.clipboard.writeText(teksti) : Promise.reject()).then(function () { ilmoita("Yhteenveto kopioitu"); }, function () { ilmoita("Kopiointi ei onnistunut"); });
         break;
+      case "some-tallenna": if (window.VTSome) window.VTSome.tallenna(t.dataset.id, t.dataset.k, ilmoita); break;
+      case "some-kopioi": if (window.VTSome) window.VTSome.kopioi(t.dataset.id, ilmoita); break;
       case "esikatsele":
         try { localStorage.setItem("vt-esikatselu", JSON.stringify(muok)); } catch (err) { ilmoita("Esikatselu ei onnistunut."); return; }
         window.open("/?esikatselu=" + encodeURIComponent(muokId), "_blank");
