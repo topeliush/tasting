@@ -1,0 +1,150 @@
+{
+ "nimi": "Illan viinit",
+ "kuvaus": "Viisi viiniä Alsacesta, Saksasta, Piemontesta ja Kataloniasta. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "juontaja": "Topias Haavisto",
+ "kaytaPaljastussanaa": false,
+ "varausLinkki": "https://viinitasting.com",
+ "varausTeksti": "Tuon tastingin teille, te valitsette porukan.",
+ "googleArvioLinkki": "https://g.page/r/Ccf877ZSMJM8ECE/review",
+ "lahjakortti": {
+  "kaytossa": true,
+  "arvo": 40,
+  "tunnus": "0312",
+  "voimassaKk": 12,
+  "myontaja": "Il Top Oy"
+ },
+ "aromit": [
+  "Sitrus",
+  "Vihreä omena",
+  "Päärynä",
+  "Persikka ja aprikoosi",
+  "Trooppiset hedelmät",
+  "Hunaja",
+  "Kirsikka",
+  "Vadelma ja mansikka",
+  "Pippuri ja mausteet",
+  "Vanilja ja tammi",
+  "Paahtoleipä ja brioche",
+  "Maa ja sieni"
+ ],
+ "lopuksi": [
+  {
+   "id": "paras",
+   "kysymys": "Mikä viidestä oli paras?"
+  },
+  {
+   "id": "hintalaatu",
+   "kysymys": "Mikä oli illan hinta–laatuvoittaja?",
+   "fakta": {
+    "viini": "Hinnat Alkossa: Bischel Spätburgunder 15,48 €, Kripta Franc 17,98 €, Hörner Chardonnay 18,99 €, Baumann-Zirgel Pinot Gris 19,93 € ja Borgogno Barbera 19,99 €."
+   }
+  },
+  {
+   "id": "juhlapoyta",
+   "kysymys": "Minkä viinin ottaisit mukaan juhlapöytään?",
+   "fakta": {
+    "viini": "Pinot Gris sopii linnulle ja kermaisille kastikkeille, Spätburgunder kinkulle ja kalkkunalle, Barbera rasvaisemmalle lihalle ja kuohuviini alkupaloille."
+   }
+  }
+ ],
+ "pvm": "2026-12-03",
+ "asiakas": "",
+ "sokkotasting": false,
+ "viinit": [
+  {
+   "nimi": "Baumann-Zirgel Pinot Gris 2024",
+   "lyhyt": "Baumann-Zirgel Pinot Gris",
+   "tyyppi": "valkoinen",
+   "tyyppiNimi": "Pinot Gris",
+   "tuottaja": "Domaine Baumann-Zirgel",
+   "alue": "Alsace, Mittelwihr",
+   "maa": "Ranska",
+   "rypaleet": "Pinot Gris",
+   "tarina": "Baumann-Zirgel on Benjamin ja Valérie Zirgelin perhetila Mittelwihrin kylässä Alsacessa. He jatkoivat tilaa vuonna 2003 ja siirtyivät luomuun: luomusertifikaatti tuli 2016 ja biodynaaminen 2020. Mittelwihrin lempinimi on Midi de l'Alsace eli Alsacen etelä, koska kylän lämpimillä rinteillä kasvaa jopa mantelipuita. Pinot Gris on Pinot Noirin värimuunnos. Alsacessa sitä kutsuttiin pitkään nimellä Tokay, kunnes nimi kiellettiin unkarilaisen Tokajin vuoksi.",
+   "maistele": "Päärynä, keltainen omena ja ripaus hunajaa. Pinot Gris on Alsacen täyteläisimpiä valkoisia: suutuntuma on pyöreä ja hieman öljyinen.",
+   "ruoaksi": "Lintu, porsas, kermaiset kastikkeet, sienet",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 1+2: kaksi Burgundin sukulaista. Pinot Gris on Pinot Noirin värimuunnos, Chardonnay taas Pinot Noirin jälkeläinen. Tokay-nimi poistui Alsacen etiketeistä 2007. Mittelwihrin mantelipuista kerrotaan tarinaa, että siemenet jäivät Kaarle Suuren armeijalta (legenda). Alsacen Pinot Gris jättää usein hieman jäännössokeria: kysy, tuntuuko tämä makealta vai vain pyöreältä. Alkoholittomien lasi 1 on myös valkoinen (Leitz Riesling).",
+   "kuvat": [
+    "/kuvat/viinit-0312/kartta-1-alsace.jpg"
+   ]
+  },
+  {
+   "nimi": "Hörner Chardonnay Widder 2024",
+   "lyhyt": "Hörner Chardonnay",
+   "tyyppi": "valkoinen",
+   "tyyppiNimi": "Chardonnay",
+   "tuottaja": "Weingut Hörner (Hainbachhof)",
+   "alue": "Pfalz, Hochstadt",
+   "maa": "Saksa",
+   "rypaleet": "Chardonnay",
+   "tarina": "Hörnerin perhe on viljellyt viiniä Etelä-Pfalzissa sukupolvien ajan, mutta omia pulloja se on tehnyt vasta noin 30 vuotta. Tilan noin 30 hehtaaria kasvaa syvällä lössimaalla Hochstadtissa. Hörner tarkoittaa saksaksi sarvia, ja viinisarjat on nimetty sarvipäisten eläinten mukaan: Stier (sonni), Steinbock (kauris) ja Widder (pässi). Widder on sarjoista ylin: rypäleet tulevat valituilta tarhoilta ja viini kypsyy tammessa pitkään hiivasakan päällä.",
+   "maistele": "Persikka, ananas ja keltainen hedelmä, taustalla hento tammi ja pähkinä. Raikas happo pitää kypsän hedelmän ryhdissä.",
+   "ruoaksi": "Kana, kala voikastikkeella, juustot, savustettu lohi",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Chardonnay on Saksassa vielä harvinainen, mutta Pfalz on maan lämpimimpiä alueita. Vertaa lasiin 1: kumpi on täyteläisempi, kumpi raikkaampi? Sarvihuumori toimii: Hörner = sarvet. Sakan päällä kypsyminen palaa lasissa 5, jossa kuohuviini on ollut hiivan kanssa pullossa noin kolme vuotta.",
+   "kuvat": [
+    "/kuvat/viinit-0312/kartta-2-pfalz.jpg"
+   ]
+  },
+  {
+   "nimi": "Weingut Bischel Spätburgunder 2024",
+   "lyhyt": "Bischel Spätburgunder",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Spätburgunder",
+   "tuottaja": "Weingut Bischel",
+   "alue": "Rheinhessen, Appenheim",
+   "maa": "Saksa",
+   "rypaleet": "Pinot Noir (Spätburgunder)",
+   "tarina": "Rheinhessen on Saksan suurin viinialue, ja Bischel kuuluu sen nousseisiin tähtiin. Tilaa johtavat veljekset Christian ja Matthias Runkel, suvun viides sukupolvi. Tila kantaa sen 1960-luvulla perustaneen Karl-Heinz Bischelin nimeä, vaikka veljesten sukunimi on Runkel. Vuonna 2019 tila hyväksyttiin Saksan arvostettuun huipputilojen VDP-yhdistykseen. Viljely on ollut luomua vuodesta 2012. Spätburgunder on Pinot Noirin saksalainen nimi.",
+   "maistele": "Kirsikka, vadelma ja punaherukka, hento mausteisuus ja maanläheisyys. Kevyt runko, pehmeät tanniinit ja raikas happo.",
+   "ruoaksi": "Kinkku, kalkkuna, ankka, sieniruoat, lohi",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 3+4: kaksi raikasta punaviiniä, joissa on vähän tanniinia ja paljon happoa, mutta eri hedelmä. Hinnan perusteella tämä on tilan perustason Spätburgunder (VDP.Gutswein), ja se on illan edullisin pullo. Alkoholittomien lasi 3 on myös Pinot Noir (Divin): sama rypäle, alkoholilla ja ilman.",
+   "kuvat": [
+    "/kuvat/viinit-0312/kartta-3-rheinhessen.jpg"
+   ]
+  },
+  {
+   "nimi": "Borgogno Barbera d'Alba 2024",
+   "lyhyt": "Borgogno Barbera",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Barbera",
+   "tuottaja": "Giacomo Borgogno & Figli",
+   "alue": "Barbera d'Alba, Piemonte",
+   "maa": "Italia",
+   "rypaleet": "Barbera",
+   "tarina": "Borgogno perustettiin Barolon kylään vuonna 1761, ja se on yksi Piemonten vanhimmista viinitaloista. Kun Italia yhdistyi vuonna 1861, juhlapöydässä tarjottiin Borgognon Baroloa. Vuonna 2008 talon osti Eataly-ruokatavaratalojen perustaja Oscar Farinetti, ja nykyään viinit tekee hänen poikansa Andrea. Barbera kasvaa Madonna di Comossa Alban lähellä noin 400 metrin korkeudessa. Viini käy omilla hiivoillaan betonialtaissa ja kypsyy muutaman kuukauden isossa tammitynnyrissä.",
+   "maistele": "Kirsikka, luumu ja vadelma, ripaus mausteita. Barberan tunnistaa korkeasta haposta ja pehmeistä tanniineista: mehukas ja ruokaisa.",
+   "ruoaksi": "Pasta lihakastikkeella, makkarat, pizza, kypsät juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Vertaa lasiin 3: molemmissa on vähän tanniinia ja paljon happoa, mutta Barbera on tummempi ja täyteläisempi. Nimikoukku: Borgogno muistuttaa ranskan sanaa Bourgogne. Yhden lähteen (blogi) mukaan ranskalaiset veivät nimestä oikeuteen 1955. Tieto ei ole varmistettu, joten kerro se kuulopuheena. Alkoholittomien lasi 4 on kuohuva tee, jossa Darjeeling kuivaa suuta kuin tanniini.",
+   "kuvat": [
+    "/kuvat/viinit-0312/kartta-4-alba.jpg"
+   ]
+  },
+  {
+   "nimi": "Celler Kripta Franc Reserva Corpinnat Brut 2021",
+   "lyhyt": "Kripta Franc",
+   "tyyppi": "kuohu",
+   "tyyppiNimi": "Corpinnat",
+   "tuottaja": "Celler Kripta (ent. Agustí Torelló Mata)",
+   "alue": "Corpinnat, Penedès, Katalonia",
+   "maa": "Espanja",
+   "rypaleet": "Macabeo, Parellada, Xarel·lo",
+   "tarina": "Celler Kripta on Torellón perheen kuohuviinitalo Sant Sadurní d'Anoiassa, Cavan pääkaupungissa. Talo tunnettiin pitkään nimellä Agustí Torelló Mata. Vuonna 2025 se jätti Cava-alkuperänimityksen ja liittyi Corpinnatiin, jonka säännöt ovat tiukemmat: rypäleet ovat luomua ja käsin poimittuja, ja viini tehdään kokonaan omalla tilalla. Franc on talon perusviini, ja sekin on kypsynyt pullossa hiivasakan päällä noin kolme vuotta. Rypäleet ovat Katalonian omia lajikkeita.",
+   "maistele": "Vihreä omena, sitrus ja päärynä, taustalla paahtoleipä ja manteli. Kuiva ja raikas, kupla on hieno.",
+   "ruoaksi": "Alkupalat, äyriäiset, friteeratut ruoat, miedot juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Illan päätösmalja. Vertaa lasiin 2: molemmat ovat kypsyneet hiivasakan päällä, Chardonnay tynnyrissä ja Kripta pullossa. Pullokäyminen tuo leipäisyyttä. Talon kuuluisin viini on Kripta amforan muotoisessa pullossa, jota ei voi laskea pystyyn. Alkoholittomien lasi 5 on myös kuohuva (Dr. Lo), joten maljan voi nostaa yhdessä.",
+   "kuvat": [
+    "/kuvat/viinit-0312/kartta-5-penedes.jpg"
+   ]
+  }
+ ]
+}

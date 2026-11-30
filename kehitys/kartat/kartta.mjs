@@ -20,6 +20,24 @@ const ITALIA = {
   meret: [["Adrianmeri", 16.0, 42.7], ["Tyrrhenanmeri", 12.2, 39.6], ["Välimeri", 17.9, 37.0]]
 };
 
+const SAKSA = {
+  maa: "Germany", alue: [[2.6, 46.9], [18.2, 55.4]],
+  kaupungit: [["Berliini", 13.405, 52.52, "o", true], ["Hampuri", 9.99, 53.55, "o"], ["München", 11.58, 48.14, "o"],
+    ["Köln", 6.96, 50.94, "o"], ["Frankfurt", 8.68, 50.11, "o"]],
+  joet: [["Rein", [[7.59, 47.58], [7.58, 48.0], [7.8, 48.6], [8.2, 49.0], [8.47, 49.49], [8.3, 49.98], [7.9, 49.97], [7.6, 50.36], [7.1, 50.73], [6.96, 50.94], [6.77, 51.23], [6.6, 51.6], [6.15, 51.85], [5.9, 51.9]], [6.45, 51.4]]],
+  maat: [["RANSKA", 4.4, 48.2], ["BELGIA", 4.6, 50.6], ["ALANKOMAAT", 5.4, 52.7], ["TANSKA", 9.6, 55.9], ["PUOLA", 17.2, 52.3], ["TŠEKKI", 15.4, 49.8], ["ITÄVALTA", 14.2, 47.55], ["SVEITSI", 8.2, 47.0]],
+  meret: [["Pohjanmeri", 6.0, 54.6], ["Itämeri", 14.2, 54.9]]
+};
+
+const RANSKA = {
+  maa: "France", alue: [[-5.3, 41.3], [9.9, 51.15]],
+  kaupungit: [["Pariisi", 2.352, 48.857, "o", true], ["Strasbourg", 7.75, 48.58, "o"], ["Lyon", 4.84, 45.76, "o"],
+    ["Bordeaux", -0.58, 44.84, "o"], ["Marseille", 5.37, 43.3, "o"], ["Nantes", -1.55, 47.22, "a"]],
+  joet: [["Loire", [[4.05, 45.2], [4.07, 46.04], [3.45, 46.6], [3.16, 46.99], [2.85, 47.4], [2.4, 47.8], [1.91, 47.9], [1.33, 47.59], [0.69, 47.39], [0.1, 47.3], [-0.55, 47.38], [-1.0, 47.33], [-1.55, 47.21], [-2.15, 47.28]], [2.35, 47.25]]],
+  maat: [["SAKSA", 8.9, 50.2], ["BELGIA", 4.4, 50.45], ["SVEITSI", 8.25, 46.85], ["ITALIA", 8.9, 45.0], ["ESPANJA", -2.2, 42.25]],
+  meret: [["Atlantti", -3.9, 45.4], ["Englannin kanaali", -2.4, 49.95], ["Välimeri", 4.9, 42.55]]
+};
+
 const KARTAT = [
   { tiedosto: "kartta-1-ahr", nimi: "Ahr", lon: 7.0, lat: 50.53, pill: [-62, 24],
     maa: "Germany", alue: [[2.6, 46.9], [18.2, 55.4]],
@@ -39,7 +57,17 @@ const KARTAT = [
     kaupungit: ITALIA.kaupungit.map((k) => k[0] === "Genova" ? ["Genova", 8.93, 44.41, "o"] : k) },
   { tiedosto: "kartta-5-nizza", nimi: "Nizza", lon: 8.36, lat: 44.77, pill: [-20, 34], ...ITALIA,
     kaupungit: ITALIA.kaupungit.map((k) => k[0] === "Genova" ? ["Genova", 8.93, 44.41, "o"] : k) },
-  { tiedosto: "kartta-valdobbiadene", nimi: "Valdobbiadene", lon: 11.99, lat: 45.9, pill: [-150, -34], ...ITALIA }
+  { tiedosto: "kartta-valdobbiadene", nimi: "Valdobbiadene", lon: 11.99, lat: 45.9, pill: [-150, -34], ...ITALIA },
+
+  // Setit 3.12.2026: viinit-0312 ja alkoholittomat-0312
+  { setti: "viinit-0312", tiedosto: "kartta-1-alsace", nimi: "Alsace", lon: 7.32, lat: 48.16, pill: [-112, -16], ...RANSKA },
+  { setti: "viinit-0312", tiedosto: "kartta-2-pfalz", nimi: "Pfalz", lon: 8.21, lat: 49.24, pill: [-84, 8], ...SAKSA },
+  { setti: "viinit-0312", tiedosto: "kartta-3-rheinhessen", nimi: "Rheinhessen", lon: 7.98, lat: 49.93, pill: [-128, -14], ...SAKSA },
+  { setti: "viinit-0312", tiedosto: "kartta-4-alba", nimi: "Alba", lon: 8.03, lat: 44.7, pill: [-30, 22], ...ITALIA,
+    kaupungit: ITALIA.kaupungit.map((k) => k[0] === "Genova" ? ["Genova", 8.93, 44.41, "o"] : k) },
+  { setti: "alkoholittomat-0312", tiedosto: "kartta-3-touraine", nimi: "Touraine", lon: 1.4, lat: 47.27, pill: [-40, 22], ...RANSKA },
+  { setti: "alkoholittomat-0312", tiedosto: "kartta-5-mosel", nimi: "Mosel", lon: 7.04, lat: 49.94, pill: [-38, 20], ...SAKSA,
+    joet: [...SAKSA.joet, ["Mosel", [[6.37, 49.47], [6.5, 49.62], [6.64, 49.75], [6.9, 49.85], [7.07, 49.92], [7.12, 50.02], [7.17, 50.15], [7.4, 50.25], [7.6, 50.36]], [6.55, 49.98], false]] }
 ];
 
 function svg(k) {
@@ -51,9 +79,9 @@ function svg(k) {
   s += `<rect width="${W}" height="${H}" fill="${C.meri}"/>`;
   s += `<g fill="${C.naapuri}" stroke="${C.naapuriViiva}" stroke-width="0.7" stroke-linejoin="round">` + pakka.map((m) => `<path d="${p(m)}"/>`).join("") + "</g>";
   s += `<path d="${p(oma)}" fill="${C.maa}" stroke="${C.viiva}" stroke-width="1.4" stroke-linejoin="round"/>`;
-  for (const [nimi, pts, lp] of k.joet) {
+  for (const [nimi, pts, lp, nimiNakyy = true] of k.joet) {
     s += `<path d="M${pts.map((q) => proj(q).map((v) => v.toFixed(1)).join(",")).join("L")}" fill="none" stroke="${C.joki}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const [x, y] = proj(lp); s += `<text x="${x}" y="${y}" class="meri" font-size="10.5">${nimi}</text>`;
+    const [x, y] = proj(lp); if (nimiNakyy) s += `<text x="${x}" y="${y}" class="meri" font-size="10.5">${nimi}</text>`;
   }
   for (const [n, lo, la] of k.maat) { const [x, y] = proj([lo, la]); s += `<text x="${x}" y="${y}" class="maa">${n}</text>`; }
   for (const [n, lo, la] of k.meret) { const [x, y] = proj([lo, la]); s += `<text x="${x}" y="${y}" class="meri">${n}</text>`; }
@@ -85,5 +113,7 @@ html,body{margin:0;background:${C.meri}}text{font-family:N}
 .kaupunki{font-size:12px;font-weight:800;fill:${C.tumma};paint-order:stroke;stroke:${C.meri};stroke-width:3px;stroke-linejoin:round}
 .pilleri{font-size:11.5px;font-weight:800;fill:#fff}`;
 fs.mkdirSync("html", { recursive: true });
-for (const k of KARTAT) fs.writeFileSync(`html/${k.tiedosto}.html`, `<!doctype html><meta charset="utf-8"><style>${css}</style>${svg(k)}`);
-console.log(KARTAT.map((k) => k.tiedosto).join(" "));
+// Valinnainen argumentti: setin tunnus (esim. viinit-0312) tekee vain sen setin kartat.
+const valitut = process.argv[2] ? KARTAT.filter((k) => k.setti === process.argv[2]) : KARTAT;
+for (const k of valitut) fs.writeFileSync(`html/${k.tiedosto}.html`, `<!doctype html><meta charset="utf-8"><style>${css}</style>${svg(k)}`);
+console.log(valitut.map((k) => k.tiedosto).join(" "));

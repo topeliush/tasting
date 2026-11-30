@@ -1,5 +1,17 @@
 [
   {
+    "id": "viinit-0312",
+    "nimi": "Illan viinit",
+    "pvm": "2026-12-03",
+    "asiakas": "3.12. · viinit"
+  },
+  {
+    "id": "alkoholittomat-0312",
+    "nimi": "Illan alkoholittomat",
+    "pvm": "2026-12-03",
+    "asiakas": "3.12. · alkoholittomat"
+  },
+  {
     "id": "deko",
     "nimi": "Klassikoiden haastajat – punaviini",
     "pvm": "2026-11-26",

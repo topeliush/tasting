@@ -1,0 +1,152 @@
+{
+ "nimi": "Illan alkoholittomat",
+ "kuvaus": "Viisi alkoholitonta juomaa: neljä viiniä, joista alkoholi on poistettu, ja yksi kuohuva tee. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "juontaja": "Topias Haavisto",
+ "kaytaPaljastussanaa": false,
+ "varausLinkki": "https://viinitasting.com",
+ "varausTeksti": "Tuon tastingin teille, te valitsette porukan.",
+ "googleArvioLinkki": "https://g.page/r/Ccf877ZSMJM8ECE/review",
+ "lahjakortti": {
+  "kaytossa": true,
+  "arvo": 40,
+  "tunnus": "0312",
+  "voimassaKk": 12,
+  "myontaja": "Il Top Oy"
+ },
+ "aromit": [
+  "Sitrus",
+  "Vihreä omena",
+  "Päärynä",
+  "Persikka ja aprikoosi",
+  "Trooppiset hedelmät",
+  "Mansikka ja vadelma",
+  "Kirsikka",
+  "Kukat",
+  "Hunaja",
+  "Yrtit ja tee",
+  "Mausteet",
+  "Vanilja ja tammi"
+ ],
+ "lopuksi": [
+  {
+   "id": "paras",
+   "kysymys": "Mikä viidestä oli paras?"
+  },
+  {
+   "id": "makein",
+   "kysymys": "Mikä tuntui makeimmalta?",
+   "fakta": {
+    "viini": "Kun alkoholi poistetaan, runko ohenee, ja sitä paikataan makeudella. Sokeria litrassa noin: Copenhagen 50 g, Dr. Lo 45 g, Leitz 33–40 g, Divin 27 g ja Chavin 25 g."
+   },
+   "oikea": {
+    "viini": 3
+   }
+  },
+  {
+   "id": "viinimaisin",
+   "kysymys": "Mikä muistutti eniten oikeaa viiniä?",
+   "fakta": {
+    "viini": "Neljä juomaa on tehty ensin oikeaksi viiniksi, josta alkoholi on poistettu tislaamalla alipaineessa. Copenhagenissa ei ole ollut rypäleviiniä eikä alkoholia missään vaiheessa."
+   }
+  }
+ ],
+ "pvm": "2026-12-03",
+ "asiakas": "",
+ "sokkotasting": false,
+ "viinit": [
+  {
+   "alkoholiton": true,
+   "nimi": "Leitz Eins-Zwei-Zero Riesling Alcohol Free",
+   "lyhyt": "Leitz Riesling",
+   "tyyppi": "valkoinen",
+   "tyyppiNimi": "Alkoholiton valkoviini",
+   "tuottaja": "Weingut Leitz",
+   "alue": "Rüdesheim, Rheingau",
+   "maa": "Saksa",
+   "rypaleet": "Riesling",
+   "tarina": "Johannes Leitz otti perheen tilan hoitaakseen vuonna 1985 vain 18-vuotiaana, kun hänen isänsä kuoli. Tilaa oli silloin alle kolme hehtaaria, nyt noin 40. Rüdesheimin Rieslingeillään hän nousi Saksan tunnetuimpiin viinintekijöihin. Alkoholittomat viinit saivat alkunsa, kun norjalainen keittiömestari pyysi häneltä ruokajuomaa ilman alkoholia. Viinistä poistetaan alkoholi tislaamalla alipaineessa, jolloin se haihtuu jo alle 30 asteessa ja aromit säilyvät.",
+   "maistele": "Lime, vihreä omena ja sitrus, ripaus raparperia. Rieslingin raikas happo tasapainottaa makeutta.",
+   "ruoaksi": "Aasialainen ruoka, salaatit, kala ja äyriäiset",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Viinien lasi 1 on myös valkoinen (Pinot Gris). Makeutta on noin 33–40 g/l. Lähteet ovat ristiriidassa: osa kertoo makeuden tulevan rypälemehusta, saksalaisen etiketin ainesosissa on sokeri. Etiketissä on maininta Deutscher Wein, joten rypäleiden tarkka alue ei selviä. Siksi juomalla ei ole karttaa. Lasissa 5 on toinen Riesling (Dr. Lo), joten vertaa näitä kahta.",
+   "kuvat": []
+  },
+  {
+   "alkoholiton": true,
+   "nimi": "Chavin Zéro Rosé 0 % 2025",
+   "lyhyt": "Chavin Zéro Rosé",
+   "tyyppi": "rose",
+   "tyyppiNimi": "Alkoholiton roséviini",
+   "tuottaja": "Maison Chavin",
+   "alue": "Béziers, Languedoc",
+   "maa": "Ranska",
+   "rypaleet": "Cinsault, Syrah, Grenache",
+   "tarina": "Maison Chavin on Béziersissä Etelä-Ranskassa toimiva talo, joka on erikoistunut alkoholittomiin viineihin. Sen perusti Champagnessa syntynyt Mathilde Boulachin. Talon ensimmäinen alkoholiton sarja syntyi Mathilden kahden raskauden aikana. Chavin Zéro tehdään ensin oikeaksi viiniksi, josta alkoholi poistetaan. Siihen ei lisätä aromeja, ja pullossa on vuosikerta kuten tavallisessa viinissä.",
+   "maistele": "Persikka, aprikoosi ja valkoiset kukat, kevyt ja hieman kirpeä. Makeutta on noin 25 g/l.",
+   "ruoaksi": "Aperitiivi, salaatit, feta, mozzarella, vuohenjuusto",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 1+2: valkoinen ja rosé. Chavin on illan vähiten makea. Rypäleet ovat Etelä-Ranskan rosérypäleitä, mutta etiketissä lukee vain Vin de France, joten tarkkaa aluetta ei ole. Siksi juomalla ei ole karttaa. Kysy, maistuuko tämä enemmän viiniltä vai mehulta.",
+   "kuvat": []
+  },
+  {
+   "alkoholiton": true,
+   "nimi": "Divin Vigneron Pinot Noir 2025",
+   "lyhyt": "Divin Pinot Noir",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Alkoholiton punaviini",
+   "tuottaja": "Divin",
+   "alue": "Touraine, Loire",
+   "maa": "Ranska",
+   "rypaleet": "Pinot Noir",
+   "tarina": "Divin perustettiin vuonna 2019 Villebois'n viinitarhoille Loiren laaksoon, ja se on alueen alkoholittomien viinien edelläkävijöitä. Divinin Vigneron-sarjan rypäleet tulevat valituilta lohkoilta. Sarjan Pinot Noir kehitettiin vuonna 2024, ja osa viinistä on kypsynyt burgundilaisissa tammitynnyreissä ennen kuin alkoholi poistettiin hellävaraisesti. Alkoholia jää alle 0,5 prosenttia.",
+   "maistele": "Kirsikka, mansikka ja mausteet, hento tammi. Punaviineistä alkoholin poisto on vaikeinta, koska runko ohenee.",
+   "ruoaksi": "Paahdettu lintu, lehmänmaitojuustot, sieniruoat",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Viinien lasi 3 on myös Pinot Noir (Bischel Spätburgunder): sama rypäle alkoholilla ja ilman. Falstaff antoi vuosikerran 2023 viinille 92 pistettä (lähteet ovat ristiriidassa julkaisuvuodesta: 2024 vai 2025). Kuvaukset puhuvat kuivasta viinistä, mutta Falstaffin mukaan sokeria on 27 g/l. Lasipari 3+4: Pinot Noirin tanniini ja seuraavan lasin teen tanniini.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-3-touraine.jpg"
+   ]
+  },
+  {
+   "alkoholiton": true,
+   "nimi": "Copenhagen Sparkling Tea Blå",
+   "lyhyt": "Copenhagen teekuohu",
+   "tyyppi": "kuohu",
+   "tyyppiNimi": "Kuohuva tee, alkoholiton",
+   "tuottaja": "Copenhagen Sparkling Tea Company",
+   "alue": "Kööpenhamina",
+   "maa": "Tanska",
+   "rypaleet": "Ei viiniä: 13 teetä, mm. jasmiini-, valko- ja Darjeeling-tee, lisäksi hieman rypälemehua ja sitruunaa",
+   "tarina": "Tämä ei ole viiniä lainkaan. Sommelier Jacob Kocemba alkoi kokeilla kuohuvaa teetä työskennellessään Michelin-ravintolassa Kööpenhaminassa. Hän halusi alkoholittoman juoman, joka toimii ruoan kanssa yhtä hyvin kuin viini. Kocemba perusti yrityksen Bo Sten Hansenin kanssa, ja ensimmäinen pullo myytiin toukokuussa 2017. Teet haudutetaan eri lämpötiloissa ja eri pituisina aikoina, sekoitetaan ja lopuksi lisätään hiilihappo.",
+   "maistele": "Jasmiini, kamomilla ja sitrus, sen jälkeen hunajainen hedelmä. Darjeeling-tee kuivaa suuta kevyesti samaan tapaan kuin viinin tanniini.",
+   "ruoaksi": "Alkupalat, kasvisruoat, kevyet pääruoat, jälkiruoat",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Kysy ensin, mistä rypäleestä tämä on tehty, ja paljasta sitten, ettei kyse ole viinistä. Illan makein: noin 50 g/l (vanhempi norjalainen tieto 66 g/l). Viinien lasi 4 on Barbera: vertaa teen tanniinia viinin tanniiniin. Ei karttaa, koska kyse on teestä.",
+   "kuvat": []
+  },
+  {
+   "alkoholiton": true,
+   "nimi": "Dr. Loosen Riesling Sparkling Alcohol-Free",
+   "lyhyt": "Dr. Lo Riesling",
+   "tyyppi": "kuohu",
+   "tyyppiNimi": "Alkoholiton kuohuva",
+   "tuottaja": "Dr. Loosen",
+   "alue": "Mosel",
+   "maa": "Saksa",
+   "rypaleet": "Riesling",
+   "tarina": "Dr. Loosen on yksi Moselin tunnetuimmista Riesling-tiloista, ja Loosenin suku on viljellyt Moselilla yli 200 vuotta. Ernst Loosen julkaisi Dr. Lo -sarjan vuonna 2022 näyttääkseen, että alkoholiton viini voi olla laadukas. Pohjaviinin käyminen pysäytetään viilentämällä, jolloin rypäleen omaa sokeria jää viiniin. Sen jälkeen alkoholi poistetaan tislaamalla alipaineessa noin 35 asteessa, jotta aromit säilyvät. Makeutta ei lisätä, ja lopuksi viiniin lisätään hiilidioksidi.",
+   "maistele": "Sitruuna, mandariini ja trooppinen hedelmä. Moselin Rieslingin raikas happo pitää maun puhtaana.",
+   "ruoaksi": "Aperitiivi, aasialainen ruoka, salaatit",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Illan päätösmalja yhdessä viinien lasin 5 kanssa. Vertaa lasiin 1: kaksi Rieslingiä, Rheingau ja Mosel, toinen kuohuva ja toinen ei. Makeutta noin 45 g/l, rypäleen omaa sokeria. Moselin Riesling on valmiiksi vähäalkoholinen, joten alkoholia on vähemmän poistettavana.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-5-mosel.jpg"
+   ]
+  }
+ ]
+}
