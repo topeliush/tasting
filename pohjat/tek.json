@@ -1,6 +1,6 @@
 {
  "nimi": "Juhlakuohuvat",
- "kuvaus": "Valitse setti, löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "kuvaus": "Kolme kuohuviiniä Italiasta ja Ranskasta. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
  "juontaja": "Topias Haavisto",
  "kaytaPaljastussanaa": false,
  "varausLinkki": "https://viinitasting.com",
@@ -59,7 +59,7 @@
    "ruoaksi": "Aperitiivi, kala ja äyriäiset, kevyet kasvisruoat",
    "sokko": true,
    "paljastussana": "malja",
-   "juontajalle": "Bollinger on James Bondin samppanja. Hyvä koukku: samppanjatalon osaamista Loiren hinnalla. Lasi 2: alkoholittomien lasissa on myös Chenin Blancia (Divin).",
+   "juontajalle": "Bollinger on James Bondin samppanja. Hyvä koukku: samppanjatalon osaamista Loiren hinnalla. Alkoholittomien setin juoma 2 (Divin) on myös Chenin Blancia.",
    "kuvat": []
   },
   {
@@ -78,60 +78,6 @@
    "paljastussana": "juhla",
    "juontajalle": "Pyydä vertaamaan runkoa Crémantiin. Kysy, kuka arvasi viinin tummista rypäleistä.",
    "kuvat": []
-  },
-  {
-   "alkoholiton": true,
-   "nimi": "Dr. Loosen Dr. Lo Riesling Sparkling Alcohol-Free",
-   "lyhyt": "Dr. Lo Riesling",
-   "tyyppi": "kuohu",
-   "tyyppiNimi": "Alkoholiton kuohuva",
-   "tuottaja": "Dr. Loosen",
-   "alue": "Mosel",
-   "maa": "Saksa",
-   "rypaleet": "Riesling",
-   "tarina": "Dr. Loosen on yksi Moselin tunnetuimmista Riesling-tiloista. Ernst Loosen teki Dr. Lo -sarjan näyttääkseen, että alkoholiton viini voi olla laadukas. Ensin tehdään tavallinen Riesling, josta alkoholi poistetaan tislaamalla alipaineessa noin 35 asteessa, jotta aromit säilyvät. Makeutta ei lisätä, sillä viinissä on valmiiksi rypäleen omaa sokeria. Lopuksi viiniin lisätään hiilidioksidi.",
-   "maistele": "Sitruuna, mandariini ja trooppinen hedelmä. Moselin Rieslingin raikas happamuus pitää maun puhtaana.",
-   "ruoaksi": "Aasialainen ruoka, salaatit, kevyet ruoat",
-   "sokko": true,
-   "paljastussana": "kipinä",
-   "juontajalle": "Riesling on Moselin ylpeys. Kysy, kuka maistoi makeutta ja kuka happamuutta.",
-   "kuvat": []
-  },
-  {
-   "alkoholiton": true,
-   "nimi": "Divin Vigneron Blanc de Blancs Chenin Blanc",
-   "lyhyt": "Divin Chenin",
-   "tyyppi": "kuohu",
-   "tyyppiNimi": "Alkoholiton kuohuva",
-   "tuottaja": "Divin",
-   "alue": "Touraine, Loire",
-   "maa": "Ranska",
-   "rypaleet": "Chenin Blanc",
-   "tarina": "Divin perustettiin vuonna 2019 Loiren laaksossa, ja se on alueen alkoholittomien viinien edelläkävijöitä. Ensin tehdään oikea viini, ja sen jälkeen siitä poistetaan alkoholi. Osa viinistä kypsytetään tammitynnyreissä, mikä tuo syvyyttä. Rypäle on Loiren oma Chenin Blanc.",
-   "maistele": "Päärynä, persikka ja vihreä omena, taustalla hentoa vaniljaa tammesta.",
-   "ruoaksi": "Aperitiivi, alkupalat, sekä suolaiset että makeat ruoat",
-   "sokko": true,
-   "paljastussana": "helmi",
-   "juontajalle": "Lasi 2: Langlois ja Divin ovat molemmat Chenin Blancia, toinen alkoholilla ja toinen ilman. Pyydä pöytiä vertaamaan ääneen.",
-   "kuvat": []
-  },
-  {
-   "alkoholiton": true,
-   "nimi": "Copenhagen Sparkling Tea Blå",
-   "lyhyt": "Copenhagen teekuohu",
-   "tyyppi": "kuohu",
-   "tyyppiNimi": "Kuohuva tee, alkoholiton",
-   "tuottaja": "Copenhagen Sparkling Tea Company",
-   "alue": "Kööpenhamina",
-   "maa": "Tanska",
-   "rypaleet": "Ei viiniä: jasmiini-, valko- ja vihreää teetä sekä Darjeeling-teetä, lisäksi hieman rypäle- ja sitruunamehua",
-   "tarina": "Tämä ei ole viiniä lainkaan. Sommelier Jacob Kocemba alkoi kokeilla kuohuvaa teetä vuonna 2010 työskennellessään Michelin-ravintolassa Kööpenhaminassa. Hän halusi alkoholittoman juoman, joka toimii ruoan kanssa yhtä hyvin kuin viini. Blå tehdään luomuteistä, eikä siinä ole alkoholia missään vaiheessa.",
-   "maistele": "Jasmiini, kamomilla ja häivähdys sitrusta, sen jälkeen hunajainen guava ja kypsä päärynä. Darjeeling-tee kuivaa suuta kevyesti samaan tapaan kuin viinin tanniini.",
-   "ruoaksi": "Alkupalat, kasvisruoat, kevyet pääruoat, jälkiruoat",
-   "sokko": true,
-   "paljastussana": "kuohu",
-   "juontajalle": "Paljasta, ettei tässä ole rypäleviiniä lainkaan. Kysy, monellako meni vastaus oikein.",
-   "kuvat": []
   }
  ],
  "lopuksi": [
@@ -139,8 +85,7 @@
    "id": "makein",
    "kysymys": "Mikä kolmesta tuntui makeimmalta?",
    "fakta": {
-    "viini": "Kaikki ovat bruteja, ja sokeria on 8–12 g/l. Makeuden tuntuun vaikuttavat happo ja hedelmäisyys.",
-    "alkoholiton": "Copenhagen noin 50 g/l, Dr. Lo noin 45 g/l, Divin noin 25 g/l."
+    "viini": "Kaikki ovat bruteja, ja sokeria on 8–12 g/l. Makeuden tuntuun vaikuttavat happo ja hedelmäisyys."
    }
   },
   {

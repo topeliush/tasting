@@ -24,6 +24,12 @@
     "asiakas": "TEK, Helsinki"
   },
   {
+    "id": "tek-alk",
+    "nimi": "Juhlakuohuvat – alkoholittomat",
+    "pvm": "2026-12-04",
+    "asiakas": "TEK, Helsinki · alkoholittomat"
+  },
+  {
     "id": "face",
     "nimi": "Samppanja ja haastajat",
     "pvm": "2026-11-21",
