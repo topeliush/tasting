@@ -69,8 +69,10 @@
    "ruoaksi": "Aasialainen ruoka, salaatit, kala ja äyriäiset",
    "sokko": false,
    "paljastussana": "",
-   "juontajalle": "Viinien lasi 1 on myös valkoinen (Pinot Gris). Makeutta on noin 33–40 g/l. Lähteet ovat ristiriidassa: osa kertoo makeuden tulevan rypälemehusta, saksalaisen etiketin ainesosissa on sokeri. Etiketissä on maininta Deutscher Wein, joten rypäleiden tarkka alue ei selviä. Siksi juomalla ei ole karttaa. Lasissa 5 on toinen Riesling (Dr. Lo), joten vertaa näitä kahta.",
-   "kuvat": []
+   "juontajalle": "Viinien lasi 1 on myös valkoinen (Pinot Gris). Makeutta on noin 33–40 g/l. Lähteet ovat ristiriidassa: osa kertoo makeuden tulevan rypälemehusta, saksalaisen etiketin ainesosissa on sokeri. Etiketissä on maininta Deutscher Wein, joten rypäleiden tarkka alue ei selviä. Siksi kartta näyttää tuottajan kotipaikan Rüdesheimin, ei rypäleiden alkuperää. Lasissa 5 on toinen Riesling (Dr. Lo), joten vertaa näitä kahta.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-1-rudesheim.jpg"
+   ]
   },
   {
    "alkoholiton": true,
@@ -87,8 +89,10 @@
    "ruoaksi": "Aperitiivi, salaatit, feta, mozzarella, vuohenjuusto",
    "sokko": false,
    "paljastussana": "",
-   "juontajalle": "Lasipari 1+2: valkoinen ja rosé. Chavin on illan vähiten makea. Rypäleet ovat Etelä-Ranskan rosérypäleitä, mutta etiketissä lukee vain Vin de France, joten tarkkaa aluetta ei ole. Siksi juomalla ei ole karttaa. Kysy, maistuuko tämä enemmän viiniltä vai mehulta.",
-   "kuvat": []
+   "juontajalle": "Lasipari 1+2: valkoinen ja rosé. Chavin on illan vähiten makea. Rypäleet ovat Etelä-Ranskan rosérypäleitä, mutta etiketissä lukee vain Vin de France, joten tarkkaa aluetta ei ole. Siksi kartta näyttää tuottajan kotipaikan Béziersin, ei rypäleiden alkuperää. Kysy, maistuuko tämä enemmän viiniltä vai mehulta.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-2-beziers.jpg"
+   ]
   },
   {
    "alkoholiton": true,
@@ -125,8 +129,10 @@
    "ruoaksi": "Alkupalat, kasvisruoat, kevyet pääruoat, jälkiruoat",
    "sokko": false,
    "paljastussana": "",
-   "juontajalle": "Kysy ensin, mistä rypäleestä tämä on tehty, ja paljasta sitten, ettei kyse ole viinistä. Illan makein: noin 50 g/l (vanhempi norjalainen tieto 66 g/l). Viinien lasi 4 on Barbera: vertaa teen tanniinia viinin tanniiniin. Ei karttaa, koska kyse on teestä.",
-   "kuvat": []
+   "juontajalle": "Kysy ensin, mistä rypäleestä tämä on tehty, ja paljasta sitten, ettei kyse ole viinistä. Illan makein: noin 50 g/l (vanhempi norjalainen tieto 66 g/l). Viinien lasi 4 on Barbera: vertaa teen tanniinia viinin tanniiniin. Kartta näyttää valmistajan kotikaupungin Kööpenhaminan.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-4-kopenhagen.jpg"
+   ]
   },
   {
    "alkoholiton": true,

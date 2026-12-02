@@ -65,6 +65,16 @@ const KARTAT = [
   { setti: "viinit-0312", tiedosto: "kartta-3-rheinhessen", nimi: "Rheinhessen", lon: 7.98, lat: 49.93, pill: [-128, -14], ...SAKSA },
   { setti: "viinit-0312", tiedosto: "kartta-4-alba", nimi: "Alba", lon: 8.03, lat: 44.7, pill: [-30, 22], ...ITALIA,
     kaupungit: ITALIA.kaupungit.map((k) => k[0] === "Genova" ? ["Genova", 8.93, 44.41, "o"] : k) },
+  // 1, 2 ja 4: pilleri = tuottajan kotipaikka, ei rypäleiden alkuperä (Deutscher Wein / Vin de France / tee).
+  { setti: "alkoholittomat-0312", tiedosto: "kartta-1-rudesheim", nimi: "Rüdesheim", lon: 7.92, lat: 49.98, pill: [-46, 24], ...SAKSA,
+    kaupungit: SAKSA.kaupungit.map((k) => k[0] === "Frankfurt" ? ["Frankfurt", 8.68, 50.11, "o"] : k) },
+  { setti: "alkoholittomat-0312", tiedosto: "kartta-2-beziers", nimi: "Béziers", lon: 3.22, lat: 43.35, pill: [-104, -14], ...RANSKA },
+  { setti: "alkoholittomat-0312", tiedosto: "kartta-4-kopenhagen", nimi: "Kööpenhamina", lon: 12.57, lat: 55.68, pill: [-128, 24],
+    maa: "Denmark", alue: [[7.0, 54.2], [16.0, 58.0]],
+    kaupungit: [["Aarhus", 10.2, 56.16, "o"], ["Aalborg", 9.92, 57.05, "o"], ["Odense", 10.39, 55.4, "v"]],
+    joet: [],
+    maat: [["RUOTSI", 14.2, 57.2], ["SAKSA", 10.0, 54.35], ["NORJA", 8.4, 58.55]],
+    meret: [["Pohjanmeri", 7.5, 56.3], ["Kattegat", 11.35, 56.75], ["Skagerrak", 9.0, 57.85], ["Itämeri", 14.9, 54.9]] },
   { setti: "alkoholittomat-0312", tiedosto: "kartta-3-touraine", nimi: "Touraine", lon: 1.4, lat: 47.27, pill: [-40, 22], ...RANSKA },
   { setti: "alkoholittomat-0312", tiedosto: "kartta-5-mosel", nimi: "Mosel", lon: 7.04, lat: 49.94, pill: [-38, 20], ...SAKSA,
     joet: [...SAKSA.joet, ["Mosel", [[6.37, 49.47], [6.5, 49.62], [6.64, 49.75], [6.9, 49.85], [7.07, 49.92], [7.12, 50.02], [7.17, 50.15], [7.4, 50.25], [7.6, 50.36]], [6.55, 49.98], false]] }
