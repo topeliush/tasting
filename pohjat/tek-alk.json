@@ -44,7 +44,9 @@
    "sokko": true,
    "paljastussana": "kipinä",
    "juontajalle": "Riesling on Moselin ylpeys. Kysy, kuka maistoi makeutta ja kuka happamuutta.",
-   "kuvat": []
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-5-mosel.jpg"
+   ]
   },
   {
    "alkoholiton": true,
@@ -62,7 +64,9 @@
    "sokko": true,
    "paljastussana": "helmi",
    "juontajalle": "Kuohuviinien setin viini 2 (Langlois) on myös Chenin Blancia, toinen alkoholilla ja toinen ilman. Pyydä pöytiä vertaamaan ääneen.",
-   "kuvat": []
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-3-touraine.jpg"
+   ]
   },
   {
    "alkoholiton": true,
@@ -80,7 +84,9 @@
    "sokko": true,
    "paljastussana": "kuohu",
    "juontajalle": "Paljasta, ettei tässä ole rypäleviiniä lainkaan. Kysy, monellako meni vastaus oikein.",
-   "kuvat": []
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-4-kopenhagen.jpg"
+   ]
   }
  ],
  "lopuksi": [

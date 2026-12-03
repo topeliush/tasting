@@ -43,7 +43,9 @@
    "sokko": true,
    "paljastussana": "kupla",
    "juontajalle": "Kysy, kuka luuli Proseccon olevan aina makeaa. Kerro Charmat-säiliöstä vertailukohtana seuraaville pullossa käyneille.",
-   "kuvat": []
+   "kuvat": [
+    "/kuvat/tek/kartta-1-valdobbiadene.jpg"
+   ]
   },
   {
    "nimi": "Langlois Crémant de Loire Brut Réserve",
@@ -60,7 +62,9 @@
    "sokko": true,
    "paljastussana": "malja",
    "juontajalle": "Bollinger on James Bondin samppanja. Hyvä koukku: samppanjatalon osaamista Loiren hinnalla. Alkoholittomien setin juoma 2 (Divin) on myös Chenin Blancia.",
-   "kuvat": []
+   "kuvat": [
+    "/kuvat/tek/kartta-2-saumur.jpg"
+   ]
   },
   {
    "nimi": "Devaux Cœur des Bar Blanc de Noirs Champagne Brut",
@@ -77,7 +81,9 @@
    "sokko": true,
    "paljastussana": "juhla",
    "juontajalle": "Pyydä vertaamaan runkoa Crémantiin. Kysy, kuka arvasi viinin tummista rypäleistä.",
-   "kuvat": []
+   "kuvat": [
+    "/kuvat/tek/kartta-3-cote-des-bar.jpg"
+   ]
   }
  ],
  "lopuksi": [
