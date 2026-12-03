@@ -430,7 +430,7 @@
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
       (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
-      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää Clauden valmistelemat kuvat (esim. kartat) samannimisille viineille.</span></div>' +
+      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat.</span></div>' +
       "</div></section>";
 
     // Aromit
@@ -635,6 +635,83 @@
     }, function () { ilmoita("Luonti epäonnistui."); });
   }
 
+  /* ---------- Kuvat aiemmista seteistä ---------- */
+  // Sama viini tunnistetaan nimestä: kirjainkoko, aksentit, välimerkit ja vuosikerta ohitetaan, ja lyhyempi nimi
+  // saa olla pidemmän osa (esim. "Dr. Loosen Riesling Sparkling Alcohol-Free" = "Dr. Loosen Dr. Lo Riesling …").
+  function nimiAvain(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/\b(19|20)\d\d\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function samaViini(a, b) {
+    var x = nimiAvain(a), y = nimiAvain(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    var A = x.split(" "), B = y.split(" "), lyh = A.length <= B.length ? A : B, pit = lyh === A ? B : A;
+    return lyh.length >= 3 && lyh[0] === pit[0] && lyh.every(function (s) { return pit.indexOf(s) >= 0; });
+  }
+  function onStaattinen(k) { return /^(\/|https?:)/.test(String(k)); }
+  function onKartta(k) { return /^\/kuvat\/.*kartta-/.test(String(k)); }
+  function kuvaData(k) {
+    if (kuvaVarasto[k]) return Promise.resolve(kuvaVarasto[k]);
+    return window.VTData.haeKuva(k).then(function (s) { if (s) kuvaVarasto[k] = s; return s; }, function () { return null; });
+  }
+  function haePohjaSetit() {
+    return fetch("/pohjat/index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (lst) {
+      return Promise.all((lst || []).map(function (p) {
+        return fetch("/pohjat/" + encodeURIComponent(p.id) + ".json", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : {}; }, function () { return {}; })
+          .then(function (d) { d.id = p.id; return d; });
+      }));
+    });
+  }
+  // Järjestys: tämän setin oma pohja (Clauden kartat), muut pohjat, sitten aiemmat setit uusimmasta alkaen.
+  // Repon kuvat lisätään polkuna; Firestoreen ladatut kuvat kopioidaan tähän settiin, jotta ne näkyvät, vaikka alkuperäinen setti poistettaisiin.
+  // Kartta lisätään vain, jos viinillä ei vielä ole karttaa. Sama kuva ei tule kahteen kertaan.
+  function haeAiemmatKuvat() {
+    return Promise.all([
+      haePohjaSetit().catch(function () { return []; }),
+      window.VTData.listaa().catch(function () { return lista || []; })
+    ]).then(function (r) {
+      var oma = r[0].filter(function (p) { return p.id === muokId; });
+      var muut = r[0].filter(function (p) { return p.id !== muokId; });
+      var setit = (r[1] || []).filter(function (s) { return s.id !== muokId; }).sort(function (a, b) {
+        return String(b.pvm || "").localeCompare(String(a.pvm || "")) || (b.muokattu || 0) - (a.muokattu || 0);
+      });
+      var lahteet = oma.concat(muut, setit), lisatty = 0;
+      return muok.viinit.reduce(function (ketju, w) {
+        return ketju.then(function () {
+          if (!w.nimi) return;
+          w.kuvat = w.kuvat || [];
+          var ehdokkaat = [];
+          lahteet.forEach(function (s) {
+            (s.viinit || []).forEach(function (pw) {
+              if (!samaViini(pw.nimi, w.nimi)) return;
+              (pw.kuvat || []).forEach(function (k) { if (k && ehdokkaat.indexOf(k) < 0) ehdokkaat.push(k); });
+            });
+          });
+          if (!ehdokkaat.length) return;
+          return Promise.all(w.kuvat.filter(function (k) { return !onStaattinen(k); }).map(kuvaData)).then(function (omat) {
+            var nahdyt = omat.filter(Boolean);
+            return ehdokkaat.reduce(function (p, k) {
+              return p.then(function () {
+                if (w.kuvat.length >= MAX_KUVAT || w.kuvat.indexOf(k) >= 0) return;
+                if (onStaattinen(k)) {
+                  if (onKartta(k) && w.kuvat.some(onKartta)) return;
+                  w.kuvat.push(k); lisatty++; return;
+                }
+                return kuvaData(k).then(function (src) {
+                  if (!src || nahdyt.indexOf(src) >= 0) return;
+                  nahdyt.push(src);
+                  return window.VTData.tallennaKuva(muokId, src).then(function (polku) { kuvaVarasto[polku] = src; w.kuvat.push(polku); lisatty++; });
+                });
+              });
+            }, Promise.resolve());
+          });
+        });
+      }, Promise.resolve()).then(function () { if (lisatty) muutettu = true; return lisatty; });
+    });
+  }
+
   /* ---------- Tapahtumat ---------- */
   app.addEventListener("click", function (e) {
     var t = e.target.closest("[data-act]");
@@ -712,20 +789,8 @@
         break;
       case "pohja-kuvat":
         t.disabled = true;
-        fetch("/pohjat/index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (lst) {
-          return Promise.all((lst || []).map(function (p) {
-            return fetch("/pohjat/" + encodeURIComponent(p.id) + ".json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }, function () { return {}; });
-          }));
-        }).then(function (setit) {
-          var lisatty = 0;
-          setit.reduce(function (a, d) { return a.concat(d.viinit || []); }, []).forEach(function (pw) {
-            var w = muok.viinit.filter(function (x) { return x.nimi === pw.nimi; })[0];
-            if (!w) return;
-            w.kuvat = w.kuvat || [];
-            (pw.kuvat || []).forEach(function (k) {
-              if (w.kuvat.indexOf(k) < 0 && w.kuvat.length < MAX_KUVAT) { w.kuvat.push(k); lisatty++; }
-            });
-          });
+        ilmoita("Haetaan kuvia…");
+        haeAiemmatKuvat().then(function (lisatty) {
           if (lisatty) { rakenne(); ilmoita(lisatty + " kuvaa lisätty. Muista tallentaa."); }
           else { t.disabled = false; ilmoita("Ei uusia kuvia lisättäväksi."); }
         }, function () { t.disabled = false; ilmoita("Kuvien haku epäonnistui."); });

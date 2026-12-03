@@ -12,7 +12,7 @@ Tastingien sisältö ja kuvat ovat Firestoressa (`tastingit/{tunnus}`, `tastingi
 - `/?esikatselu=<tunnus>` – hallinnan Esikatsele-nappi: tallentamaton setti, ei tallennuksia.
 - `hallinta/` – hallintanäkymä.
 - `pohjat/` – Clauden valmistelemat setit, jotka tuodaan hallinnasta painikkeella "Tuo setti".
-- `kuvat/<setti>/` – settien valmiit kuvat (esim. karttakuvat). Pohjassa kuvan polku alkaa `/kuvat/`; jo tuotuun settiin ne saa hallinnan painikkeella "Hae kuvat valmiista setistä" (muista tallentaa).
+- `kuvat/<setti>/` – settien valmiit kuvat (esim. karttakuvat). Pohjassa kuvan polku alkaa `/kuvat/`; jo tuotuun settiin ne saa hallinnan painikkeella "Hae kuvat valmiista setistä" (muista tallentaa). Sama painike hakee samalle viinille myös aiemmissa seteissä lisätyt kuvat: viini tunnistetaan nimestä (vuosikerta ja välimerkit ohitetaan), Firestoren kuvat kopioidaan settiin, ja kartta lisätään vain, jos viinillä ei vielä ole karttaa.
 - `kehitys/kartat/` – karttakuvien generaattori (d3-geo + world-atlas, renderöinti headless Chromella): `npm i d3-geo topojson-client world-atlas @fontsource/nunito`, sitten `bash tee.sh`.
 - `asetukset.js` – Firebase-yhteys ja juontajan sähköposti.
 - `yhteys.js` – Firebase SDK (13.4.0) ja yhteyskerros, rakennettu tiedostosta `kehitys/yhteys.js` esbuildilla.
