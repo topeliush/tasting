@@ -19,7 +19,7 @@ Tastingien sisältö ja kuvat ovat Firestoressa (`tastingit/{tunnus}`, `tastingi
 - `firestore.rules` – Firestoren tietoturvasäännöt (liitetään Firebase-konsoliin).
 
 ## Sokkotasting ja loppukysymykset
-- Sokkotastingissa (`sokkotasting: true`) hallinnan Paljastus-valinta: **Pareittain** (oletus: 1+2, 3+4 … ja viimeisen lasin viereen jokainen valitsee suosikkinsa) tai **Jokaisen lasin jälkeen** (`sokkoTapa: "yksi"`: viini paljastuu heti, kun se on arvioitu).
+- Sokkotastingissa (`sokkotasting: true`) hallinnan Paljastus-valinta: **Pareittain** (oletus: 1+2, 3+4 … ja viimeisen lasin viereen jokainen valitsee suosikkinsa) tai **Jokaisen lasin jälkeen** (`sokkoTapa: "yksi"`: viini paljastuu heti, kun se on arvioitu). Jos valintaa ei ole tallennettu, enintään kolmen lasin setti paljastetaan lasi kerrallaan ja isompi pareittain.
 - Tavallisten loppukysymysten vaihtoehdoissa on lasien perässä aina **En osaa sanoa** (vastausindeksi = lasien määrä). Se ei voi olla suosituin. Viini + juusto -parikysymyksissä sitä ei ole.
 
 ## Omatoimisetit

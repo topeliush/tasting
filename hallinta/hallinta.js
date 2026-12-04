@@ -431,7 +431,7 @@
       '<div class="h-kaksi">' + kentta("pvm", "Päivämäärä", w.pvm, "date") + kentta("asiakas", "Asiakas (vain sinulle)", w.asiakas) + "</div>" +
       kentta("kuvaus", "Esittelyteksti aloitusnäkymään", w.kuvaus, "textarea") +
       '<label class="h-valinta"><input type="checkbox" data-p="sokkotasting"' + (w.sokkotasting ? " checked" : "") + "> Sokkotasting (viinien tiedot aukeavat, kun lasit on arvioitu)</label>" +
-      (w.sokkotasting ? valinta("sokkoTapa", "Paljastus", w.sokkoTapa === "yksi" ? "yksi" : "", [["", "Pareittain: 1+2, 3+4 … (viimeisen lasin viereen jokainen valitsee suosikkinsa)"], ["yksi", "Jokaisen lasin jälkeen: 1, 2, 3 …"]]) : "") +
+      (w.sokkotasting ? valinta("sokkoTapa", "Paljastus", w.sokkoTapa || ((w.viinit || []).length <= 3 ? "yksi" : "pari"), [["pari", "Pareittain: 1+2, 3+4 … (viimeisen lasin viereen jokainen valitsee suosikkinsa)"], ["yksi", "Jokaisen lasin jälkeen: 1, 2, 3 …"]]) : "") +
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
       (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
