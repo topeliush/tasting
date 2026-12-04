@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; }
 .o-vaihtoehto[aria-pressed="true"] { background: var(--vihrea); border-color: var(--vihrea); color: var(--on-vihrea); }
 .o-vaihtoehto:disabled { cursor: default; }
 .o-vaihtoehto:disabled:not([aria-pressed="true"]) { opacity: 0.55; }
+.o-vaihtoehto--eos:not([aria-pressed="true"]) { border-style: dashed; font-weight: 600; color: var(--teksti-vaimea); }
 .o-label { display: block; margin: var(--vali-4) 0 var(--vali-2); font-size: 13px; font-weight: 600; color: var(--teksti-vaimea); }
 .o-kentta { width: 100%; min-height: 52px; padding: var(--vali-3) var(--vali-4); border: 2px solid var(--viiva); border-radius: var(--kulma-s); background: var(--pinta); color: var(--teksti); font: inherit; font-size: 18px; }
 textarea.o-kentta { min-height: 110px; resize: vertical; line-height: 1.5; }

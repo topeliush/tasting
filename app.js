@@ -70,12 +70,14 @@
   function onAuki(i) { return !onSokko(T.viinit[i]) || !!S.paljastettu[i] || (kierrosTila() && kierrosValmis(i)) || (onOmatoimi() && !!S.lukittu[i]); }
   // Sokkotastingin kierrokset: viinit maistetaan pareittain (1+2, 3+4, ...). Pariton viimeinen viini
   // maistetaan yksin, ja sen viereen jokainen valitsee itse suosikkinsa aiemmista. Tiedot aukeavat,
-  // kun osallistuja on arvioinut kaikki kierroksen lasit.
+  // kun osallistuja on arvioinut kaikki kierroksen lasit. Asetuksella sokkoTapa: "yksi" jokainen lasi
+  // on oma kierroksensa: viini paljastuu heti, kun se on arvioitu (ei viimeisen lasin kaveria).
   function kierrosTila() { return !!T.sokkotasting && !onLinjat() && !T.kaytaPaljastussanaa; }
-  function kierrokset() { var l = [], n = T.viinit.length; for (var k = 0; k < n; k += 2) l.push(k + 1 < n ? [k, k + 1] : [k]); return l; }
+  function yksittain() { return T.sokkoTapa === "yksi"; }
+  function kierrokset() { var l = [], n = T.viinit.length, a = yksittain() ? 1 : 2; for (var k = 0; k < n; k += a) l.push(k + 1 < n && a === 2 ? [k, k + 1] : [k]); return l; }
   function kierrosOf(i) { var r = kierrokset(); for (var k = 0; k < r.length; k++) if (r[k].indexOf(i) >= 0) return r[k]; return [i]; }
   function kierrosValmis(i) { return kierrosOf(i).every(function (j) { return !onSokko(T.viinit[j]) || !!S.lukittu[j]; }); }
-  function onKaveriKierros(i) { var r = kierrosOf(i); return r.length === 1 && i > 0; }
+  function onKaveriKierros(i) { var r = kierrosOf(i); return !yksittain() && r.length === 1 && i > 0; }
   function seuraavaAskel(i) {
     var r = kierrokset(), oma = kierrosOf(i), ix = oma.indexOf(i);
     if (ix < oma.length - 1) return oma[ix + 1];
@@ -107,8 +109,10 @@
   // joten yhteiset laskurit, jakaminen ja yhteenvedot toimivat samalla tavalla kuin tavallisissa kysymyksissä.
   function qJuustot(q) { return (q && Array.isArray(q.juustot) ? q.juustot : []).map(function (x) { return String(x || "").trim(); }).filter(Boolean); }
   function onPari(q) { return !!q && q.tyyppi === "pari" && qJuustot(q).length > 0; }
+  // Tavallisessa loppukysymyksessä viinien perässä on aina vaihtoehto "En osaa sanoa" (indeksi = lasien määrä).
+  var EOS = "En osaa sanoa";
   function qVaihtoehdot(q, l) {
-    if (!onPari(q)) return lVaihtoehdot(l);
+    if (!onPari(q)) return lVaihtoehdot(l).concat([EOS]);
     var jj = qJuustot(q), r = [];
     linjanViinit(l).forEach(function (i) { jj.forEach(function (j) { r.push(lyhytNimi(i) + " + " + j); }); });
     return r;
@@ -340,7 +344,8 @@
   }
   function summa(a) { var s = 0; (a || []).forEach(function (n) { s += n; }); return s; }
   function palkit(vaihtoehdot, luvut, oikea, oma, max) {
-    var s = summa(luvut), huippu = Math.max.apply(null, (luvut || []).concat([0]));
+    // "En osaa sanoa" ei voi olla suosituin eikä tasapelissä.
+    var s = summa(luvut), huippu = Math.max.apply(null, (luvut || []).filter(function (n, o) { return vaihtoehdot[o] !== EOS; }).concat([0]));
     var jarj = vaihtoehdot.map(function (v, o) { return o; });
     // Paljon vaihtoehtoja (viini + juusto -parit): näytetään vain saaneet, suurimmasta alkaen, ja aina oma valinta.
     if (max) {
@@ -352,9 +357,9 @@
     }
     // Selkeä tulosrivi: äänimäärä pallossa, nimi (parissa viini ja juusto omilla riveillään), kärjelle merkki.
     // Prosentit vasta, kun ääniä on vähintään viisi; pienillä määrillä ne ovat lähinnä kohinaa.
-    var karjet = huippu > 0 ? vaihtoehdot.filter(function (v, o) { return (luvut[o] || 0) === huippu; }).length : 0;
+    var karjet = huippu > 0 ? vaihtoehdot.filter(function (v, o) { return v !== EOS && (luvut[o] || 0) === huippu; }).length : 0;
     return '<ul class="pk pk--n' + (oikea == null ? " pk--karki-vihrea" : "") + '">' + jarj.map(function (o) {
-      var v = String(vaihtoehdot[o]), n = luvut[o] || 0, pros = s ? Math.round(100 * n / s) : 0, karki = huippu > 0 && n === huippu;
+      var v = String(vaihtoehdot[o]), n = luvut[o] || 0, pros = s ? Math.round(100 * n / s) : 0, karki = huippu > 0 && n === huippu && v !== EOS;
       var ix = max ? v.indexOf(" + ") : -1;
       var nimi = ix > 0 ? esc(v.slice(0, ix)) + '<small class="pk-juusto"><span aria-hidden="true">🧀</span> ' + esc(v.slice(ix + 3)) + "</small>" : esc(v);
       var merkit = (o === oma ? "<em>sinä</em>" : "") + (karki ? '<em class="pk-merkki">' + (karjet > 1 ? "Tasapeli" : "Suosituin") + "</em>" : "");
@@ -646,7 +651,7 @@
     if (!onAuki(i) && kierrosTila()) {
       var kr = kierrosOf(i), muut = kr.filter(function (j) { return j !== i; }), kesken = muut.filter(function (j) { return !S.lukittu[j]; });
       h += '<h1 class="o-h1">Lasi ' + nro(i) + '</h1><p class="o-ingressi">' + (kr.length > 1 ? "Kierros " + (kierrokset().map(function (r) { return r[0]; }).indexOf(kr[0]) + 1) + ": lasit " + kr.map(function (j) { return nro(j); }).join(" ja ") + ". Viinien tiedot aukeavat, kun olet arvioinut molemmat." :
-        "Viimeinen lasi. Viini paljastuu, kun olet antanut aromit ja tähdet.") + "</p>";
+        (i === T.viinit.length - 1 ? "Viimeinen lasi. " : "") + "Viini paljastuu, kun olet antanut aromit ja tähdet.") + "</p>";
       if (onKaveriKierros(i)) h += kaveriValinta(i);
       h += maistelu(i);
       if (!S.lukittu[i]) {
@@ -681,7 +686,7 @@
       h = '<section class="o-osio"><div class="o-rivi"><span class="vt-pallo">' + nro(i) + '</span><span class="o-vaihe-teksti">Lasin ' + nro(i) + " tiedot</span></div>" + viiniKortti(w) + tulos(w, i);
       if (onKaveriKierros(i) && S.kaveri != null) h += kaveriKortti();
       var sa = seuraavaAskel(i);
-      h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + sa + '">' + (sa === "vertailu" ? "Yhteenveto →" : sa === "loppu" ? "Kiitos →" : kierrosOf(i).indexOf(sa) >= 0 ? "Lasin " + nro(sa) + " tiedot →" : "Seuraava kierros: lasi " + nro(sa) + " →") + "</button>";
+      h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + sa + '">' + (sa === "vertailu" ? "Yhteenveto →" : sa === "loppu" ? "Kiitos →" : kierrosOf(i).indexOf(sa) >= 0 ? "Lasin " + nro(sa) + " tiedot →" : yksittain() ? "Seuraava lasi →" : "Seuraava kierros: lasi " + nro(sa) + " →") + "</button>";
     } else {
       if (sokko) h += tulos(w, i);
       h += viiniKortti(w);
@@ -725,8 +730,8 @@
         arvioidut + "/" + kaikkiLasit + " lasia arvioitu. Puuttuviin pääset yläreunan numeroista, tai voit vastata alla jo nyt.") + "</p>";
       h += lopuksi().map(function (q) {
         if (onPari(q)) return pariKysymys(q, l, L);
-        var napit = vv.map(function (v, o) {
-          return '<button class="o-vaihtoehto" data-act="l-valitse" data-id="' + esc(q.id) + '" data-o="' + o + '" aria-pressed="' + (L.v[q.id] === o) + '">' + esc(v) + "</button>";
+        var napit = qVaihtoehdot(q, l).map(function (v, o) {
+          return '<button class="o-vaihtoehto' + (o === vv.length ? " o-vaihtoehto--eos" : "") + '" data-act="l-valitse" data-id="' + esc(q.id) + '" data-o="' + o + '" aria-pressed="' + (L.v[q.id] === o) + '">' + esc(v) + "</button>";
         }).join("");
         return '<fieldset class="o-kysymys"><legend>' + esc(q.kysymys) + '</legend><div class="o-vaihtoehdot o-vaihtoehdot--yksi">' + napit + "</div></fieldset>";
       }).join("");
@@ -1000,7 +1005,7 @@
     } else if (d.k === "maistelu") {
       var lasi = d.pari ? d.lasi : nro(d.i);
       h = '<div class="j-rivi"><span class="j-pallo">' + lasi + '</span><span class="j-ylatunniste">Lasi ' + lasi + "</span></div>" +
-        '<h1 class="j-otsikko">Haistele, maistele, anna tähdet</h1><p class="j-ala">' + (d.i != null && kierrosTila() && onKaveriKierros(d.i) ? "Viimeinen lasi. Kaada viereen suosikkisi aiemmista ja vertaile. Viini paljastuu, kun olet antanut aromit ja tähdet." : d.pari && kierrosTila() ? "Maistele molemmat lasit ja arvioi ne puhelimessa. Viinien tiedot aukeavat, kun molemmat on arvioitu." : "Valitse puhelimessa kaikki aromit, jotka löydät, ja anna 0–5 tähteä.") + "</p>" +
+        '<h1 class="j-otsikko">Haistele, maistele, anna tähdet</h1><p class="j-ala">' + (d.i != null && kierrosTila() && onKaveriKierros(d.i) ? "Viimeinen lasi. Kaada viereen suosikkisi aiemmista ja vertaile. Viini paljastuu, kun olet antanut aromit ja tähdet." : d.pari && kierrosTila() ? "Maistele molemmat lasit ja arvioi ne puhelimessa. Viinien tiedot aukeavat, kun molemmat on arvioitu." : d.i != null && kierrosTila() ? "Valitse puhelimessa aromit ja anna 0–5 tähteä. Viini paljastuu, kun olet arvioinut sen." : "Valitse puhelimessa kaikki aromit, jotka löydät, ja anna 0–5 tähteä.") + "</p>" +
         '<div class="j-aromit">' + (T.aromit || []).map(function (a) { return "<span>" + aromiHtml(a) + "</span>"; }).join("") + "</div>" +
         (url ? '<div class="j-qr-pieni"><span>Myöhästyitkö?<br>' + esc(lyhyt(url)) + "</span>" + qrSvg(url, "") + "</div>" : "");
     } else if (d.k === "paljastus") {

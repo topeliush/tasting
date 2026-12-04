@@ -356,7 +356,11 @@
           rivit = [];
           ii.forEach(function (i, n) { jj.forEach(function (ju, k) { rivit.push({ nimi: nimi(i) + " + " + ju, n: Math.max(0, d[n * jj.length + k] || 0) }); }); });
           rivit = rivit.filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; });
-        } else rivit = ii.map(function (i, n) { return { nimi: "Lasi " + (n + 1) + " · " + nimi(i), n: Math.max(0, d[n] || 0) }; });
+        } else {
+          rivit = ii.map(function (i, n) { return { nimi: "Lasi " + (n + 1) + " · " + nimi(i), n: Math.max(0, d[n] || 0) }; });
+          var eos = Math.max(0, d[ii.length] || 0);
+          if (eos) rivit.push({ nimi: "En osaa sanoa", n: eos });
+        }
         var yht = rivit.reduce(function (a, b) { return a + b.n; }, 0);
         L.kysymykset.push({ kysymys: q.kysymys, rivit: rivit, yht: yht });
       });
@@ -426,7 +430,8 @@
       kentta("nimi", "Nimi (näkyy osallistujille)", w.nimi) +
       '<div class="h-kaksi">' + kentta("pvm", "Päivämäärä", w.pvm, "date") + kentta("asiakas", "Asiakas (vain sinulle)", w.asiakas) + "</div>" +
       kentta("kuvaus", "Esittelyteksti aloitusnäkymään", w.kuvaus, "textarea") +
-      '<label class="h-valinta"><input type="checkbox" data-p="sokkotasting"' + (w.sokkotasting ? " checked" : "") + "> Sokkotasting pareittain (1+2, 3+4 … ja viimeisen lasin viereen jokainen valitsee suosikkinsa; viinien tiedot aukeavat, kun kierroksen lasit on arvioitu)</label>" +
+      '<label class="h-valinta"><input type="checkbox" data-p="sokkotasting"' + (w.sokkotasting ? " checked" : "") + "> Sokkotasting (viinien tiedot aukeavat, kun lasit on arvioitu)</label>" +
+      (w.sokkotasting ? valinta("sokkoTapa", "Paljastus", w.sokkoTapa === "yksi" ? "yksi" : "", [["", "Pareittain: 1+2, 3+4 … (viimeisen lasin viereen jokainen valitsee suosikkinsa)"], ["yksi", "Jokaisen lasin jälkeen: 1, 2, 3 …"]]) : "") +
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
       (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
@@ -450,7 +455,7 @@
 
     // Lopuksi
     var V = w.viinit.filter(function (x) { return !x.alkoholiton; }), Al = w.viinit.filter(function (x) { return x.alkoholiton; });
-    h += '<section class="h-osio"><h2 class="h-alaotsikko">Lopuksi-kysymykset</h2><p class="h-ohje">1–4 kysymystä kaikista lasien juomista. Vastausvaihtoehdot ovat osallistujan omat juomat. Viini + juusto -parissa osallistuja valitsee ensin viinin ja sitten sille juuston. Tähtien keskiarvot näytetään lopuksi automaattisesti.</p>' +
+    h += '<section class="h-osio"><h2 class="h-alaotsikko">Lopuksi-kysymykset</h2><p class="h-ohje">1–4 kysymystä kaikista lasien juomista. Vastausvaihtoehdot ovat osallistujan omat juomat ja lopussa En osaa sanoa. Viini + juusto -parissa osallistuja valitsee ensin viinin ja sitten sille juuston. Tähtien keskiarvot näytetään lopuksi automaattisesti.</p>' +
       w.lopuksi.map(function (q, i) {
         var pari = q.tyyppi === "pari";
         return '<div class="h-kysymys">' + kentta("lopuksi." + i + ".kysymys", "Kysymys " + (i + 1), q.kysymys) +
