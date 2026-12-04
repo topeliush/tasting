@@ -79,7 +79,7 @@ const KARTAT = [
   { setti: "alkoholittomat-0312", tiedosto: "kartta-5-mosel", nimi: "Mosel", lon: 7.04, lat: 49.94, pill: [-38, 20], ...SAKSA,
     joet: [...SAKSA.joet, ["Mosel", [[6.37, 49.47], [6.5, 49.62], [6.64, 49.75], [6.9, 49.85], [7.07, 49.92], [7.12, 50.02], [7.17, 50.15], [7.4, 50.25], [7.6, 50.36]], [6.55, 49.98], false]] },
 
-  // TEK 4.12.2026: Juhlakuohuvat (tek). Alkoholittomien setti (tek-alk) käyttää 3.12. karttoja (Mosel, Touraine, Kööpenhamina).
+  // TEK 4.12.2026: Juhlakuohuvat (tek) ja alkoholittomat (tek-alk; samat kartat kuin 3.12., lasien järjestyksessä).
   { setti: "tek", tiedosto: "kartta-1-valdobbiadene", nimi: "Valdobbiadene", lon: 11.99, lat: 45.9, pill: [-150, -34], ...ITALIA },
   { setti: "tek", tiedosto: "kartta-2-saumur", nimi: "Saumur", lon: -0.08, lat: 47.26, pill: [-36, 22], ...RANSKA,
     kaupungit: RANSKA.kaupungit.map((k) => k[0] === "Nantes" ? ["Nantes", -1.55, 47.22, "v"] : k) },
@@ -87,6 +87,10 @@ const KARTAT = [
     kaupungit: [...RANSKA.kaupungit, ["Reims", 4.03, 49.26, "o"]],
     joet: [["Seine", [[4.72, 47.55], [4.57, 47.86], [4.38, 48.11], [4.07, 48.3], [3.73, 48.52], [3.5, 48.49], [2.96, 48.38], [2.66, 48.54], [2.35, 48.86], [1.71, 48.99], [1.09, 49.44], [0.2, 49.45]], [1.45, 49.62]]] }
 ];
+const ALK = (t) => KARTAT.find((k) => k.setti === "alkoholittomat-0312" && k.tiedosto === t);
+KARTAT.push({ ...ALK("kartta-5-mosel"), setti: "tek-alk", tiedosto: "kartta-1-mosel" },
+  { ...ALK("kartta-3-touraine"), setti: "tek-alk", tiedosto: "kartta-2-touraine" },
+  { ...ALK("kartta-4-kopenhagen"), setti: "tek-alk", tiedosto: "kartta-3-kopenhagen" });
 
 function svg(k) {
   const proj = geoMercator().fitExtent([[0, 0], [W, H]], { type: "MultiPoint", coordinates: k.alue });
