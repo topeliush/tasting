@@ -603,7 +603,7 @@
       (minun ? '<div class="o-kuplat o-kuplat--pienet">' + minun + "</div>" : '<p class="o-vaimea">Ei aromeja. Mysteerilasi.</p>') +
       (koontiTila() ? "" : '<div class="o-jakauma"><span class="o-jakauma__otsikko">Muiden löytämät aromit</span>' +
       (jaettu ? kuplat(i, true)
-              : '<p class="o-vaimea">' + (onOmatoimi() ? "Illan aikana tässä näkyvät porukan havainnot. Kokeilussa vastauksia ei tallenneta." : "Porukan havainnot ilmestyvät tähän, kun juontaja jakaa ne. Sillä välin toinen hörppy on täysin sallittu.") + "</p>") +
+              : '<p class="o-vaimea">' + (T.esikatselu && !T.kokeilu ? "Tilaisuudessa porukan aromit päivittyvät tähän itsestään sitä mukaa kuin niitä tulee. Esikatselussa vastauksia ei tallenneta, joten tämä kohta jää tyhjäksi." : onOmatoimi() ? "Illan aikana tässä näkyvät porukan havainnot. Kokeilussa vastauksia ei tallenneta." : "Porukan havainnot ilmestyvät tähän, kun juontaja jakaa ne. Sillä välin toinen hörppy on täysin sallittu.") + "</p>") +
       "</div>") + "</div>" +
       (koontiTila() ? '<div class="o-vt-porukka" id="porukka-' + i + '">' + porukkaHtml(i) + "</div>" : "");
   }
