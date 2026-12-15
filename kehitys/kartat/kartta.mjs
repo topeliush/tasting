@@ -92,8 +92,36 @@ KARTAT.push({ ...ALK("kartta-5-mosel"), setti: "tek-alk", tiedosto: "kartta-1-mo
   { ...ALK("kartta-3-touraine"), setti: "tek-alk", tiedosto: "kartta-2-touraine" },
   { ...ALK("kartta-4-kopenhagen"), setti: "tek-alk", tiedosto: "kartta-3-kopenhagen" });
 
+// Uutuustasting 16.12.2026 (uutuudet-1612).
+const ESPANJA = {
+  maa: "Spain", alue: [[-9.6, 35.8], [4.4, 43.9]],
+  kaupungit: [["Madrid", -3.70, 40.42, "o", true], ["Barcelona", 2.17, 41.39, "v"], ["Valencia", -0.38, 39.47, "o"],
+    ["Sevilla", -5.98, 37.39, "o"], ["Bilbao", -2.93, 43.26, "o"]],
+  joet: [],
+  maat: [["PORTUGALI", -8.0, 39.75], ["RANSKA", 1.2, 43.75]],
+  meret: [["Välimeri", 1.6, 37.9], ["Atlantti", -8.4, 36.3]]
+};
+const UZ = {
+  maa: "New Zealand", rotate: [-173, 0], alue: [[166.0, -47.3], [178.6, -34.4]],
+  kaupungit: [["Wellington", 174.78, -41.29, "v", true], ["Auckland", 174.76, -36.85, "o"], ["Christchurch", 172.64, -43.53, "o"],
+    ["Queenstown", 168.66, -45.03, "v"]],
+  joet: [],
+  maat: [],
+  meret: [["Tasmaninmeri", 168.6, -39.6], ["Tyynimeri", 177.6, -44.2]]
+};
+const RHONE = ["Rhône", [[4.83, 45.76], [4.86, 45.45], [4.82, 45.05], [4.76, 44.65], [4.70, 44.25], [4.75, 44.05], [4.81, 43.95], [4.63, 43.68], [4.68, 43.42]], [5.35, 45.1]];
+KARTAT.push(
+  { setti: "uutuudet-1612", tiedosto: "kartta-1-provence", nimi: "Côtes de Provence", lon: 6.48, lat: 43.46, pill: [-150, -40], ...RANSKA,
+    kaupungit: [...RANSKA.kaupungit.map((k) => k[0] === "Marseille" ? ["Marseille", 5.37, 43.3, "v"] : k), ["Nizza", 7.26, 43.70, "o"]] },
+  { ...ALK("kartta-5-mosel"), setti: "uutuudet-1612", tiedosto: "kartta-2-mosel", nimi: "Mosel", lon: 7.07, lat: 49.92 },
+  { setti: "uutuudet-1612", tiedosto: "kartta-3-martinborough", nimi: "Martinborough", lon: 175.46, lat: -41.22, pill: [18, -6], ...UZ },
+  { setti: "uutuudet-1612", tiedosto: "kartta-4-almansa", nimi: "Almansa", lon: -1.09, lat: 38.87, pill: [-40, 22], ...ESPANJA },
+  { setti: "uutuudet-1612", tiedosto: "kartta-5-lirac", nimi: "Lirac", lon: 4.72, lat: 44.05, pill: [-78, 12], ...RANSKA,
+    joet: [...RANSKA.joet, RHONE] }
+);
+
 function svg(k) {
-  const proj = geoMercator().fitExtent([[0, 0], [W, H]], { type: "MultiPoint", coordinates: k.alue });
+  const proj = geoMercator().rotate(k.rotate || [0, 0]).fitExtent([[0, 0], [W, H]], { type: "MultiPoint", coordinates: k.alue });
   const p = geoPath(proj);
   const pakka = maat.filter((m) => m.properties.name !== k.maa);
   const oma = maat.find((m) => m.properties.name === k.maa);

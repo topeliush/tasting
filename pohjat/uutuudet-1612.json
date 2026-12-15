@@ -1,0 +1,150 @@
+{
+ "nimi": "Uutuustasting",
+ "kuvaus": "Viisi tuoretta Alkon uutuutta: rosé Provencesta, valkoiset Moselilta ja Uudesta-Seelannista, punaiset Espanjasta ja Rhônelta. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "juontaja": "Topias Haavisto",
+ "kaytaPaljastussanaa": false,
+ "varausLinkki": "https://viinitasting.com",
+ "varausTeksti": "Tuon tastingin teille, te valitsette porukan.",
+ "googleArvioLinkki": "https://g.page/r/Ccf877ZSMJM8ECE/review",
+ "lahjakortti": {
+  "kaytossa": true,
+  "arvo": 40,
+  "tunnus": "1612",
+  "voimassaKk": 12,
+  "myontaja": "Il Top Oy"
+ },
+ "aromit": [
+  "Sitrus",
+  "Vihreä omena",
+  "Persikka ja aprikoosi",
+  "Punaiset marjat",
+  "Kirsikka",
+  "Tummat marjat ja luumu",
+  "Kukat",
+  "Yrtit",
+  "Pippuri ja mausteet",
+  "Vanilja ja tammi",
+  "Pähkinä ja voi",
+  "Mineraalisuus ja savu"
+ ],
+ "lopuksi": [
+  {
+   "id": "paras",
+   "kysymys": "Mikä viidestä oli paras?"
+  },
+  {
+   "id": "hintalaatu",
+   "kysymys": "Mikä oli illan hinta–laatuvoittaja?",
+   "fakta": {
+    "viini": "Hinnat Alkossa: Clarettes 21,99 €, Montfaucon 23,29 €, Thanisch 23,49 €, Envínate 23,99 € ja Palliser 26,99 €. Halvimman ja kalleimman ero on viisi euroa, joten maku ratkaisee."
+   }
+  },
+  {
+   "id": "joulupoyta",
+   "kysymys": "Minkä viinin ottaisit joulupöytään?",
+   "fakta": {
+    "viini": "Riesling sopii kinkulle ja kalalle, Chardonnay kalkkunalle ja kermaisille laatikoille, Lirac lampaalle ja riistalle. Rosé ja Albahra ovat joustavia seisovan pöydän viinejä."
+   }
+  }
+ ],
+ "pvm": "2026-12-16",
+ "asiakas": "16.12. · uutuudet",
+ "sokkotasting": false,
+ "viinit": [
+  {
+   "nimi": "Château Clarettes Grande Cuvée Rosé 2025",
+   "lyhyt": "Clarettes Rosé",
+   "tyyppi": "rose",
+   "tyyppiNimi": "Provencen rosé",
+   "tuottaja": "Château Clarettes",
+   "alue": "Côtes de Provence, Les Arcs-sur-Argens",
+   "maa": "Ranska",
+   "rypaleet": "Mourvèdre, Cinsault, Syrah",
+   "tarina": "Château Clarettes on pieni tila Les Arcs-sur-Argensin keskiaikaisen kylän laidalla Provencessa. Tilalla on tehty viiniä 1920-luvulta asti, mutta välillä se ehti rapistua. Yllätys: tilan omistaa suomalainen Seligsonin perhe, joka osti sen 2010-luvun alussa ja on kunnostanut sitä siitä asti. Tavallisesti provencelainen rosé tehdään Grenachesta ja Cinsaultista, mutta Clarettes ottaa mallia läheisestä Bandolista: noin puolet rypäleistä on Mourvèdreä. Rypäleet poimitaan aamuneljän ja yhdeksän välillä ennen helteitä, jotta mehu pysyy raikkaana.",
+   "maistele": "Vaalea väri, mutta maku ei ole ohut: punaiset marjat, raparperi, ruusu ja kuivatut provencelaiset yrtit. Mourvèdre tuo rakennetta ja ripauksen pippuria.",
+   "ruoaksi": "Alkupalat, graavilohi, katkaravut, aasialainen keitto, yrttituorejuusto",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Aloituslasi yksin, sen jälkeen parit 2+3 ja 4+5. Suomikoukku: Seligsonit ovat suomalaisia tilan omien teknisten korttien mukaan (vincod.com). Ei ole varmistettu, liittyykö perhe Seligson & Co -rahastoyhtiöön, joten älä väitä. Ostovuodesta on kaksi tietoa (2011 ja 2012) ja pinta-alasta kaksi (13 ja 17 ha). Rypäleosuudet vaihtelevat vuosikerroittain: kortit kertovat 50/45/5 ja 60/40, vuoden 2025 osuuksia ei löytynyt. Kysy: näyttääkö vaalea väri kevyeltä, entä maku? Mourvèdre on Bandolin punaviinien selkäranka. Silta loppuun: Cinsault ja Syrah palaavat lasissa 5 (Lirac).",
+   "kuvat": [
+    "/kuvat/uutuudet-1612/kartta-1-provence.jpg"
+   ]
+  },
+  {
+   "nimi": "Dr. H. Thanisch Bernkasteler Badstube Riesling Kabinett Trocken 2024",
+   "lyhyt": "Thanisch Riesling",
+   "tyyppi": "valkoinen",
+   "tyyppiNimi": "Riesling",
+   "tuottaja": "Wwe. Dr. H. Thanisch, Erben Müller-Burggraef",
+   "alue": "Mosel, Bernkastel-Kues",
+   "maa": "Saksa",
+   "rypaleet": "Riesling",
+   "tarina": "Thanischin suku on tehnyt viiniä Bernkastelissa 1600-luvulta asti. Kun tohtori Hugo Thanisch kuoli 1895, tilaa alkoi johtaa hänen leskensä Katharina. Siitä tulee nimen alku Wwe. eli Witwe, leski. Vuonna 1988 tila jaettiin perillisten kesken kahtia, ja nykyään Moselilla on kaksi Thanisch-tilaa lähes samannäköisin etiketein. Tämä kuiva Kabinett on Erben Müller-Burggraef -haaran viini, ja haara kuuluu nykyään Peter Mertesille, joka on yksi Saksan suurimmista viinitaloista. Badstube tarkoittaa kylpytupaa: keskiajalla Bernkastelin lähteiden ympärillä oli kylpylöitä. Köynnökset kasvavat jyrkillä liuskekivirinteillä.",
+   "maistele": "Sitruuna, lime, vihreä omena ja valkoinen persikka, taustalla liuskekiven savuisuus. Kevyt ja kuiva, happo on terävä. Kabinett on Saksan laatuluokista kevein, ja Trocken tarkoittaa kuivaa.",
+   "ruoaksi": "Kala, äyriäiset, sushi, kinkku, aasialainen ruoka",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 2+3: kaksi viileän ilmaston valkoista maapallon vastakkaisilta puolilta, Riesling teräksestä ja Chardonnay tammesta. Kysy: kumpi tuntuu happamammalta, kumpi täyteläisemmältä? Tarkista pullosta haara: Erben Müller-Burggraef. Kabinett trocken viittaa tähän haaraan, koska VDP-tila ei yleensä merkitse Grosse Lage -tarhan kuivaa viiniä Kabinettiksi. Toinen haara on Erben Thanisch (VDP, Sofia Thanisch). Lähteet ovat ristiriidassa siitä, kuuluuko Müller-Burggraef VDP:hen: Cellartrackerin mukaan ei, wein-plusin mukaan kyllä. Doctor-legenda: Trierin arkkipiispa Boemund II parani 1360 juomalla Bernkastelin viiniä, ja tarha sai nimen Doctor. Molemmilla haaroilla on palsta Doctorissa.",
+   "kuvat": [
+    "/kuvat/uutuudet-1612/kartta-2-mosel.jpg"
+   ]
+  },
+  {
+   "nimi": "Palliser Estate Chardonnay 2024",
+   "lyhyt": "Palliser Chardonnay",
+   "tyyppi": "valkoinen",
+   "tyyppiNimi": "Chardonnay",
+   "tuottaja": "Palliser Estate",
+   "alue": "Martinborough, Wairarapa",
+   "maa": "Uusi-Seelanti",
+   "rypaleet": "Chardonnay",
+   "tarina": "Martinborough on pieni viinikylä Pohjoissaaren eteläkärjessä, reilun tunnin ajomatkan päässä Wellingtonista. 1970-luvun lopulla tutkimus osoitti, että alueen ilmasto ja maaperä muistuttavat Burgundia. Raportti innosti Richard Riddifordia, joka perusti Palliser Estaten sijoittajaporukan kanssa. Köynnökset istutettiin 1984 ja ensimmäinen sato korjattiin 1989. Tila on nimetty Cape Palliserin niemen mukaan, ja niemi puolestaan amiraali Hugh Palliserin, kapteeni James Cookin esimiehen ja suojelijan, mukaan.",
+   "maistele": "Kypsä persikka, nektariini ja päärynä, taustalla vanilja, voi ja paahdettu manteli. Täyteläinen ja kermainen, mutta viileän ilmaston happo pitää viinin raikkaana.",
+   "ruoaksi": "Paahdettu kana, kalkkuna, katkarapupasta, lohi voikastikkeella, kovat juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Vertaa lasiin 2: Riesling ei näe tammea, tämä kypsyy tammessa noin 10 kuukautta (IWSC:n tiedot). Voinen ja pähkinäinen tuntu tulee tammesta ja sakasta. Martinborough tunnetaan Pinot Noirista, mutta osa paikallisista tekijöistä toivoo alueen tulevan joskus tunnetummaksi Chardonnaystaan. Cuisine-lehti antoi vuosikerralle 2024 viisi tähteä ja nosti sen Top 10 -chardonnayden joukkoon (jälleenmyyjän tieto). Kierrekorkki on Uudessa-Seelannissa sääntö, ei poikkeus. Illan kallein pullo (26,99 €).",
+   "kuvat": [
+    "/kuvat/uutuudet-1612/kartta-3-martinborough.jpg"
+   ]
+  },
+  {
+   "nimi": "Envínate Albahra 2023",
+   "lyhyt": "Envínate Albahra",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Garnacha Tintorera",
+   "tuottaja": "Envínate",
+   "alue": "Almansa, Castilla-La Mancha",
+   "maa": "Espanja",
+   "rypaleet": "Garnacha Tintorera (n. 70 %), Moravia Agria (n. 30 %)",
+   "tarina": "Envínate on neljän ystävän projekti: Roberto Santana, Alfonso Torrente, Laura Ramos ja José Martínez tutustuivat opiskellessaan viininvalmistusta. Nimi tarkoittaa suunnilleen viinitä itsesi. Ryhmä on tunnettu Kanariansaarten ja Galician Ribeira Sacran viineistä, ja Albahra on sen Välimeren puoleinen viini Almansasta, jossa José Martínez asuu. Albahra on vanha arabiaperäinen sana, joka tarkoittaa pientä merta. Se viittaa matalaan tasankoon, jonka laidalla viinitarha on noin 800 metrin korkeudessa. Garnacha Tintorera on harvinaisuus: useimpien punaisten rypäleiden malto on vaaleaa, mutta tämän rypäleen sisuskin on punainen.",
+   "maistele": "Kirsikka, vadelma ja karhunvatukka, kukkaisuutta ja ripaus mausteita. Väri on syvä, mutta viini on yllättävän kevyt ja raikas.",
+   "ruoaksi": "Grilliruoat, makkarat, tapakset, pizza, kalkkuna",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 4+5: kaksi Grenachen sukulaista. Garnacha Tintorera eli Alicante Bouschet on 1800-luvulla Ranskassa jalostettu risteytys, jonka vanhemmat ovat Petit Bouschet ja Grenache. Lasi 4 on siis lasin 5 päärypäleen jälkeläinen. Kysy ennen kertomista: miltä väri näyttää, arvaisitko tätä raskaaksi? Värjäävää rypälettä käytettiin ennen syventämään vaaleiden viinien väriä. Envínate tekee siitä tahallaan kevyen: osa rypäleistä käy kokonaisina terttuina isoissa betonialtaissa. Moravia Agria tuo happoa, ja sitä on Espanjassa jäljellä enää noin 50 hehtaaria. Lähteet eroavat alkoholissa (13–14 %) ja kokonaisten terttujen osuudessa (40–50 %).",
+   "kuvat": [
+    "/kuvat/uutuudet-1612/kartta-4-almansa.jpg"
+   ]
+  },
+  {
+   "nimi": "Château de Montfaucon Lirac Rouge 2022",
+   "lyhyt": "Montfaucon Lirac",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Lirac",
+   "tuottaja": "Château de Montfaucon",
+   "alue": "Lirac, Etelä-Rhône",
+   "maa": "Ranska",
+   "rypaleet": "Grenache (60 %), Syrah (30 %), Cinsault (10 %)",
+   "tarina": "Lirac sijaitsee Rhônen länsirannalla, suoraan joen toisella puolella kuuluisaa Châteauneuf-du-Papea. Montfaucon on 1000-luvulla rakennettu kolmionmuotoinen linna, ja sama suku on omistanut sen 1700-luvulta. 1800-luvun lopulla paroni Louis kunnosti linnan skotlantilaistyyliin, ja tilan tunnetuin viini on nimetty hänen mukaansa. Nykyinen omistaja Rodolphe de Pins otti tilan hoitoonsa 1995. Sitä ennen rypäleet myytiin osuuskunnalle, mutta de Pins alkoi tehdä ja pullottaa viinit itse. Köynnökset kasvavat vanhoilla terasseilla, joita peittävät pyöreät jokikivet.",
+   "maistele": "Kirsikka, luumu ja karhunvatukka, laventeli ja kanelin kaltainen mausteisuus. Täyteläinen ja lämmin, mutta tanniinit ovat pehmeät.",
+   "ruoaksi": "Lammas, haudutetut lihat, riista, kinkku, kypsät juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Illan täyteläisin viini ja päätöslasi. Vertaa lasiin 4: molemmissa on Grenachen geenejä, mutta tämä on lämmin eteläinen Rhône ja Albahra raikas vuoristoviini. Cinsault ja Syrah olivat mukana jo lasissa 1: sama rypälepaletti nyt punaviininä. Lirac saa tehdä punaista, valkoista ja roséta, naapuri Tavel vain roséta. Rodolphe de Pins on toiminut Liracin tuottajien puheenjohtajana ja työskenteli aiemmin Châteauneuf-du-Papessa Domaine du Vieux Télégraphessa. Tilan Vin de Monsieur le Baron -viinissä on yli 20 rypälelajiketta (Decanter). K&L:n mukaan tämä Lirac on tilan valikoiman uudempi tulokas La Côte Côtes-du-Rhônen ja Baron Louisin välissä. Linnan ostovuodesta on kaksi tietoa (1756 ja 1766).",
+   "kuvat": [
+    "/kuvat/uutuudet-1612/kartta-5-lirac.jpg"
+   ]
+  }
+ ]
+}
