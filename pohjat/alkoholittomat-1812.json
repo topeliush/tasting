@@ -1,0 +1,118 @@
+{
+ "nimi": "Illan alkoholittomat",
+ "kuvaus": "Kolme alkoholitonta juomaa: valko- ja punaviini, joista alkoholi on poistettu, ja kuohuva tee. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "juontaja": "Topias Haavisto",
+ "kaytaPaljastussanaa": false,
+ "varausLinkki": "https://viinitasting.com",
+ "varausTeksti": "Tuon tastingin teille, te valitsette porukan.",
+ "googleArvioLinkki": "https://g.page/r/Ccf877ZSMJM8ECE/review",
+ "lahjakortti": {
+  "kaytossa": true,
+  "arvo": 40,
+  "tunnus": "1812",
+  "voimassaKk": 12,
+  "myontaja": "Il Top Oy"
+ },
+ "aromit": [
+  "Sitrus",
+  "Vihreä omena",
+  "Päärynä",
+  "Persikka ja aprikoosi",
+  "Trooppiset hedelmät",
+  "Mansikka ja vadelma",
+  "Kirsikka",
+  "Kukat",
+  "Hunaja",
+  "Yrtit ja tee",
+  "Mausteet",
+  "Vanilja ja tammi"
+ ],
+ "lopuksi": [
+  {
+   "id": "paras",
+   "kysymys": "Mikä kolmesta oli paras?"
+  },
+  {
+   "id": "makein",
+   "kysymys": "Mikä tuntui makeimmalta?",
+   "fakta": {
+    "viini": "Kun alkoholi poistetaan, runko ohenee, ja sitä paikataan makeudella. Sokeria litrassa noin: Copenhagen 50 g, Dr. Lo 45 g ja Divin 27 g."
+   },
+   "oikea": {
+    "viini": 2
+   }
+  },
+  {
+   "id": "viinimaisin",
+   "kysymys": "Mikä muistutti eniten oikeaa viiniä?",
+   "fakta": {
+    "viini": "Dr. Lo ja Divin on tehty ensin oikeaksi viiniksi, josta alkoholi on poistettu tislaamalla alipaineessa. Copenhagenissa ei ole ollut rypäleviiniä eikä alkoholia missään vaiheessa."
+   }
+  }
+ ],
+ "pvm": "2026-12-18",
+ "asiakas": "18.12. · alkoholittomat",
+ "sokkotasting": false,
+ "viinit": [
+  {
+   "nimi": "Dr. Loosen Riesling Alcohol Free",
+   "lyhyt": "Dr. Lo Riesling",
+   "tyyppi": "valkoinen",
+   "tyyppiNimi": "Alkoholiton valkoviini",
+   "tuottaja": "Dr. Loosen",
+   "alue": "Mosel",
+   "maa": "Saksa",
+   "rypaleet": "Riesling",
+   "tarina": "Loosenin suku on viljellyt viiniä Bernkastelissa Moselilla yli 200 vuotta, ja Ernst Loosen on yksi Saksan tunnetuimmista Riesling-tekijöistä. Dr. Lo -sarjan hän kehitti yhdessä veljensä Thomasin kanssa, ja se tuli myyntiin 2022. Pohjaviinin käyminen pysäytetään viilentämällä, jolloin rypäleen omaa sokeria jää viiniin. Sen jälkeen alkoholi tislataan pois alipaineessa noin 35 asteessa, jotta aromit säilyvät.",
+   "maistele": "Päärynä, persikka ja sitrus. Makeutta on 45 g/l, mutta Moselin Rieslingin happo pitää maun raikkaana.",
+   "ruoaksi": "Aasialainen ruoka, salaatit, kana ja kalkkuna, seurustelujuoma",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Viinien lasipari 1+2 on punainen ja rosé, joten tämä on illan ainoa valkoinen. Sama talo tekee myös kuohuvan version, tämä on hiilihapoton. Alko: hapot 8,7 g/l, enemmän kuin yhdessäkään illan viinissä. Siksi 45 g/l sokeria ei tunnu siirappiselta. Moselin Riesling on valmiiksi vähäalkoholinen, joten poistettavaa on vähemmän. Rypäleet tulevat Moselin sopimusviljelijöiltä, ei tilan omilta huipputarhoilta. Ernst Loosen oli Decanterin vuoden henkilö 2005. Kartta näyttää Moselin.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-5-mosel.jpg"
+   ],
+   "alkoholiton": true
+  },
+  {
+   "nimi": "Divin Vigneron Pinot Noir 2025",
+   "lyhyt": "Divin Pinot Noir",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Alkoholiton punaviini",
+   "tuottaja": "Divin",
+   "alue": "Touraine, Loire",
+   "maa": "Ranska",
+   "rypaleet": "Pinot Noir",
+   "tarina": "Divin perustettiin vuonna 2019 Villebois'n viinitarhoille Loiren laaksoon, ja se on alueen alkoholittomien viinien edelläkävijöitä. Divinin Vigneron-sarjan rypäleet tulevat valituilta lohkoilta. Sarjan Pinot Noir kehitettiin vuonna 2024, ja osa viinistä on kypsynyt burgundilaisissa tammitynnyreissä ennen kuin alkoholi poistettiin hellävaraisesti. Alkoholia jää alle 0,5 prosenttia.",
+   "maistele": "Kirsikka, mansikka ja mausteet, hento tammi. Punaviineistä alkoholin poisto on vaikeinta, koska runko ohenee.",
+   "ruoaksi": "Paahdettu lintu, lehmänmaitojuustot, sieniruoat",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Juodaan viinien parin 3+4 aikaan. Lasi 3 on Gamaya, ja Gamay on Pinot Noirin jälkeläinen: sama suku alkoholilla ja ilman. Kysy, maistuuko tämä enemmän viiniltä vai mehulta. Falstaff antoi vuosikerran 2023 viinille 92 pistettä (lähteet ovat ristiriidassa julkaisuvuodesta: 2024 vai 2025). Kuvaukset puhuvat kuivasta viinistä, mutta Falstaffin mukaan sokeria on 27 g/l, joten tämä on kolmikon vähiten makea.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-3-touraine.jpg"
+   ],
+   "alkoholiton": true
+  },
+  {
+   "nimi": "Copenhagen Sparkling Tea Blå",
+   "lyhyt": "Copenhagen teekuohu",
+   "tyyppi": "kuohu",
+   "tyyppiNimi": "Kuohuva tee, alkoholiton",
+   "tuottaja": "Copenhagen Sparkling Tea Company",
+   "alue": "Kööpenhamina",
+   "maa": "Tanska",
+   "rypaleet": "Ei viiniä: 13 teetä, mm. jasmiini-, valko- ja Darjeeling-tee, lisäksi hieman rypälemehua ja sitruunaa",
+   "tarina": "Tämä ei ole viiniä lainkaan. Sommelier Jacob Kocemba alkoi kokeilla kuohuvaa teetä työskennellessään Michelin-ravintolassa Kööpenhaminassa. Hän halusi alkoholittoman juoman, joka toimii ruoan kanssa yhtä hyvin kuin viini. Kocemba perusti yrityksen Bo Sten Hansenin kanssa, ja ensimmäinen pullo myytiin toukokuussa 2017. Teet haudutetaan eri lämpötiloissa ja eri pituisina aikoina, sekoitetaan ja lopuksi lisätään hiilihappo.",
+   "maistele": "Jasmiini, kamomilla ja sitrus, sen jälkeen hunajainen hedelmä. Darjeeling-tee kuivaa suuta kevyesti samaan tapaan kuin viinin tanniini.",
+   "ruoaksi": "Alkupalat, kasvisruoat, kevyet pääruoat, jälkiruoat",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Päätöslasi, juodaan viinien lasin 5 kanssa. Kysy ensin, mistä rypäleestä tämä on tehty, ja paljasta sitten, ettei kyse ole viinistä. Kolmikon makein: noin 50 g/l (vanhempi norjalainen tieto 66 g/l). Viinien lasi 5 on Barbera: vertaa teen tanniinia viinin tanniiniin. Kartta näyttää valmistajan kotikaupungin Kööpenhaminan.",
+   "kuvat": [
+    "/kuvat/alkoholittomat-0312/kartta-4-kopenhagen.jpg"
+   ],
+   "alkoholiton": true
+  }
+ ]
+}

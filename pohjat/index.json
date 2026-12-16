@@ -1,5 +1,17 @@
 [
   {
+    "id": "viinit-1812",
+    "nimi": "Illan viinit",
+    "pvm": "2026-12-18",
+    "asiakas": "18.12. · viinit"
+  },
+  {
+    "id": "alkoholittomat-1812",
+    "nimi": "Illan alkoholittomat",
+    "pvm": "2026-12-18",
+    "asiakas": "18.12. · alkoholittomat"
+  },
+  {
     "id": "uutuudet-1612",
     "nimi": "Uutuustasting",
     "pvm": "2026-12-16",

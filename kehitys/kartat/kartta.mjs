@@ -120,6 +120,28 @@ KARTAT.push(
     joet: [...RANSKA.joet, RHONE] }
 );
 
+// Perjantain viinit 18.12.2026 (viinit-1812). Alkoholittomat-1812 käyttää 3.12. karttoja (Mosel, Touraine, Kööpenhamina).
+const ITAVALTA = {
+  maa: "Austria", alue: [[9.3, 46.0], [17.6, 49.3]],
+  kaupungit: [["Wien", 16.37, 48.21, "o", true], ["Salzburg", 13.04, 47.81, "v"], ["Graz", 15.44, 47.07, "o"],
+    ["Innsbruck", 11.39, 47.27, "o"], ["Linz", 14.29, 48.31, "a"]],
+  joet: [["Tonava", [[12.9, 48.58], [13.45, 48.57], [14.0, 48.37], [14.29, 48.31], [14.6, 48.22], [15.0, 48.18], [15.33, 48.24], [15.6, 48.4], [15.85, 48.37], [16.2, 48.3], [16.37, 48.22], [16.6, 48.15], [17.1, 48.12]], [14.3, 48.62]]],
+  maat: [["SAKSA", 11.7, 48.75], ["TŠEKKI", 15.2, 49.05], ["SVEITSI", 9.75, 46.55], ["ITALIA", 12.2, 46.3], ["SLOVENIA", 14.9, 46.22], ["UNKARI", 17.1, 47.2]],
+  meret: []
+};
+const VERONA = ["Verona", 10.99, 45.44, "a"];
+KARTAT.push(
+  { setti: "viinit-1812", tiedosto: "kartta-1-kremstal", nimi: "Kremstal", lon: 15.6, lat: 48.36, pill: [-44, 22], ...ITAVALTA },
+  { setti: "viinit-1812", tiedosto: "kartta-2-tavel", nimi: "Tavel", lon: 4.70, lat: 44.01, pill: [-64, 12], ...RANSKA,
+    joet: [...RANSKA.joet, RHONE] },
+  { setti: "viinit-1812", tiedosto: "kartta-3-beaujolais", nimi: "Beaujolais", lon: 4.65, lat: 46.12, pill: [-112, -14], ...RANSKA,
+    joet: [...RANSKA.joet, RHONE] },
+  { setti: "viinit-1812", tiedosto: "kartta-4-valpolicella", nimi: "Valpolicella", lon: 10.88, lat: 45.54, pill: [-104, -40], ...ITALIA,
+    kaupungit: [...ITALIA.kaupungit, VERONA] },
+  { setti: "viinit-1812", tiedosto: "kartta-5-langhe-monferrato", nimi: "Langhe ja Monferrato", lon: 8.15, lat: 44.75, pill: [-90, 24], ...ITALIA,
+    kaupungit: ITALIA.kaupungit.map((k) => k[0] === "Genova" ? ["Genova", 8.93, 44.41, "o"] : k) }
+);
+
 function svg(k) {
   const proj = geoMercator().rotate(k.rotate || [0, 0]).fitExtent([[0, 0], [W, H]], { type: "MultiPoint", coordinates: k.alue });
   const p = geoPath(proj);

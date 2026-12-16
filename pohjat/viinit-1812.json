@@ -1,0 +1,153 @@
+{
+ "nimi": "Illan viinit",
+ "kuvaus": "Viisi viiniä Itävallasta, Ranskasta ja Italiasta: rosé ja neljä punaista kevyestä mehevään. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "juontaja": "Topias Haavisto",
+ "kaytaPaljastussanaa": false,
+ "varausLinkki": "https://viinitasting.com",
+ "varausTeksti": "Tuon tastingin teille, te valitsette porukan.",
+ "googleArvioLinkki": "https://g.page/r/Ccf877ZSMJM8ECE/review",
+ "lahjakortti": {
+  "kaytossa": true,
+  "arvo": 40,
+  "tunnus": "1812",
+  "voimassaKk": 12,
+  "myontaja": "Il Top Oy"
+ },
+ "aromit": [
+  "Sitrus",
+  "Mansikka ja vadelma",
+  "Kirsikka",
+  "Puolukka ja karpalo",
+  "Tummat marjat ja luumu",
+  "Rusina ja kuivahedelmät",
+  "Kukat",
+  "Yrtit",
+  "Pippuri ja mausteet",
+  "Vanilja ja tammi",
+  "Maa ja sieni",
+  "Mineraalisuus ja kivi"
+ ],
+ "lopuksi": [
+  {
+   "id": "paras",
+   "kysymys": "Mikä viidestä oli paras?"
+  },
+  {
+   "id": "kevyin",
+   "kysymys": "Missä lasissa oli vähiten alkoholia?",
+   "fakta": {
+    "viini": "Zweigelt 11,5 %, Beaujolais ja Campofiorin 13 %, Tavel ja Barbera 14 %. Vaalea väri ei kerro keveydestä: rosé oli illan vahvimpia viinejä."
+   },
+   "oikea": {
+    "viini": 0
+   }
+  },
+  {
+   "id": "hintalaatu",
+   "kysymys": "Mikä oli illan hinta–laatuvoittaja?",
+   "fakta": {
+    "viini": "Hinnat Alkossa: Briccotondo Barbera 14,99 €, Campofiorin 17,40 €, Duboeuf 17,90 €, Geyerhof 18,99 € ja Guigal Tavel 22,69 €."
+   }
+  }
+ ],
+ "pvm": "2026-12-18",
+ "asiakas": "18.12. · viinit",
+ "sokkotasting": false,
+ "viinit": [
+  {
+   "nimi": "Geyerhof Stockwerk Zweigelt 2025",
+   "lyhyt": "Geyerhof Zweigelt",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Zweigelt",
+   "tuottaja": "Geyerhof (Maierin perhe)",
+   "alue": "Kremstal, Niederösterreich",
+   "maa": "Itävalta",
+   "rypaleet": "Zweigelt",
+   "tarina": "Geyerhof on vanha maatila Oberfuchan kylässä Kremsjoen laaksossa, Tonavan eteläpuolella. Tilasta on merkintöjä jo 1100-luvulta, ja se on kulkenut samassa suvussa 1500-luvulta asti, usein äidiltä tyttärelle. Ilse Maier otti tilan hoitoonsa 1986, ja kaksi vuotta myöhemmin hän ja hänen miehensä Josef siirtyivät luomuun Itävallan ensimmäisten joukossa. Nykyään tilaa pitävät poika Josef ja hänen vaimonsa Maria, ja pellot, karja ja mehiläiset kuuluvat yhä samaan kokonaisuuteen. Stockwerk-viinit tulevat tilan nuoremmilta tarhoilta. Zweigelt on Itävallan yleisin punainen rypäle: Fritz Zweigelt risteytti sen vuonna 1922 St. Laurentista ja Blaufränkischistä.",
+   "maistele": "Kirsikka, puolukka ja punaiset marjat, ripaus pippuria. Kevyt ja vähätanniininen, alkoholia vain 11,5 %. Viini ei näe tammea.",
+   "ruoaksi": "Alkupalat, leikkeleet, kasvisruoat, lohi, pizza. Toimii hieman viilennettynä myös seurusteluviininä.",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 1+2: punaviini ja rosé. Kysy ennen hintoja ja prosentteja: kumpi on vahvempi? Vastaus yllättää: punainen Zweigelt 11,5 %, rosé 14 %. Tarjoile viileähkönä (n. 14–16 °C). Alko: sokeri 2 g/l, hapot 7,3 g/l, luomu ja vegaaninen. Sound of Music -koukku: The Wine Societyn mukaan tilaa hoiti 1920-luvulla Georg von Trapp, laulavan perheen isä. Muuta lähdettä tälle ei löytynyt, joten kerro se Wine Societyn tietona. Tila on Demeter-jäsen vuodesta 2019. Nimikiista: Fritz Zweigelt oli natsipuolueen varhainen jäsen, ja 2018 taiteilijaryhmä ehdotti rypäleelle nimeä Blauer Montag. Rypäleen vanha virallinen rinnakkaisnimi on Rotburger. Alko merkitsee alueeksi Niederösterreichin, Wine Society Kremstalin.",
+   "kuvat": [
+    "/kuvat/viinit-1812/kartta-1-kremstal.jpg"
+   ]
+  },
+  {
+   "nimi": "E. Guigal Tavel 2024",
+   "lyhyt": "Guigal Tavel",
+   "tyyppi": "rose",
+   "tyyppiNimi": "Tavel-rosé",
+   "tuottaja": "E. Guigal",
+   "alue": "Tavel, Etelä-Rhône",
+   "maa": "Ranska",
+   "rypaleet": "Grenache, Cinsault, Syrah, Clairette",
+   "tarina": "Tavel on pieni kylä Rhônen länsirannalla, suoraan Châteauneuf-du-Papea vastapäätä. Se sai appellaation 1936 Ranskan ensimmäisten joukossa, ja siellä saa tehdä vain roséta. Tavelin rosé on perinteisesti tumma, kuiva ja ruokaisa, ja sitä kerrotaan juodun jo Ludvig XIV:n hovissa. Guigalin perusti Étienne Guigal vuonna 1946 Ampuisiin, Côte-Rôtien sydämeen. Kun hän sokeutui tilapäisesti, nuori poika Marcel otti talon hoitaakseen, ja nykyään viinit tekee Marcelin poika Philippe. Guigalista tuli maailmankuulu Côte-Rôtie-viineistään. Tavelin rypäleet tulevat kuudelta tilalta, ja viini tehdään Ampuisissa.",
+   "maistele": "Mansikka, vadelma ja kirsikka, kukkaisuutta ja ripaus sitrusta. Kuiva, täyteläinen ja lämmin: rosé, jossa on punaviinin otetta.",
+   "ruoaksi": "Alkupalat, tapakset, kana, kala, leikkeleet, grilliruoat",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Kuorikontakti 8–12 tuntia (Vintus, Wikin kuorikontakti-raportti). Tavel-perinne: kuoret saavat olla mehun kanssa yön yli. Kysy: maistuuko tämä rosélta vai kevyeltä punaviiniltä? Alko: 14 %, sokeri 1 g/l, hapot 4,7 g/l, eli kuivempi ja vahvempi kuin moni punaviini. Rypälesuhteet ovat maahantuojan aiemmilta vuosikerroilta: Grenache 60 %, Cinsault 15 %, Clairette 10 %, Syrah 10 %, muut 5 %. Alko listaa vain Cinsaultin, Grenachen ja Syrahin. Clairette on valkoinen rypäle. Vain roséta tekeviä appellaatioita on Ranskassa vähän, ja Tavel on niistä tunnetuin. Lähteet eroavat siinä, onko se ainoa. Illan kallein pullo (22,69 €).",
+   "kuvat": [
+    "/kuvat/viinit-1812/kartta-2-tavel.jpg"
+   ]
+  },
+  {
+   "nimi": "Georges Duboeuf Beaujolais-Villages 2023",
+   "lyhyt": "Duboeuf Beaujolais-Villages",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Beaujolais-Villages",
+   "tuottaja": "Les Vins Georges Duboeuf",
+   "alue": "Beaujolais-Villages, Romanèche-Thorins",
+   "maa": "Ranska",
+   "rypaleet": "Gamay",
+   "tarina": "Georges Duboeuf (1933–2020) syntyi viininviljelijöiden sukuun Mâconnais'ssa ja perusti oman kauppahuoneensa vuonna 1964 Romanèche-Thorinsiin Beaujolais'hin. Hän teki Beaujolais Nouveausta maailmanlaajuisen ilmiön, ja häntä alettiin kutsua Beaujolais'n kuninkaaksi ja jopa paaviksi. Talon tunnistaa kukkaetiketistä: sininen ruiskaunokki, valkoinen päivänkakkara ja punainen unikko muodostavat Ranskan lipun värit. Villages-nimi tarkoittaa 38:aa kylää Beaujolais'n pohjoisosan graniittirinteillä, ja niiden viinejä on pidetty perus-Beaujolais'ta parempina. Nykyään taloa johtaa Georgesin poika Franck.",
+   "maistele": "Hapankirsikka, vadelma ja metsämansikka, kevyt yrttisyys. Mehukas ja raikas, tanniinia kohtuullisesti.",
+   "ruoaksi": "Kalkkuna, kana, lohi, pâté ja leikkeleet, pikkusuolaiset",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Lasipari 3+4: kaksi kirsikkaista punaviiniä, toinen raikas ja toinen kuivattujen rypäleiden pehmentämä. Vuosikerta 2023, joten tämä ei ole Nouveau. Beaujolais'n perinne on semihiilihappomaseraatio: kokonaiset tertut, ja käyminen alkaa marjojen sisällä. Duboeufin Signature-Villagesissa maserointi kestää 8–10 päivää (duboeuf.com). Tämän perusviinin aikaa ei löytynyt, joten älä väitä lukua. Gamay on Pinot Noirin jälkeläinen (Pinot × Gouais blanc): alkoholittomien lasi 2 on Pinot Noir. Etiketin kukat: maahantuojan mukaan Georges piirsi ne itse, mutta vuoden 2014 haastattelussa hän kertoi teettäneensä cru-etiketit kuvittajilla. Kerro siis vain, että kukat ovat talon tunnus. Alko merkitsee alueeksi Bourgognen, koska Beaujolais lasketaan hallinnollisesti Suur-Burgundiin. Alko: sokeri 0 g/l.",
+   "kuvat": [
+    "/kuvat/viinit-1812/kartta-3-beaujolais.jpg"
+   ]
+  },
+  {
+   "nimi": "Masi Campofiorin 2023",
+   "lyhyt": "Masi Campofiorin",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Rosso del Veronese",
+   "tuottaja": "Masi Agricola (Boscainin perhe)",
+   "alue": "Valpolicella, Veneto",
+   "maa": "Italia",
+   "rypaleet": "Corvina, Rondinella, Molinara",
+   "tarina": "Boscainin suku korjasi ensimmäisen satonsa vuonna 1772 Vaio dei Masi -nimisestä pikkulaaksosta Valpolicellassa, ja laakso antoi talolle nimen. Vuonna 1964 Guido Boscaini muokkasi vanhaa veronalaista tapaa: tuore viini käytettiin uudelleen Amaronen kuivattujen rypäleiden kuorilla. Näin syntyi Campofiorin, ensimmäinen ripasso-tyylinen viini, joka tuli myyntiin 1967. 1980-luvulla Masi kehitti tekniikkaa: nykyään tuoreeseen viiniin lisätään noin 30 % kokonaisia, osittain kuivattuja rypäleitä, ja viini käy uudelleen. Masi kutsuu sitä kaksoiskäymiseksi. Rypäleet ovat Veronan omia lajikkeita.",
+   "maistele": "Hapankirsikka, punaherukka ja luumu, ripaus mustapippuria ja yrttejä. Täyteläinen ja pehmeä, kuivattujen rypäleiden hilloisuutta.",
+   "ruoaksi": "Haudutetut lihat, porsas, grilliruoat, pastat, miedot juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Vertaa lasiin 3: molemmissa kirsikkaa, mutta tässä on kuivattujen rypäleiden luumua ja pehmeyttä. Kysy: maistuuko rusina tai kuivahedelmä? Etiketissä ei lue Ripasso: viini on vanhempi kuin Valpolicella Ripasso -nimitys, eikä nykyinen tekniikka käytä Amaronen kuoria. Kuivattujen rypäleiden osuus oli 2000-luvulla noin 25 % ja vuosikerrasta 2020 alkaen 30 % (Drinks Business). Alko: 13 %, sokeri 4 g/l (illan makein punainen), hapot 5,3 g/l. Ensimmäisestä vuosikerrasta lähteet eroavat: sato 1964, myyntiin 1967. Masi kutsuu viiniä Supervenetianiksi. Puolitoista vuotta tammessa (aiempi käsikirja, ei tarkistettu tälle vuosikerralle). Alkoholittomien lasi 2 eli Divin Pinot Noir on tämän parin aikana lasissa.",
+   "kuvat": [
+    "/kuvat/viinit-1812/kartta-4-valpolicella.jpg"
+   ]
+  },
+  {
+   "nimi": "Fontanafredda Briccotondo Piemonte Barbera 2025",
+   "lyhyt": "Briccotondo Barbera",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Barbera",
+   "tuottaja": "Fontanafredda",
+   "alue": "Piemonte (Langhe ja Monferrato)",
+   "maa": "Italia",
+   "rypaleet": "Barbera",
+   "tarina": "Fontanafredda sai alkunsa rakkaustarinasta. Italian ensimmäinen kuningas Vittorio Emanuele II hankki maat Serralunga d'Albasta vuonna 1858 rakastetulleen Rosa Vercellanalle. Bela Rosiniksi kutsuttu Rosa oli Savoijin armeijan rumpalin tytär, mutta kuningas aateloi hänet ja nai hänet myöhemmin. Viinitalon perusti 1878 heidän poikansa Emanuele Alberto, Mirafioren kreivi. Vuonna 2008 tilan ostivat Eataly-ketjun perustaja Oscar Farinetti ja Luca Baffigo, ja vuoden 2018 sadosta lähtien Fontanafredda on ollut Piemonten suurin luomusertifioitu viinitalo. Briccotondo tarkoittaa pyöreää kukkulaa. Barberaa kutsutaan Piemontessa kansan viiniksi.",
+   "maistele": "Tumma kirsikka, karhunvatukka ja mustikka, hento mentoli. Keskitäyteläinen ja mehevä, Barberalle tyypillinen raikas happo.",
+   "ruoaksi": "Pasta ja pizza, porsas, grilliruoat, makkarat, kypsät juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Päätöslasi: valitkaa rinnalle suosikkinne aiemmista. Illan edullisin pullo (14,99 €), ja Alkon mukaan yhtä vahva kuin Tavel (14 %). Kysy: tuntuuko suussa enemmän happo vai tanniini? Barbera tunnetaan haposta ja pehmeistä tanniineista, mutta Alko luokittelee tämän tanniiniseksi (3/4). Rypäleet tulevat Langhesta ja Monferratosta, joten nimitys on laaja DOC Piemonte eikä Barbera d'Alba tai d'Asti. Valmistus: käyminen teräksessä 28–30 °C, minkä jälkeen malolaktinen käyminen. Vanhemmissa vuosikerroissa osa kypsyi puoli vuotta tammessa, tätä ei tarkistettu. Perustamisvuodesta on kaksi tietoa: 1858 (maakauppa) ja 1878 (viiniliiketoiminta). Alkoholittomien lasi 3 on kuohuva tee, jonka Darjeeling kuivaa suuta kuin tanniini.",
+   "kuvat": [
+    "/kuvat/viinit-1812/kartta-5-langhe-monferrato.jpg"
+   ]
+  }
+ ]
+}
