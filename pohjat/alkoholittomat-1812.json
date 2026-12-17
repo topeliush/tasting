@@ -43,6 +43,20 @@
    }
   },
   {
+   "id": "paras-pari",
+   "kysymys": "Mikä oli illan paras juoma- ja purtavapari?",
+   "tyyppi": "pari",
+   "juustot": [
+    "Nuori gouda",
+    "Beemster",
+    "Almnäs Tegel",
+    "Tryffelimantelit"
+   ],
+   "fakta": {
+    "viini": "Suola ja rasva pehmentävät tanniinia, ja juuston makeus korostaa juoman happoa. Siksi sama juoma voi maistua eri suupalan kanssa aivan erilaiselta."
+   }
+  },
+  {
    "id": "viinimaisin",
    "kysymys": "Mikä muistutti eniten oikeaa viiniä?",
    "fakta": {

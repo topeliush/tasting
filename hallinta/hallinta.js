@@ -448,7 +448,7 @@
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
       (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
-      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat ja purtavat valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat, joita setissä ei vielä ole.</span></div>' +
+      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja loppukysymykset, joita setissä ei vielä ole.</span></div>' +
       "</div></section>";
 
     // Aromit
@@ -473,12 +473,13 @@
 
     // Lopuksi
     var V = w.viinit.filter(function (x) { return !x.alkoholiton; }), Al = w.viinit.filter(function (x) { return x.alkoholiton; });
-    h += '<section class="h-osio"><h2 class="h-alaotsikko">Lopuksi-kysymykset</h2><p class="h-ohje">1–4 kysymystä kaikista lasien juomista. Vastausvaihtoehdot ovat osallistujan omat juomat ja lopussa En osaa sanoa. Viini + juusto -parissa osallistuja valitsee ensin viinin ja sitten sille juuston. Tähtien keskiarvot näytetään lopuksi automaattisesti.</p>' +
+    h += '<section class="h-osio"><h2 class="h-alaotsikko">Lopuksi-kysymykset</h2><p class="h-ohje">1–4 kysymystä kaikista lasien juomista. Vastausvaihtoehdot ovat osallistujan omat juomat ja lopussa En osaa sanoa. Parikysymyksessä osallistuja valitsee ensin viinin ja sitten sille juuston tai purtavan. Tähtien keskiarvot näytetään lopuksi automaattisesti.</p>' +
       w.lopuksi.map(function (q, i) {
         var pari = q.tyyppi === "pari";
         return '<div class="h-kysymys">' + kentta("lopuksi." + i + ".kysymys", "Kysymys " + (i + 1), q.kysymys) +
-          valinta("lopuksi." + i + ".tyyppi", "Vastaustapa", pari ? "pari" : "", [["", "Valitaan yksi lasi"], ["pari", "Viini + juusto -pari"]]) +
-          (pari ? kentta("lopuksi." + i + ".juustotTeksti", "Juustot (yksi per rivi, 2–6)", q.juustotTeksti != null ? q.juustotTeksti : (q.juustot || []).join("\n"), "textarea") : "") +
+          valinta("lopuksi." + i + ".tyyppi", "Vastaustapa", pari ? "pari" : "", [["", "Valitaan yksi lasi"], ["pari", "Viini + juusto/purtava -pari"]]) +
+          (pari ? kentta("lopuksi." + i + ".juustotTeksti", "Juustot tai purtavat (yksi per rivi, 2–6)", q.juustotTeksti != null ? q.juustotTeksti : (q.juustot || []).join("\n"), "textarea") +
+            (w.purtavat.length ? '<div class="h-rivi"><button class="h-pieni" data-act="pari-purtavat" data-i="' + i + '">Käytä setin purtavia</button></div>' : "") : "") +
           kentta("lopuksi." + i + ".fakta.viini", alkOn ? "Fakta vastauksen jälkeen · viinit" : "Fakta vastauksen jälkeen (valinnainen)", q.fakta.viini, "textarea") +
           (alkOn ? kentta("lopuksi." + i + ".fakta.alkoholiton", "Fakta · alkoholittomat", q.fakta.alkoholiton, "textarea") : "") +
           (pari ? "" : '<div class="h-kaksi">' + oikeaValinta(i, "viini", V, alkOn ? "Oikea vastaus · viinit" : "Oikea vastaus (antaa pisteen)") +
@@ -486,7 +487,7 @@
           '<div class="h-rivi"><button class="h-pieni h-pieni--vaara" data-act="kysymys-pois" data-i="' + i + '">Poista kysymys</button></div></div>';
       }).join("") +
       (w.lopuksi.length < 4 ? '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="kysymys-lisaa">+ Lisää kysymys</button>' +
-        '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="kysymys-lisaa-pari" style="margin-top:var(--vali-2)">+ Lisää viini + juusto -kysymys</button>' : "") + "</section>";
+        '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="kysymys-lisaa-pari" style="margin-top:var(--vali-2)">+ Lisää ' + (w.purtavat.length ? "viini + purtava" : "viini + juusto") + ' -kysymys</button>' : "") + "</section>";
 
     // Muut toiminnot
     h += '<section class="h-osio"><h2 class="h-alaotsikko">Muut</h2><div class="h-rivi">' +
@@ -779,6 +780,7 @@
     });
   }
 
+  function purtavaNimet() { return (muok.purtavat || []).map(function (p) { return String(p.nimi || "").trim(); }).filter(Boolean).slice(0, 6); }
   // Tämän setin oman pohjan (pohjat/<tunnus>.json) purtavat, joita setissä ei vielä ole. Sama purtava tunnistetaan nimestä.
   function haePohjanPurtavat() {
     return fetch("/pohjat/" + encodeURIComponent(muokId) + ".json", { cache: "no-store" })
@@ -791,8 +793,18 @@
             lasit: (p.lasit || []).filter(function (i) { return typeof i === "number" && i >= 0 && i < muok.viinit.length; }), kuvat: (p.kuvat || []).slice() });
           n++;
         });
-        if (n) muutettu = true;
-        return n;
+        // Pohjan loppukysymykset, joita setissä ei vielä ole (tunnistetaan id:stä), samalle paikalle kuin pohjassa. Enintään 4 kysymystä.
+        var q = 0;
+        (Array.isArray(d.lopuksi) ? d.lopuksi : []).forEach(function (x, k) {
+          if (!x || !x.id || !x.kysymys || muok.lopuksi.length >= 4 || muok.lopuksi.some(function (y) { return y.id === x.id; })) return;
+          var f = x.fakta; if (typeof f === "string") f = { viini: f, alkoholiton: f };
+          var uusi = { id: x.id, kysymys: x.kysymys, fakta: f || {}, oikea: x.oikea || {} };
+          if (x.tyyppi === "pari") { uusi.tyyppi = "pari"; uusi.juustot = juustoLista(x); uusi.juustotTeksti = uusi.juustot.join("\n"); }
+          muok.lopuksi.splice(Math.min(k, muok.lopuksi.length), 0, uusi);
+          q++;
+        });
+        if (n || q) muutettu = true;
+        return { purtavat: n, kysymykset: q };
       });
   }
 
@@ -874,14 +886,15 @@
       case "pohja-kuvat":
         t.disabled = true;
         ilmoita("Haetaan kuvia…");
-        var uusiaPurtavia = 0;
-        haePohjanPurtavat().catch(function () { return 0; }).then(function (n) { uusiaPurtavia = n; return haeAiemmatKuvat(); }).then(function (lisatty) {
+        var uudet = { purtavat: 0, kysymykset: 0 };
+        haePohjanPurtavat().catch(function () { return uudet; }).then(function (r) { uudet = r; return haeAiemmatKuvat(); }).then(function (lisatty) {
           var osat = [];
           if (lisatty) osat.push(lisatty + " kuvaa");
-          if (uusiaPurtavia) osat.push(uusiaPurtavia + (uusiaPurtavia === 1 ? " purtava" : " purtavaa"));
-          if (osat.length) { rakenne(); ilmoita(osat.join(" ja ") + " lisätty. Muista tallentaa."); }
-          else { t.disabled = false; ilmoita("Ei uusia kuvia tai purtavia lisättäväksi."); }
-        }, function () { t.disabled = false; if (uusiaPurtavia) rakenne(); ilmoita("Kuvien haku epäonnistui."); });
+          if (uudet.purtavat) osat.push(uudet.purtavat + (uudet.purtavat === 1 ? " purtava" : " purtavaa"));
+          if (uudet.kysymykset) osat.push(uudet.kysymykset + (uudet.kysymykset === 1 ? " kysymys" : " kysymystä"));
+          if (osat.length) { rakenne(); ilmoita(osat.join(", ") + " lisätty. Muista tallentaa."); }
+          else { t.disabled = false; ilmoita("Ei uutta lisättävää."); }
+        }, function () { t.disabled = false; if (uudet.purtavat || uudet.kysymykset) rakenne(); ilmoita("Kuvien haku epäonnistui."); });
         break;
       case "takaisin":
         if (muutettu && !window.confirm("Sinulla on tallentamattomia muutoksia. Poistutaanko silti?")) { e.preventDefault(); return; }
@@ -933,7 +946,14 @@
         if (pkp && pkp.indexOf(muokId + "/") === 0) window.VTData.poistaKuva(pkp).catch(function () {});
         purtavaAuki[i] = true; rakenne(); break;
       case "kysymys-lisaa": muok.lopuksi.push({ id: "q" + Date.now().toString(36), kysymys: "", fakta: {}, oikea: {} }); rakenne(); break;
-      case "kysymys-lisaa-pari": muok.lopuksi.push({ id: "pari" + Date.now().toString(36), kysymys: "Mikä viini- ja juustopari toimi parhaiten?", fakta: {}, oikea: {}, tyyppi: "pari", juustot: [], juustotTeksti: "" }); rakenne(); break;
+      case "kysymys-lisaa-pari":
+        var pjj = purtavaNimet();
+        muok.lopuksi.push({ id: "pari" + Date.now().toString(36), kysymys: pjj.length ? "Mikä oli illan paras viini- ja purtavapari?" : "Mikä viini- ja juustopari toimi parhaiten?", fakta: {}, oikea: {}, tyyppi: "pari", juustot: pjj, juustotTeksti: pjj.join("\n") });
+        rakenne(); break;
+      case "pari-purtavat":
+        var pq = muok.lopuksi[i], pn = purtavaNimet();
+        if (!pn.length) return;
+        pq.juustot = pn; pq.juustotTeksti = pn.join("\n"); rakenne(); break;
       case "kysymys-pois": muok.lopuksi.splice(i, 1); rakenne(); break;
       case "poista-tasting":
         if (!window.confirm("Poistetaanko tasting " + (muok.nimi || muokId) + " pysyvästi? Linkki lakkaa toimimasta.")) return;

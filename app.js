@@ -119,6 +119,22 @@
   // joten yhteiset laskurit, jakaminen ja yhteenvedot toimivat samalla tavalla kuin tavallisissa kysymyksissä.
   function qJuustot(q) { return (q && Array.isArray(q.juustot) ? q.juustot : []).map(function (x) { return String(x || "").trim(); }).filter(Boolean); }
   function onPari(q) { return !!q && q.tyyppi === "pari" && qJuustot(q).length > 0; }
+  // Parikysymyksen toinen puoli voi olla juusto tai mikä tahansa setin purtava (esim. mantelit).
+  function nimiAvain(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function onPurtavaNimi(j) {
+    var k = nimiAvain(j);
+    return !!k && T.purtavat.some(function (p) { var pk = nimiAvain(p.nimi); return pk.indexOf(k) >= 0 || k.indexOf(pk) >= 0; });
+  }
+  function pariSana(q) { var jj = qJuustot(q); return jj.length && jj.every(onPurtavaNimi) ? "purtava" : "juusto"; }
+  function pariEmoji(nimi) {
+    var k = nimiAvain(nimi);
+    if (/mantel|pahkin|cashew|pistaasi/.test(k)) return "🌰";
+    if (/oliivi/.test(k)) return "🫒";
+    if (/kinkku|salami|prosciutto|leike|chorizo|makkara|jamon/.test(k)) return "🥓";
+    if (/suklaa/.test(k)) return "🍫";
+    if (/rypale|viikuna|omena|paarynaa|hedelm|hillo/.test(k)) return "🍇";
+    return "🧀";
+  }
   // Tavallisessa loppukysymyksessä viinien perässä on aina vaihtoehto "En osaa sanoa" (indeksi = lasien määrä).
   var EOS = "En osaa sanoa";
   function qVaihtoehdot(q, l) {
@@ -371,7 +387,7 @@
     return '<ul class="pk pk--n' + (oikea == null ? " pk--karki-vihrea" : "") + '">' + jarj.map(function (o) {
       var v = String(vaihtoehdot[o]), n = luvut[o] || 0, pros = s ? Math.round(100 * n / s) : 0, karki = huippu > 0 && n === huippu && v !== EOS;
       var ix = max ? v.indexOf(" + ") : -1;
-      var nimi = ix > 0 ? esc(v.slice(0, ix)) + '<small class="pk-juusto"><span aria-hidden="true">🧀</span> ' + esc(v.slice(ix + 3)) + "</small>" : esc(v);
+      var nimi = ix > 0 ? esc(v.slice(0, ix)) + '<small class="pk-juusto"><span aria-hidden="true">' + pariEmoji(v.slice(ix + 3)) + "</span> " + esc(v.slice(ix + 3)) + "</small>" : esc(v);
       var merkit = (o === oma ? "<em>sinä</em>" : "") + (karki ? '<em class="pk-merkki">' + (karjet > 1 ? "Tasapeli" : "Suosituin") + "</em>" : "");
       return '<li class="' + (o === oma ? "on-oma " : "") + (o === oikea ? "on-oikea " : "") + (karki ? "on-karki " : "") + (n ? "" : "on-nolla") + '">' +
         '<span class="pk-n" aria-label="' + kpl(n, "ääni", "ääntä") + '">' + n + "</span>" +
@@ -742,7 +758,7 @@
 
   // Parikysymys: ensin klikataan viini, sen alle avautuvat juustot, ja juuston valinta tekee parin.
   function pariKysymys(q, l, L) {
-    var jj = qJuustot(q), nJ = jj.length, v = L.v[q.id];
+    var jj = qJuustot(q), nJ = jj.length, v = L.v[q.id], ps = pariSana(q);
     var auki = L.pv && L.pv[q.id] != null ? L.pv[q.id] : (v != null ? Math.floor(v / nJ) : null);
     var lasit = lVaihtoehdot(l);
     var rivit = lasit.map(function (vt, o) {
@@ -751,17 +767,17 @@
         '<button class="o-vaihtoehto o-pari__viini" data-act="l-pari-viini" data-id="' + esc(q.id) + '" data-o="' + o + '" aria-pressed="' + (o === auki) + '" aria-expanded="' + (o === auki) + '">' +
         '<span class="o-pari__nimi">' + esc(vt) + "</span>" + (valittuJuusto ? '<span class="o-pari__pari">+ ' + esc(valittuJuusto) + "</span>" : "") + "</button>";
       if (o === auki) {
-        r += '<div class="o-pari__juustot" role="group" aria-label="Juusto viinille ' + esc(vt) + '"><span class="o-pari__ohje">Mikä juusto sopi tälle parhaiten?</span>' +
+        r += '<div class="o-pari__juustot" role="group" aria-label="' + iso(ps) + " viinille " + esc(vt) + '"><span class="o-pari__ohje">Mikä ' + ps + " sopi tälle parhaiten?</span>" +
           jj.map(function (ju, k) {
             var arvo = o * nJ + k;
             return '<button class="o-pari__juusto" data-act="l-valitse" data-id="' + esc(q.id) + '" data-o="' + arvo + '" aria-pressed="' + (v === arvo) + '">' +
-              '<span aria-hidden="true">🧀</span> ' + esc(ju) + "</button>";
+              '<span aria-hidden="true">' + pariEmoji(ju) + "</span> " + esc(ju) + "</button>";
           }).join("") + "</div>";
       }
       return r + "</div>";
     }).join("");
     var ohje = v != null ? '<p class="o-pari__valinta">Parisi: <b>' + esc(qVaihtoehdot(q, l)[v]) + "</b></p>"
-      : '<p class="o-pari__valinta o-vaimea">' + (auki == null ? "Valitse ensin viini." : "Valitse vielä juusto.") + "</p>";
+      : '<p class="o-pari__valinta o-vaimea">' + (auki == null ? "Valitse ensin " + sana(T.viinit[linjanViinit(l)[0]]) + "." : "Valitse vielä " + ps + ".") + "</p>";
     return '<fieldset class="o-kysymys o-pari"><legend>' + esc(q.kysymys) + '</legend><div class="o-pari__lista">' + rivit + "</div>" + ohje + "</fieldset>";
   }
   function vertailuNakyma() {
