@@ -940,7 +940,7 @@
     if (l.valinta === "itse") return "Viinitasting.com-lahjakortti " + L.arvo + " €" + (lahjaEta() ? " etätastingiin" : "") + "\n\n" + tiedot + "\n\nKerro koodi, kun varaat " + (lahjaEta() ? "etätastingin." : "tastingin.");
     var alku = l.kenelle.trim() ? "Hei " + l.kenelle.trim() + "!" : "Hei!";
     var v = alku + " Sain viinitastingissa " + L.arvo + " € lahjakortin ja annan sen sinulle. Saat " + L.arvo +
-      (lahjaEta() ? " € alennuksen etätastingista: Viinitasting.com juontaa tastingin teille etäyhteydellä, ja jokainen on mukana omalla puhelimellaan.\n\n"
+      (lahjaEta() ? " € alennuksen etätastingista: Viinitasting.com juontaa tastingin teille etäyhteydellä, missä ikinä viinihetken haluattekin pitää.\n\n"
         : " € alennuksen omasta tastingista, jonka Viinitasting.com tuo teidän tiloihinne.\n\n") + tiedot;
     if (l.tervehdys.trim()) v += "\n\n" + l.tervehdys.trim();
     if (S.nimi) v += "\n\n– " + S.nimi;
