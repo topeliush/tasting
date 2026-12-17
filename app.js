@@ -962,7 +962,7 @@
     if (!S.lahja) { S.lahja = luoLahja(); tallenna(); }
     var l = S.lahja;
     var h = '<div class="o-lahja"><div class="o-lahja__rivi"><span class="o-lahja__summa">' + L.arvo + ' €</span><span class="o-lahja__nimi">Kiitoslahja<small>' + (lahjaEta() ? "alennus etätastingista" : "alennus omasta tastingista") + "</small></span></div>" +
-      "<p>" + (lahjaEta() ? "Käy etätastingiin: juontaja etäyhteydellä, jokainen mukana omalla puhelimellaan. Käytä itse tai anna kaverille lahjaksi." : "Käytä itse tai anna kaverille lahjaksi.") + "</p>" +
+      "<p>" + (lahjaEta() ? "Käy etätastingiin: juontaja etäyhteydellä, missä ikinä viinihetken haluattekin pitää. Käytä itse tai anna kaverille lahjaksi." : "Käytä itse tai anna kaverille lahjaksi.") + "</p>" +
       '<div class="o-valinta" role="group" aria-label="Kenelle lahjakortti">' +
       '<button data-act="lahja-valinta" data-v="itse" aria-pressed="' + (l.valinta === "itse") + '">Käytän itse</button>' +
       '<button data-act="lahja-valinta" data-v="lahja" aria-pressed="' + (l.valinta === "lahja") + '">Annan lahjaksi</button></div></div>';
