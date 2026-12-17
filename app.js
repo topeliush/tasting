@@ -110,6 +110,8 @@
   function lAvain(id, l) { return "L-" + id + "-" + l; }
   function lopuksi() { return T.lopuksi || []; }
   function onPurtavat() { return T.purtavat.length > 0; }
+  // Purtavien lasiehdotukset näkyvät osallistujille vain, jos juontaja on sallinut sen (oletus: ei, jotta ehdotukset eivät ohjaa vastauksia).
+  function naytaPurtavaLasit() { return !!T.purtavaLasitNakyvissa; }
   // Purtavat, jotka on merkitty sopimaan tähän lasiin.
   function lasinPurtavat(i) { return T.purtavat.filter(function (p) { return p.lasit.indexOf(i) >= 0; }); }
   function lyhytNimi(i) { var w = T.viinit[i]; return w.lyhyt || w.nimi; }
@@ -627,20 +629,25 @@
   }
 
   function lasinPurtavatHtml(i) {
-    var l = i < 0 ? [] : lasinPurtavat(i);
+    var l = i < 0 || !naytaPurtavaLasit() ? [] : lasinPurtavat(i);
     if (!l.length) return "";
     return '<div class="o-lasin-purtavat"><h3>Pöydästä tämän kanssa</h3><button class="o-purtava-linkki" data-act="siirry" data-v="purtavat">' +
       l.map(function (p) { return "<span>" + esc(p.nimi) + "</span>"; }).join("") + '<b aria-hidden="true">→</b></button></div>';
   }
   function purtavaLasit(p) {
     var l = p.lasit.filter(onOma).sort(function (a, b) { return a - b; });
-    if (!l.length) return "";
+    if (!l.length || !naytaPurtavaLasit()) return "";
     return '<p class="o-purtava__lasit"><span class="o-label" style="margin:0">Sopii lasien kanssa</span>' + l.map(function (i) {
       return '<button class="o-purtava__lasi" data-act="siirry" data-v="' + i + '"><span class="vt-pallo">' + nro(i) + "</span>" + esc(nakyvissa(i) ? lyhytNimi(i) : "Lasi " + nro(i)) + "</button>";
     }).join("") + "</p>";
   }
   // Isolle näytölle riittää kuvauksen ensimmäinen virke; koko teksti on puhelimissa.
   function ensimmainenVirke(t) { var m = String(t).match(/^[\s\S]*?[.!?](?=\s+[A-ZÅÄÖ0-9])/); return (m ? m[0] : String(t)).trim(); }
+  function jtPurtavaLisat(p) {
+    var l = p.lasit.filter(onOma).sort(function (a, b) { return a - b; }).map(function (i) { return "Lasi " + nro(i) + " · " + lyhytNimi(i); });
+    var h = (l.length && !naytaPurtavaLasit() ? "<p><b>Sopii (vain sinulle):</b> " + esc(l.join(", ")) + "</p>" : "") + (p.juontajalle ? "<p>" + esc(p.juontajalle) + "</p>" : "");
+    return jtLaatikko("Juontajan muistiinpanot", h, "jt--kortissa");
+  }
   function purtavatNakyma() {
     var h = '<section class="o-osio"><h1 class="o-h1">Purtavat</h1>' +
       '<p class="o-ingressi">' + (T.purtavat.length === 1 ? "Pöydässä tänään lasien seurana." : T.purtavat.length + " makua pöydässä tänään lasien seurana.") + " Maista välillä viiniä ja suupalaa yhdessä: moni viini muuttuu ruoan kanssa ihan toiseksi.</p>";
@@ -649,7 +656,7 @@
         kuvaGalleria(p) +
         (p.kuvaus ? '<p style="white-space:pre-line">' + esc(p.kuvaus) + "</p>" : "") +
         purtavaLasit(p) +
-        (JT && p.juontajalle ? jtLaatikko("Juontajan muistiinpanot", "<p>" + esc(p.juontajalle) + "</p>", "jt--kortissa") : "") +
+        (JT ? jtPurtavaLisat(p) : "") +
         "</article>";
     }).join("");
     var ensimmainen = omat()[0];
@@ -1096,7 +1103,7 @@
         '<div class="j-purtavat' + (np > 4 ? " j-purtavat--monta" : np === 4 ? " j-purtavat--nelja" : "") + '" style="grid-template-columns:repeat(' + sarakkeet + ', minmax(0, 1fr))">' + T.purtavat.map(function (p) {
           return '<div class="j-tulos j-purtava">' + (p.kuvat[0] ? kuvaTag(p.kuvat[0], "j-kuva") : "") + "<b>" + esc(p.nimi) + "</b>" +
             (p.kuvaus ? '<span class="j-huomio">' + esc(ensimmainenVirke(p.kuvaus)) + "</span>" : "") +
-            (p.lasit.length ? '<span class="j-purtava__lasit">' + p.lasit.slice().sort(function (a, b) { return a - b; }).map(function (i) { return '<span class="j-pallo">' + nro(i) + "</span>"; }).join("") + "</span>" : "") + "</div>";
+            (p.lasit.length && naytaPurtavaLasit() ? '<span class="j-purtava__lasit">' + p.lasit.slice().sort(function (a, b) { return a - b; }).map(function (i) { return '<span class="j-pallo">' + nro(i) + "</span>"; }).join("") + "</span>" : "") + "</div>";
         }).join("") + "</div>";
     } else if (d.k === "vertailu") {
       h = '<div class="j-rivi"><span class="j-ylatunniste">Yhteenveto</span></div>' +

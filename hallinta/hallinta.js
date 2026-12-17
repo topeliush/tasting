@@ -471,7 +471,9 @@
 
     // Purtavat
     h += '<section class="h-osio"><h2 class="h-alaotsikko">Purtavat</h2><p class="h-ohje">Juustot, leikkeleet ja muut syötävät. Osallistujat näkevät ne omalla Purtavat-välilehdellä ja isolla näytöllä kannen jälkeen. Jos purtavia ei ole, kohtaa ei näytetä ollenkaan.</p>' +
-      (w.purtavat.length ? "<div>" + w.purtavat.map(function (pu, i) { return purtavaLomake(pu, i); }).join("") + "</div>" : "") +
+      (w.purtavat.length ? "<div>" + w.purtavat.map(function (pu, i) { return purtavaLomake(pu, i); }).join("") + "</div>" +
+        '<label class="h-valinta" style="margin-top:var(--vali-3)"><input type="checkbox" data-p="purtavaLasitNakyvissa"' + (w.purtavaLasitNakyvissa ? " checked" : "") + "> Näytä osallistujille ja isolla näytöllä, mihin laseihin purtavat sopivat</label>" +
+        '<p class="h-ohje" style="margin:var(--vali-1) 0 0">Oletuksena pois, jotta ehdotukset eivät ohjaa vastauksia. Lasivalinnat näkyvät silti sinulle juontajan näkymässä.</p>' : "") +
       '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="purtava-lisaa"' + (w.purtavat.length ? ' style="margin-top:var(--vali-3)"' : "") + ">+ Lisää purtava</button></section>";
 
     // Lopuksi
@@ -565,7 +567,7 @@
       '<div class="h-juoma__sisus">' +
       kentta(p + "nimi", "Nimi (esim. Comté 18 kk, Prosciutto di Parma)", pu.nimi) +
       kentta(p + "kuvaus", "Tiedot osallistujille (mitä se on, mistä, mitä kokeilla viinin kanssa)", pu.kuvaus, "textarea") +
-      '<div><span class="h-label">Sopii lasien kanssa (valinnainen)</span><div class="h-lasit">' +
+      '<div><span class="h-label">Sopii lasien kanssa (valinnainen, juontajan muistiinpano)</span><div class="h-lasit">' +
       nimet.map(function (n, k) {
         return '<label class="h-valinta h-valinta--pieni"><input type="checkbox" data-purtava-lasi="' + i + '" data-w="' + k + '"' + ((pu.lasit || []).indexOf(k) >= 0 ? " checked" : "") + "> " + esc(n) + "</label>";
       }).join("") + (nimet.length ? "" : '<span class="h-ohje" style="margin:0">Lisää ensin juomat.</span>') + "</div></div>" +
