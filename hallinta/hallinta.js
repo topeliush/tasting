@@ -1039,6 +1039,8 @@
     render(); window.scrollTo(0, 0);
   });
   window.addEventListener("beforeunload", function (e) { if (muutettu) { e.preventDefault(); e.returnValue = ""; } });
+  // Versiotarkistus (index.html) ei lataa sivua uudelleen, jos muokkaus on kesken.
+  window.VT_KESKEN = function () { return !!muutettu || !!tallentaa; };
 
   /* ---------- Käynnistys ---------- */
   if (!window.VTYhteys || !A.firebase || !A.firebase.apiKey) { valmis = true; render(); return; }

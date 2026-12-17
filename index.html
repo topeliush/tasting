@@ -4,13 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<script>
+/* Versiotarkistus: jos selaimen välimuistissa on vanha sivu, ladataan uusin versio. Nosta numeroa ja versio.json-tiedostoa joka julkaisussa. */
+window.VT_VERSIO = 54;
+(function () {
+  function tarkista() {
+    if (!window.fetch) return;
+    fetch("/versio.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var uusi = d && +d.versio;
+      if (!uusi || uusi <= window.VT_VERSIO) return;
+      if (window.VT_KESKEN && window.VT_KESKEN()) return;
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA")) return;
+      try { if (sessionStorage.getItem("vt-paivitetty-" + uusi)) return; sessionStorage.setItem("vt-paivitetty-" + uusi, "1"); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("_v", uusi); location.replace(u.toString());
+    }).catch(function () {});
+  }
+  tarkista();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tarkista(); });
+})();
+</script>
 <meta name="theme-color" content="#e8d390">
 <title>Viinitasting.com · Tasting</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="/app.js?v=53" as="script">
+<link rel="preload" href="/app.js?v=54" as="script">
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css?v=40">
 <style>
@@ -71,7 +91,7 @@
     t.osoite = location.origin + "/?t=" + (t.kokeilu ? id : t.esikatselu ? esikatselu : tunnus);
     window.TASTING = t;
     document.title = (t.nimi || "Tasting") + " · Viinitasting.com";
-    var s = document.createElement("script"); s.src = "/app.js?v=53"; document.body.appendChild(s);
+    var s = document.createElement("script"); s.src = "/app.js?v=54"; document.body.appendChild(s);
   }
   // Esikatselu hallinnasta: tallentamaton setti tulee selaimen muistista, eikä mitään tallenneta palvelimelle.
   if (esikatselu && /^[a-z0-9-]{1,60}$/.test(esikatselu)) {

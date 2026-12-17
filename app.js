@@ -507,7 +507,7 @@
     if (onPurtavat()) tabit = '<li><button class="o-tab o-tab--loppu o-tab--purtavat" data-act="siirry" data-v="purtavat" aria-current="' + (S.nakyma === "purtavat") + '"><span aria-hidden="true">🧀</span> Purtavat</button></li>' + tabit;
     if (JT) tabit = '<li><button class="o-tab o-tab--loppu o-tab--jt" data-act="siirry" data-v="alku" aria-current="' + (S.nakyma === "alku") + '">Alku</button></li>' + tabit;
     if (lopuksi().length) tabit += '<li><button class="o-tab o-tab--loppu' + (S.loppu.lukittu ? " o-tab--valmis" : "") + '" data-act="siirry" data-v="vertailu" aria-current="' + (S.nakyma === "vertailu") + '">Yhteenveto</button></li>';
-    tabit += '<li><button class="o-tab o-tab--loppu" data-act="siirry" data-v="loppu" aria-current="' + (S.nakyma === "loppu") + '">Kiitos</button></li>';
+    tabit += '<li><button class="o-tab o-tab--loppu" data-act="siirry" data-v="loppu" aria-current="' + (S.nakyma === "loppu") + '">' + loppuNimi() + "</button></li>";
     var linjaNappi = onLinjat() && S.linja ? '<button class="o-linjavaihto' + (S.linja === "alkoholiton" ? " o-linjavaihto--alk" : "") + '" data-act="alkuun">' +
       (S.linja === "alkoholiton" ? "Alkoholittomat" : "Kuohuviinit") + '<span aria-hidden="true">⇄</span><span class="o-piilo">, vaihda setti</span></button>' : "";
     return '<header class="o-yla"><span class="o-yla__nimi">' + (JT ? '<span class="jt-merkki">Juontaja</span> ' : "") + esc(T.nimi) + "</span>" + linjaNappi +
@@ -710,7 +710,7 @@
       h += maistelu(i);
       h += viiniKortti(w, true, onOmatoimi());
       h += '<button class="vt-painike vt-painike--leveä" data-act="seuraava" data-i="' + i + '" data-v="' + (seurNb == null ? loppuNb : seurNb) + '">' +
-        (seurNb == null ? (lopuksi().length ? "Yhteenveto →" : "Kiitos →") : "Seuraava lasi →") + "</button>";
+        (seurNb == null ? (lopuksi().length ? "Yhteenveto →" : loppuNimi() + " →") : "Seuraava lasi →") + "</button>";
       return h + "</section>";
     }
     if (!onAuki(i) && kierrosTila()) {
@@ -751,13 +751,13 @@
       h = '<section class="o-osio"><div class="o-rivi"><span class="vt-pallo">' + nro(i) + '</span><span class="o-vaihe-teksti">Lasin ' + nro(i) + " tiedot</span></div>" + viiniKortti(w) + tulos(w, i);
       if (onKaveriKierros(i) && S.kaveri != null) h += kaveriKortti();
       var sa = seuraavaAskel(i);
-      h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + sa + '">' + (sa === "vertailu" ? "Yhteenveto →" : sa === "loppu" ? "Kiitos →" : kierrosOf(i).indexOf(sa) >= 0 ? "Lasin " + nro(sa) + " tiedot →" : yksittain() ? "Seuraava lasi →" : "Seuraava kierros: lasi " + nro(sa) + " →") + "</button>";
+      h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + sa + '">' + (sa === "vertailu" ? "Yhteenveto →" : sa === "loppu" ? loppuNimi() + " →" : kierrosOf(i).indexOf(sa) >= 0 ? "Lasin " + nro(sa) + " tiedot →" : yksittain() ? "Seuraava lasi →" : "Seuraava kierros: lasi " + nro(sa) + " →") + "</button>";
     } else {
       if (sokko) h += tulos(w, i);
       h += viiniKortti(w);
       var om = omat(), seur = om[om.indexOf(i) + 1];
       var loppuun = lopuksi().length ? "vertailu" : "loppu";
-      h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + (seur == null ? loppuun : seur) + '">' + (seur == null ? (lopuksi().length ? "Yhteenveto →" : "Kiitos →") : "Seuraava lasi →") + "</button>";
+      h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + (seur == null ? loppuun : seur) + '">' + (seur == null ? (lopuksi().length ? "Yhteenveto →" : loppuNimi() + " →") : "Seuraava lasi →") + "</button>";
     }
     return h + "</section>";
   }
@@ -843,7 +843,7 @@
       h += arvioPyynto(true);
     }
     if (JT) h += jtVertailu();
-    h += '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="siirry" data-v="loppu">Kiitos →</button>';
+    h += '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="siirry" data-v="loppu">' + loppuNimi() + " →</button>";
     return h + "</section>";
   }
   function jarjestys() {
@@ -914,6 +914,8 @@
 
   /* ---------- Kiitoslahja ---------- */
   function lahjaKaytossa() { return !!(T.lahjakortti && T.lahjakortti.kaytossa); }
+  // Viimeisen sivun nimi välilehdellä ja siirtymänapeissa.
+  function loppuNimi() { return lahjaKaytossa() ? "Lahja sinulle" : "Kiitos"; }
   // Vaihtoehto: lahjakortti käy vain etätastingiin (juontaja etäyhteydellä, jokainen mukana omalla puhelimellaan). Koodissa tunnus -ETA-.
   function lahjaEta() { return !!(T.lahjakortti && T.lahjakortti.vainEta); }
   function lahjaKohde() { return lahjaEta() ? "etätastingiin" : ""; }
