@@ -849,3 +849,26 @@ html[data-theme="ilta"] body.osallistuja { background: var(--tausta); color: var
 .pk--n .pk-luku { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: start; font-size: 1em; font-weight: 800; color: var(--teksti); white-space: nowrap; }
 .pk--n .pk-pros { font-size: 0.72em; font-weight: 700; color: var(--teksti-vaimea); }
 .j-tulos .pk--n .pk-luku { display: none; }
+
+/* ---------- Purtavat: oma välilehti, lasin vinkki ja iso näyttö. Näkyy vain, jos setissä on purtavia. ---------- */
+.o-tab--purtavat { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.o-tab--purtavat span { font-size: 15px; letter-spacing: 0; }
+.o-purtava .o-kuvat { margin-top: var(--vali-4); }
+.o-purtava .o-kuva { max-height: 62vh; max-height: 62svh; }
+.o-purtava__lasit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vali-2); margin: var(--vali-4) 0 0 !important; }
+.o-purtava__lasit .o-label { flex-basis: 100%; }
+.o-purtava__lasi { display: inline-flex; align-items: center; gap: var(--vali-2); min-height: 40px; padding: 4px 14px 4px 4px; border: 2px solid var(--viiva); border-radius: var(--kulma-pilleri); background: var(--tausta); color: var(--teksti); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.o-osio .o-purtava__lasi .vt-pallo { width: 30px; height: 30px; font-size: 17px; }
+.o-lasin-purtavat { margin-top: var(--vali-4); }
+.o-purtava-linkki { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vali-2); width: 100%; padding: var(--vali-3) var(--vali-4); border: 2px dashed var(--vihrea); border-radius: var(--kulma-l); background: transparent; color: var(--teksti); font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer; }
+.o-purtava-linkki span::before { content: "🧀 "; }
+.o-purtava-linkki b { margin-left: auto; color: var(--vihrea-syva); }
+.j-purtavat { flex: 1; min-height: 0; display: grid; gap: calc(32 * var(--u)); margin-top: calc(40 * var(--u)); }
+.j-purtava { gap: calc(14 * var(--u)); }
+.j-purtava .j-kuva { flex: none; height: calc(300 * var(--u)); object-fit: cover; }
+.j-purtavat--monta { grid-auto-rows: minmax(0, 1fr); }
+.j-purtavat--monta .j-kuva { height: calc(150 * var(--u)); }
+.j-purtava .j-huomio { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(28 * var(--u)); }
+.j-purtavat--monta .j-huomio { -webkit-line-clamp: 2; }
+.j-purtava__lasit { display: flex; gap: calc(10 * var(--u)); margin-top: auto; }
+.j-purtava__lasit .j-pallo { width: calc(56 * var(--u)); height: calc(56 * var(--u)); font-size: calc(32 * var(--u)); }

@@ -122,3 +122,9 @@
 .h-osio--omatoimi { border-left: 10px solid var(--sininen); }
 .h-linkit--ohje { display: block; }
 .h-linkit--ohje > * + * { margin-top: var(--vali-3); }
+
+/* Purtavat */
+.h-purtava { background: var(--pinta); }
+.h-pallo--purtava { background: transparent; font-size: 22px; }
+.h-lasit { display: grid; gap: var(--vali-2); }
+.h-valinta--pieni { font-size: 15px; font-weight: 600; }

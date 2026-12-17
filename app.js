@@ -9,6 +9,12 @@
   T.aromit = Array.isArray(T.aromit) ? T.aromit : [];
   T.lopuksi = Array.isArray(T.lopuksi) ? T.lopuksi : [];
   T.viinit.forEach(function (w) { w.kuvat = Array.isArray(w.kuvat) ? w.kuvat : []; });
+  // Purtavat: vapaaehtoinen lista syötävistä. Ilman purtavia välilehteä ja diaa ei näytetä lainkaan.
+  T.purtavat = (Array.isArray(T.purtavat) ? T.purtavat : []).filter(function (p) { return p && String(p.nimi || "").trim(); }).map(function (p) {
+    return { nimi: String(p.nimi).trim(), kuvaus: p.kuvaus || "", juontajalle: p.juontajalle || "",
+      kuvat: (Array.isArray(p.kuvat) ? p.kuvat : []).filter(Boolean),
+      lasit: (Array.isArray(p.lasit) ? p.lasit : []).filter(function (i) { return typeof i === "number" && i >= 0 && i < T.viinit.length; }) };
+  });
   var TYYPIT = { kuohu: "Kuohuviini", valkoinen: "Valkoviini", rose: "Roséviini", punainen: "Punaviini" };
 
   function esc(s) {
@@ -103,6 +109,9 @@
   function kAvain(i, qi) { return "v" + i + "-" + qi; }
   function lAvain(id, l) { return "L-" + id + "-" + l; }
   function lopuksi() { return T.lopuksi || []; }
+  function onPurtavat() { return T.purtavat.length > 0; }
+  // Purtavat, jotka on merkitty sopimaan tähän lasiin.
+  function lasinPurtavat(i) { return T.purtavat.filter(function (p) { return p.lasit.indexOf(i) >= 0; }); }
   function lyhytNimi(i) { var w = T.viinit[i]; return w.lyhyt || w.nimi; }
   function lVaihtoehdot(l) { return linjanViinit(l).map(function (i) { return "Lasi " + nro(i) + " · " + lyhytNimi(i); }); }
   function lOikea(q, l) { return !onPari(q) && q.oikea && typeof q.oikea[l] === "number" ? q.oikea[l] : null; }
@@ -420,11 +429,11 @@
       app.innerHTML = '<main class="o-kehys">' + ylapalkki() + '<div class="o-vt-sisalto">' + jtAlku() + "</div></main>" + jtAlapalkki();
       sovitaTabit(); paivitaYhteys(); return;
     }
-    if (S.nakyma !== "loppu" && S.nakyma !== "vertailu" && !onOma(S.nakyma)) S.nakyma = omat()[0];
+    if (S.nakyma !== "loppu" && S.nakyma !== "vertailu" && !(S.nakyma === "purtavat" && onPurtavat()) && !onOma(S.nakyma)) S.nakyma = omat()[0];
     if (S.nakyma === "vertailu" && !lopuksi().length) S.nakyma = "loppu";
     if (typeof S.nakyma === "number") varmistaKoonti(S.nakyma);
-    var sisalto = S.nakyma === "loppu" ? yhteenveto() : S.nakyma === "vertailu" ? vertailuNakyma() : viiniNakyma(S.nakyma);
-    if (JT) sisalto = (S.nakyma === "loppu" ? jtLoppu() : typeof S.nakyma === "number" ? jtViiniLive(S.nakyma) : "") + sisalto;
+    var sisalto = S.nakyma === "loppu" ? yhteenveto() : S.nakyma === "vertailu" ? vertailuNakyma() : S.nakyma === "purtavat" ? purtavatNakyma() : viiniNakyma(S.nakyma);
+    if (JT) sisalto = (S.nakyma === "loppu" ? jtLoppu() : S.nakyma === "purtavat" ? jtNaytolle("purtavat") : typeof S.nakyma === "number" ? jtViiniLive(S.nakyma) : "") + sisalto;
     app.innerHTML = esikatseluPalkki() + '<main class="o-kehys">' + ylapalkki() + '<div class="o-vt-sisalto' + (sisaanAnimaatio ? " o-sisaan" : "") + '">' + sisalto + "</div></main>" + (JT ? jtAlapalkki() : "");
     sisaanAnimaatio = false;
     sovitaTabit();
@@ -461,7 +470,7 @@
     if (!vahennaLiiketta && tyyppi === "kiinni") { var k = app.querySelector(".o-aromit-kiinni"), pk = app.querySelector(".o-porukka"); [k, pk].forEach(function (x) { if (x) x.classList.add("o-liuku"); }); }
     if (jalkeen) jalkeen();
   }
-  function jarjestysNro(v) { if (v === "alku") return -2; if (v === "vertailu") return 1000; if (v === "loppu") return 1001; var o = omat().indexOf(v); return o < 0 ? -1 : o; }
+  function jarjestysNro(v) { if (v === "alku") return -2; if (v === "purtavat") return -1.5; if (v === "vertailu") return 1000; if (v === "loppu") return 1001; var o = omat().indexOf(v); return o < 0 ? -1 : o; }
   function vaihdaNakyma(uusi, ennen) {
     var suunta = S.aloitettu && jarjestysNro(uusi) < jarjestysNro(S.nakyma) ? "taakse" : "eteen";
     siirtyma(suunta, function () {
@@ -479,6 +488,7 @@
       var w = T.viinit[i], valmis = onSokko(w) ? onAuki(i) : (S.arviot[i] != null && ((S.aromit[i] || []).length + omatAromit(i).length) > 0);
       return '<li><button class="o-tab' + (valmis ? " o-tab--valmis" : "") + '" data-act="siirry" data-v="' + i + '" aria-current="' + (S.nakyma === i) + '" aria-label="' + iso(sana(w)) + " " + nro(i) + (valmis ? ", valmis" : "") + '">' + nro(i) + (valmis ? '<span class="o-tab__ok" aria-hidden="true">✓</span>' : "") + "</button></li>";
     }).join("");
+    if (onPurtavat()) tabit = '<li><button class="o-tab o-tab--loppu o-tab--purtavat" data-act="siirry" data-v="purtavat" aria-current="' + (S.nakyma === "purtavat") + '"><span aria-hidden="true">🧀</span> Purtavat</button></li>' + tabit;
     if (JT) tabit = '<li><button class="o-tab o-tab--loppu o-tab--jt" data-act="siirry" data-v="alku" aria-current="' + (S.nakyma === "alku") + '">Alku</button></li>' + tabit;
     if (lopuksi().length) tabit += '<li><button class="o-tab o-tab--loppu' + (S.loppu.lukittu ? " o-tab--valmis" : "") + '" data-act="siirry" data-v="vertailu" aria-current="' + (S.nakyma === "vertailu") + '">Yhteenveto</button></li>';
     tabit += '<li><button class="o-tab o-tab--loppu" data-act="siirry" data-v="loppu" aria-current="' + (S.nakyma === "loppu") + '">Kiitos</button></li>';
@@ -589,8 +599,38 @@
       kuvaGalleria(w) +
       (w.maistele ? "<h3>Mitä lasista voi löytää</h3><p>" + esc(w.maistele) + "</p>" : "") +
       (w.ruoaksi ? "<h3>Ruoaksi</h3><p>" + esc(w.ruoaksi) + "</p>" : "") +
+      lasinPurtavatHtml(T.viinit.indexOf(w)) +
       (JT ? jtViiniLisat(w) : "") +
       "</article>";
+  }
+
+  function lasinPurtavatHtml(i) {
+    var l = i < 0 ? [] : lasinPurtavat(i);
+    if (!l.length) return "";
+    return '<div class="o-lasin-purtavat"><h3>Pöydästä tämän kanssa</h3><button class="o-purtava-linkki" data-act="siirry" data-v="purtavat">' +
+      l.map(function (p) { return "<span>" + esc(p.nimi) + "</span>"; }).join("") + '<b aria-hidden="true">→</b></button></div>';
+  }
+  function purtavaLasit(p) {
+    var l = p.lasit.filter(onOma).sort(function (a, b) { return a - b; });
+    if (!l.length) return "";
+    return '<p class="o-purtava__lasit"><span class="o-label" style="margin:0">Sopii lasien kanssa</span>' + l.map(function (i) {
+      return '<button class="o-purtava__lasi" data-act="siirry" data-v="' + i + '"><span class="vt-pallo">' + nro(i) + "</span>" + esc(nakyvissa(i) ? lyhytNimi(i) : "Lasi " + nro(i)) + "</button>";
+    }).join("") + "</p>";
+  }
+  function purtavatNakyma() {
+    var h = '<section class="o-osio"><h1 class="o-h1">Purtavat</h1>' +
+      '<p class="o-ingressi">' + (T.purtavat.length === 1 ? "Pöydässä tänään lasien seurana." : T.purtavat.length + " makua pöydässä tänään lasien seurana.") + " Maista välillä viiniä ja suupalaa yhdessä: moni viini muuttuu ruoan kanssa ihan toiseksi.</p>";
+    h += T.purtavat.map(function (p) {
+      return '<article class="vt-kortti o-viini o-purtava"><h2 class="o-viini__nimi" style="margin-top:0">' + esc(p.nimi) + "</h2>" +
+        kuvaGalleria(p) +
+        (p.kuvaus ? '<p style="white-space:pre-line">' + esc(p.kuvaus) + "</p>" : "") +
+        purtavaLasit(p) +
+        (JT && p.juontajalle ? jtLaatikko("Juontajan muistiinpanot", "<p>" + esc(p.juontajalle) + "</p>", "jt--kortissa") : "") +
+        "</article>";
+    }).join("");
+    var ensimmainen = omat()[0];
+    h += '<button class="vt-painike vt-painike--leveä" data-act="siirry" data-v="' + ensimmainen + '">Lasi ' + nro(ensimmainen) + " →</button>";
+    return h + "</section>";
   }
 
   function tulos(w, i) {
@@ -796,7 +836,8 @@
       if (S.muistiinpanot[i]) r += "\n   " + S.muistiinpanot[i].replace(/\n/g, " ");
       return r;
     });
-    return T.nimi + "\n\n" + rivit.join("\n") + "\n\nViinitasting.com";
+    var syotavat = onPurtavat() ? "\n\nPurtavat: " + T.purtavat.map(function (p) { return p.nimi; }).join(", ") : "";
+    return T.nimi + "\n\n" + rivit.join("\n") + syotavat + "\n\nViinitasting.com";
   }
 
   function yhteenveto() {
@@ -931,6 +972,7 @@
   var dia = store.get(KEY + "-juontaja", 0);
   function diat() {
     var a = [{ k: "kansi" }];
+    if (onPurtavat()) a.push({ k: "purtavat" });
     if (onLinjat()) {
       var V = linjanViinit("viini"), A = linjanViinit("alkoholiton");
       for (var k = 0; k < Math.max(V.length, A.length); k++) {
@@ -1017,6 +1059,15 @@
         '<div class="j-tulokset" style="grid-template-columns:1.5fr 1fr">' +
           tulosKortit(d, "").replace(/^<div class="j-tulokset" style="[^"]*">/, "").replace(/<\/div>$/, "") +
           '<div class="j-tulos">' + ((v.kuvat || [])[0] ? kuvaTag(v.kuvat[0], "j-kuva") : "") + "<b>Mitä lasista voi löytää</b><span class=\"j-huomio\">" + esc(v.maistele || "") + "</span></div></div>";
+    } else if (d.k === "purtavat") {
+      var np = T.purtavat.length, sarakkeet = np <= 3 ? np : np === 4 ? 2 : 3;
+      h = '<div class="j-rivi"><span class="j-ylatunniste">Lasien seurana</span></div>' +
+        '<h1 class="j-otsikko">Purtavat</h1>' +
+        '<div class="j-purtavat' + (np > 3 ? " j-purtavat--monta" : "") + '" style="grid-template-columns:repeat(' + sarakkeet + ', minmax(0, 1fr))">' + T.purtavat.map(function (p) {
+          return '<div class="j-tulos j-purtava">' + (p.kuvat[0] ? kuvaTag(p.kuvat[0], "j-kuva") : "") + "<b>" + esc(p.nimi) + "</b>" +
+            (p.kuvaus ? '<span class="j-huomio">' + esc(p.kuvaus) + "</span>" : "") +
+            (p.lasit.length ? '<span class="j-purtava__lasit">' + p.lasit.slice().sort(function (a, b) { return a - b; }).map(function (i) { return '<span class="j-pallo">' + nro(i) + "</span>"; }).join("") + "</span>" : "") + "</div>";
+        }).join("") + "</div>";
     } else if (d.k === "vertailu") {
       h = '<div class="j-rivi"><span class="j-ylatunniste">Yhteenveto</span></div>' +
         '<h1 class="j-otsikko">' + (lopuksi().length === 1 ? "Vielä yksi kysymys" : "Vielä " + lopuksi().length + " kysymystä") + '</h1><p class="j-ala">Vastaa puhelimessa kohdassa Yhteenveto ja lukitse vastauksesi.</p>' +
@@ -1226,6 +1277,7 @@
   function diaNimi(d) {
     if (!d) return "";
     if (d.k === "kansi") return "Kansi ja QR-koodi";
+    if (d.k === "purtavat") return "Purtavat";
     if (d.k === "loppu") return "Kiitos · kiitoslahja";
     if (d.k === "vertailu") return "Yhteenveto · kysymykset";
     if (d.k === "vtulos") return "Illan tulokset ja tähdet" + (onLinjat() ? (d.l === "alkoholiton" ? " (alkoholittomat)" : " (kuohuviinit)") : "");
@@ -1369,6 +1421,12 @@
         (url ? "" : '<label class="o-label" for="j-osoite">Osallistujien osoite</label><input class="o-kentta" id="j-osoite" placeholder="https://…">') +
         tarkistuslista() +
         muistiinpano("Muista", "Pyydä kaikkia skannaamaan koodi." + (onLinjat() ? " Jokainen valitsee alussa kuohuviinit tai alkoholittomat ja näkee vain omat juomansa." : "") + (lahjaKaytossa() ? " Kerro, että lopussa odottaa kiitoslahja." : ""));
+    } else if (d.k === "purtavat") {
+      h = '<h1 class="p-h1">Purtavat</h1>' +
+        T.purtavat.map(function (p) {
+          var lasit = p.lasit.slice().sort(function (a, b) { return a - b; }).map(function (i) { return "lasi " + nro(i) + (onLinjat() && T.viinit[i].alkoholiton ? " (alkoholiton)" : ""); }).join(", ");
+          return muistiinpano(esc(p.nimi), [p.kuvaus, lasit ? "Sopii: " + lasit : "", p.juontajalle].filter(Boolean).join("\n\n"));
+        }).join("");
     } else if (d.k === "vertailu") {
       h = '<h1 class="p-h1">Yhteenveto</h1>' +
         muistiinpano("Ohje", "Osallistujat vastaavat puhelimessa kohdassa Yhteenveto. Seuraavilla dioilla jaat vastaukset ja tähtien keskiarvot.") +
@@ -1424,7 +1482,7 @@
   function jtDiat(nak) {
     var D = diat(), l = [];
     D.forEach(function (d, k) {
-      if (nak === "alku" ? d.k === "kansi" : nak === "loppu" ? d.k === "loppu" : nak === "vertailu" ? (d.k === "vertailu" || d.k === "vtulos") :
+      if (nak === "alku" ? d.k === "kansi" : nak === "purtavat" ? d.k === "purtavat" : nak === "loppu" ? d.k === "loppu" : nak === "vertailu" ? (d.k === "vertailu" || d.k === "vtulos") :
         (d.i === nak || (d.pari && d.pari.indexOf(nak) >= 0))) l.push(k);
     });
     return l;
@@ -1433,6 +1491,7 @@
     var d = diat()[k];
     if (!d) return "alku";
     if (d.k === "kansi") return "alku";
+    if (d.k === "purtavat") return "purtavat";
     if (d.k === "loppu") return "loppu";
     if (d.k === "vertailu" || d.k === "vtulos") return "vertailu";
     if (d.pari) { var o = d.pari.filter(function (i) { return onOma(i); }); return o.length ? o[0] : d.pari[0]; }
@@ -1664,7 +1723,7 @@
         siirtyma("eteen", function () { S.aloitettu = true; S.nakyma = omat()[0]; tallenna(); renderOsallistuja(); window.scrollTo(0, 0); });
         break;
       case "siirry":
-        var sv = t.dataset.v === "loppu" || t.dataset.v === "vertailu" || t.dataset.v === "alku" ? t.dataset.v : +t.dataset.v;
+        var sv = t.dataset.v === "loppu" || t.dataset.v === "vertailu" || t.dataset.v === "alku" || t.dataset.v === "purtavat" ? t.dataset.v : +t.dataset.v;
         if (sv === S.nakyma) { window.scrollTo({ top: 0, behavior: "smooth" }); break; }
         vaihdaNakyma(sv); kiinnostavat().forEach(haeKoonti); break;
       case "valitse":

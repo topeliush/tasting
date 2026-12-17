@@ -6,7 +6,7 @@
   var Y = null, kayttaja = null, valmis = false;
   var lista = null, pohjat = [], auki = {}, laskut = {}, koosteet = {};
   function emoji(a) { var e = window.VTAromiEmoji ? window.VTAromiEmoji(a) : ""; return e ? e + " " : ""; }
-  var muok = null, muokId = null, muutettu = false, juomaAuki = {}, kuvaVarasto = {};
+  var muok = null, muokId = null, muutettu = false, juomaAuki = {}, purtavaAuki = {}, kuvaVarasto = {};
   var uusiAuki = false, tallentaa = false, lahjat = null, lahjatAuki = false, lahjaHaku = "";
 
   var AROMIT = {
@@ -96,6 +96,18 @@
       w.sokko = true;
       return w;
     });
+    // Purtavat: tyhjät pois. Jos yhtään ei jää, kenttää ei tallenneta, jolloin osallistujat eivät näe Purtavat-kohtaa.
+    var nJuomia = d.viinit.length;
+    d.purtavat = (d.purtavat || []).filter(function (p) { return p && String(p.nimi || "").trim(); }).map(function (p) {
+      var x = { nimi: String(p.nimi).trim() };
+      if (p.kuvaus && String(p.kuvaus).trim()) x.kuvaus = String(p.kuvaus).trim();
+      if (p.juontajalle && String(p.juontajalle).trim()) x.juontajalle = String(p.juontajalle).trim();
+      var lasit = (p.lasit || []).filter(function (i, k, a) { return typeof i === "number" && i >= 0 && i < nJuomia && a.indexOf(i) === k; }).sort(function (a, b) { return a - b; });
+      if (lasit.length) x.lasit = lasit;
+      x.kuvat = (p.kuvat || []).filter(Boolean);
+      return x;
+    });
+    if (!d.purtavat.length) delete d.purtavat;
     d.lopuksi = (d.lopuksi || []).filter(function (q) { return q.kysymys && q.kysymys.trim(); }).map(function (q) {
       var f = {}, o = {};
       ["viini", "alkoholiton"].forEach(function (l) {
@@ -115,6 +127,7 @@
     var d = kopio(t);
     d.aromit = d.aromit || [];
     d.viinit = d.viinit || [];
+    d.purtavat = (d.purtavat || []).map(function (p) { return { nimi: p.nimi || "", kuvaus: p.kuvaus || "", juontajalle: p.juontajalle || "", lasit: (p.lasit || []).slice(), kuvat: (p.kuvat || []).slice() }; });
     d.lopuksi = (d.lopuksi || []).map(function (q) {
       var f = q.fakta;
       if (typeof f === "string") f = { viini: f, alkoholiton: f };
@@ -418,7 +431,7 @@
         if (lista === null) { app.innerHTML = '<main class="h-kehys"><p class="h-ohje">Ladataan…</p></main>'; return; }
         app.innerHTML = '<main class="h-kehys">' + yla("") + '<p class="h-ohje">Tastingia ei löytynyt.</p><a class="vt-linkki" href="#">Takaisin listaan</a></main>'; return;
       }
-      muok = normalisoi(t); muokId = id; muutettu = false; juomaAuki = {};
+      muok = normalisoi(t); muokId = id; muutettu = false; juomaAuki = {}; purtavaAuki = {};
     }
     var w = muok, alkOn = w.viinit.some(function (x) { return x.alkoholiton; });
     var h = '<main class="h-kehys">' + yla('<a class="vt-linkki" href="#" data-act="takaisin">← Tastingit</a>') +
@@ -452,6 +465,11 @@
         return juomaLomake(v, i, nro);
       }).join("") + "</div>" +
       '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="juoma-lisaa">+ Lisää juoma</button></section>';
+
+    // Purtavat
+    h += '<section class="h-osio"><h2 class="h-alaotsikko">Purtavat</h2><p class="h-ohje">Juustot, leikkeleet ja muut syötävät. Osallistujat näkevät ne omalla Purtavat-välilehdellä ja isolla näytöllä kannen jälkeen. Jos purtavia ei ole, kohtaa ei näytetä ollenkaan.</p>' +
+      (w.purtavat.length ? "<div>" + w.purtavat.map(function (pu, i) { return purtavaLomake(pu, i); }).join("") + "</div>" : "") +
+      '<button class="vt-painike vt-painike--toissijainen vt-painike--leveä" data-act="purtava-lisaa"' + (w.purtavat.length ? ' style="margin-top:var(--vali-3)"' : "") + ">+ Lisää purtava</button></section>";
 
     // Lopuksi
     var V = w.viinit.filter(function (x) { return !x.alkoholiton; }), Al = w.viinit.filter(function (x) { return x.alkoholiton; });
@@ -529,6 +547,45 @@
       '<button class="h-pieni" data-act="juoma-alas" data-i="' + i + '"' + (i === muok.viinit.length - 1 ? " disabled" : "") + ">↓ Alas</button>" +
       '<button class="h-pieni h-pieni--vaara" data-act="juoma-pois" data-i="' + i + '">Poista juoma</button></div>' +
       "</div></details>";
+  }
+
+  // Lasien nimet samassa numeroinnissa kuin Juomat-osiossa: viinit ja alkoholittomat omina sarjoinaan.
+  function lasiNimet() {
+    var nV = 0, nA = 0;
+    return muok.viinit.map(function (v) { return (v.alkoholiton ? "Alkoholiton " + (++nA) : "Lasi " + (++nV)) + " · " + (v.lyhyt || v.nimi || "nimetön"); });
+  }
+  function purtavaLomake(pu, i) {
+    var p = "purtavat." + i + ".", kuvat = pu.kuvat || [], nimet = lasiNimet();
+    return '<details class="h-juoma h-purtava" data-purtava="' + i + '"' + (purtavaAuki[i] ? " open" : "") + ">" +
+      '<summary><span class="h-pallo h-pallo--purtava" aria-hidden="true">🧀</span><b>' + esc(pu.nimi || "Uusi purtava") + "<small>" + esc(purtavaYhteenveto(pu)) + "</small></b></summary>" +
+      '<div class="h-juoma__sisus">' +
+      kentta(p + "nimi", "Nimi (esim. Comté 18 kk, Prosciutto di Parma)", pu.nimi) +
+      kentta(p + "kuvaus", "Tiedot osallistujille (mitä se on, mistä, mitä kokeilla viinin kanssa)", pu.kuvaus, "textarea") +
+      '<div><span class="h-label">Sopii lasien kanssa (valinnainen)</span><div class="h-lasit">' +
+      nimet.map(function (n, k) {
+        return '<label class="h-valinta h-valinta--pieni"><input type="checkbox" data-purtava-lasi="' + i + '" data-w="' + k + '"' + ((pu.lasit || []).indexOf(k) >= 0 ? " checked" : "") + "> " + esc(n) + "</label>";
+      }).join("") + (nimet.length ? "" : '<span class="h-ohje" style="margin:0">Lisää ensin juomat.</span>') + "</div></div>" +
+      kentta(p + "juontajalle", "Omat muistiinpanot (vain juontajalle)", pu.juontajalle, "textarea") +
+      '<div><span class="h-label">Kuvat (enintään ' + MAX_KUVAT + ")</span><div class=\"h-kuvat\">" +
+      kuvat.map(function (k, j) {
+        return '<div class="h-kuva"><img data-kuva="' + esc(k) + '" alt=""><button data-act="purtava-kuva-pois" data-i="' + i + '" data-j="' + j + '" aria-label="Poista kuva">×</button></div>';
+      }).join("") +
+      (kuvat.length < MAX_KUVAT ? '<label class="h-kuva h-kuva--lisaa">+ Lisää kuva<input type="file" accept="image/*" data-purtava-kuva-input="' + i + '"></label>' : "") +
+      "</div></div>" +
+      '<div class="h-rivi"><button class="h-pieni" data-act="purtava-ylos" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑ Ylös</button>" +
+      '<button class="h-pieni" data-act="purtava-alas" data-i="' + i + '"' + (i === muok.purtavat.length - 1 ? " disabled" : "") + ">↓ Alas</button>" +
+      '<button class="h-pieni h-pieni--vaara" data-act="purtava-pois" data-i="' + i + '">Poista purtava</button></div>' +
+      "</div></details>";
+  }
+  function purtavaYhteenveto(pu) {
+    var n = (pu.lasit || []).length, k = (pu.kuvat || []).length;
+    return [n ? (n === 1 ? "1 lasi" : n + " lasia") : "", k ? (k === 1 ? "1 kuva" : k + " kuvaa") : ""].filter(Boolean).join(" · ") || "Täydennä tiedot";
+  }
+  // Kun juomien järjestys muuttuu tai juoma poistetaan, purtavien lasiviittaukset seuraavat mukana.
+  function siirraPurtavienLasit(kartta) {
+    (muok.purtavat || []).forEach(function (pu) {
+      pu.lasit = (pu.lasit || []).map(kartta).filter(function (x) { return typeof x === "number" && x >= 0; });
+    });
   }
 
   function aseta(polku, arvo) {
@@ -615,7 +672,12 @@
         return Promise.all((w.kuvat || []).map(function (k) {
           return window.VTData.haeKuva(k).then(function (src) { return src ? window.VTData.tallennaKuva(id, src) : null; });
         })).then(function (uudet) { w.kuvat = uudet.filter(Boolean); });
-      }));
+      }).concat((data.purtavat || []).map(function (pu) {
+        return Promise.all((pu.kuvat || []).map(function (k) {
+          if (/^(\/|https?:)/.test(String(k))) return k;
+          return window.VTData.haeKuva(k).then(function (src) { return src ? window.VTData.tallennaKuva(id, src) : null; });
+        })).then(function (uudet) { pu.kuvat = uudet.filter(Boolean); });
+      })));
     } else {
       var laji = pohja.split(":")[1] || "kuohu";
       data = Object.assign(kopio(PERUS), { aromit: AROMIT[laji].slice(), viinit: [], lopuksi: [
@@ -818,16 +880,37 @@
       case "juoma-pois":
         if (!window.confirm("Poistetaanko juoma " + (muok.viinit[i].nimi || "") + "?")) return;
         (muok.viinit[i].kuvat || []).forEach(function (k) { if (k.indexOf(muokId + "/") === 0) window.VTData.poistaKuva(k).catch(function () {}); });
-        muok.viinit.splice(i, 1); juomaAuki = {}; rakenne(); break;
+        muok.viinit.splice(i, 1); juomaAuki = {};
+        siirraPurtavienLasit(function (x) { return x === i ? -1 : x > i ? x - 1 : x; });
+        rakenne(); break;
       case "juoma-ylos": case "juoma-alas":
         var j = act === "juoma-ylos" ? i - 1 : i + 1;
         if (j < 0 || j >= muok.viinit.length) return;
         var tmp = muok.viinit[i]; muok.viinit[i] = muok.viinit[j]; muok.viinit[j] = tmp;
+        siirraPurtavienLasit(function (x) { return x === i ? j : x === j ? i : x; });
         juomaAuki = {}; juomaAuki[j] = true; rakenne(); break;
       case "kuva-pois":
         var kp = muok.viinit[i].kuvat.splice(+t.dataset.j, 1)[0];
         if (kp && kp.indexOf(muokId + "/") === 0) window.VTData.poistaKuva(kp).catch(function () {});
         juomaAuki[i] = true; rakenne(); break;
+      case "purtava-lisaa":
+        muok.purtavat.push({ nimi: "", kuvaus: "", juontajalle: "", lasit: [], kuvat: [] });
+        purtavaAuki[muok.purtavat.length - 1] = true; rakenne();
+        setTimeout(function () { var n = document.getElementById("f-purtavat-" + (muok.purtavat.length - 1) + "-nimi"); if (n) n.focus(); }, 0);
+        break;
+      case "purtava-pois":
+        if (!window.confirm("Poistetaanko purtava " + (muok.purtavat[i].nimi || "") + "?")) return;
+        (muok.purtavat[i].kuvat || []).forEach(function (k) { if (k.indexOf(muokId + "/") === 0) window.VTData.poistaKuva(k).catch(function () {}); });
+        muok.purtavat.splice(i, 1); purtavaAuki = {}; rakenne(); break;
+      case "purtava-ylos": case "purtava-alas":
+        var pj = act === "purtava-ylos" ? i - 1 : i + 1;
+        if (pj < 0 || pj >= muok.purtavat.length) return;
+        var ptmp = muok.purtavat[i]; muok.purtavat[i] = muok.purtavat[pj]; muok.purtavat[pj] = ptmp;
+        purtavaAuki = {}; purtavaAuki[pj] = true; rakenne(); break;
+      case "purtava-kuva-pois":
+        var pkp = muok.purtavat[i].kuvat.splice(+t.dataset.j, 1)[0];
+        if (pkp && pkp.indexOf(muokId + "/") === 0) window.VTData.poistaKuva(pkp).catch(function () {});
+        purtavaAuki[i] = true; rakenne(); break;
       case "kysymys-lisaa": muok.lopuksi.push({ id: "q" + Date.now().toString(36), kysymys: "", fakta: {}, oikea: {} }); rakenne(); break;
       case "kysymys-lisaa-pari": muok.lopuksi.push({ id: "pari" + Date.now().toString(36), kysymys: "Mikä viini- ja juustopari toimi parhaiten?", fakta: {}, oikea: {}, tyyppi: "pari", juustot: [], juustotTeksti: "" }); rakenne(); break;
       case "kysymys-pois": muok.lopuksi.splice(i, 1); rakenne(); break;
@@ -842,6 +925,7 @@
   app.addEventListener("toggle", function (e) {
     var d = e.target;
     if (d.dataset && d.dataset.juoma != null) juomaAuki[+d.dataset.juoma] = d.open;
+    if (d.dataset && d.dataset.purtava != null) purtavaAuki[+d.dataset.purtava] = d.open;
   }, true);
   app.addEventListener("input", function (e) {
     if (e.target.dataset && e.target.dataset.lahjahaku) { lahjaHaku = e.target.value; suodataLahjat(); return; }
@@ -850,6 +934,10 @@
     aseta(p, t.type === "number" ? (t.value === "" ? "" : +t.value) : t.value);
     if (/^lopuksi\.\d+\.juustotTeksti$/.test(p)) { var jq = muok.lopuksi[+p.split(".")[1]]; jq.juustot = juustoLista(jq); }
     merkitse();
+    if (/^purtavat\.\d+\.nimi$/.test(p)) {
+      var pi = +p.split(".")[1], pv = muok.purtavat[pi], ps = document.querySelector('[data-purtava="' + pi + '"] summary b');
+      if (ps) ps.innerHTML = esc(pv.nimi || "Uusi purtava") + "<small>" + esc(purtavaYhteenveto(pv)) + "</small>";
+    }
     if (/^viinit\.\d+\.(nimi|alue|maa)$/.test(p)) {
       var i = +p.split(".")[1], v = muok.viinit[i], s = document.querySelector('[data-juoma="' + i + '"] summary b');
       if (s) s.innerHTML = esc(v.nimi || "Uusi juoma") + "<small>" + (v.alkoholiton ? "Alkoholiton · " : "") + esc([v.alue, v.maa].filter(Boolean).join(", ") || "Täydennä tiedot") + "</small>";
@@ -863,6 +951,24 @@
       pienenna(t.files[0]).then(function (d) { return window.VTData.tallennaKuva(muokId, d).then(function (polku) { kuvaVarasto[polku] = d; return polku; }); })
         .then(function (polku) { muok.viinit[i].kuvat = (muok.viinit[i].kuvat || []).concat([polku]); juomaAuki[i] = true; rakenne(); ilmoita("Kuva lisätty. Muista tallentaa."); },
           function () { ilmoita("Kuvan lataus epäonnistui."); });
+      return;
+    }
+    if (t.dataset && t.dataset.purtavaKuvaInput != null && t.files && t.files[0]) {
+      var pki = +t.dataset.purtavaKuvaInput;
+      ilmoita("Ladataan kuvaa…");
+      pienenna(t.files[0]).then(function (d) { return window.VTData.tallennaKuva(muokId, d).then(function (polku) { kuvaVarasto[polku] = d; return polku; }); })
+        .then(function (polku) { muok.purtavat[pki].kuvat = (muok.purtavat[pki].kuvat || []).concat([polku]); purtavaAuki[pki] = true; rakenne(); ilmoita("Kuva lisätty. Muista tallentaa."); },
+          function () { ilmoita("Kuvan lataus epäonnistui."); });
+      return;
+    }
+    if (t.dataset && t.dataset.purtavaLasi != null && muok) {
+      var pl = muok.purtavat[+t.dataset.purtavaLasi], wk = +t.dataset.w;
+      pl.lasit = (pl.lasit || []).filter(function (x) { return x !== wk; });
+      if (t.checked) pl.lasit.push(wk);
+      pl.lasit.sort(function (a, b) { return a - b; });
+      merkitse();
+      var ls = document.querySelector('[data-purtava="' + t.dataset.purtavaLasi + '"] summary b');
+      if (ls) ls.innerHTML = esc(pl.nimi || "Uusi purtava") + "<small>" + esc(purtavaYhteenveto(pl)) + "</small>";
       return;
     }
     var p = t.dataset && t.dataset.p;

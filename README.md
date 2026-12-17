@@ -22,6 +22,11 @@ Tastingien sisältö ja kuvat ovat Firestoressa (`tastingit/{tunnus}`, `tastingi
 - Sokkotastingissa (`sokkotasting: true`) hallinnan Paljastus-valinta: **Pareittain** (oletus: 1+2, 3+4 … ja viimeisen lasin viereen jokainen valitsee suosikkinsa) tai **Jokaisen lasin jälkeen** (`sokkoTapa: "yksi"`: viini paljastuu heti, kun se on arvioitu). Jos valintaa ei ole tallennettu, enintään kolmen lasin setti paljastetaan lasi kerrallaan ja isompi pareittain.
 - Tavallisten loppukysymysten vaihtoehdoissa on lasien perässä aina **En osaa sanoa** (vastausindeksi = lasien määrä). Se ei voi olla suosituin. Viini + juusto -parikysymyksissä sitä ei ole.
 
+## Purtavat
+- Setin kenttä `purtavat` (vapaaehtoinen): lista `{ nimi, kuvaus, lasit, juontajalle, kuvat }`. `lasit` on juomien indeksit (`viinit`-listan järjestys, 0 = ensimmäinen), `kuvat` kuten viineillä.
+- Hallinnassa osio Purtavat juomien jälkeen. Juomien siirto ja poisto päivittävät lasiviittaukset. Tallennus jättää kentän pois, jos purtavia ei ole.
+- Osallistujalla oma välilehti **Purtavat** lasien edessä, ja viinin tiedoissa linkki siihen sopiviin purtaviin. Isolla näytöllä dia Purtavat kannen jälkeen, ja juontajan ohjauksessa muistiinpanot. Ilman purtavia mitään näistä ei näytetä.
+
 ## Omatoimisetit
 - **Omatoimipohja** (`pohja: true`): hallinnan Uusi tasting → Käyttö: Omatoimipohja. Ei avaudu linkillä kenellekään (Firestore-säännöt), testataan Esikatsele-napilla. Tunnus `pohja-<nimi>`.
 - **Omatoimisetti asiakkaalle** (`omatoimi: true`, `voimassaAstiMs`): Uusi tasting → Pohja: Kopio pohjasta → Käyttö: Omatoimisetti asiakkaalle. Saa arvaamattoman tunnuksen `o-` + 12 merkkiä ja on voimassa 30 pv. Linkit ja QR -kohdassa: Kopioi viesti asiakkaalle ja Jatka 30 pv.
