@@ -573,6 +573,12 @@
         '<button class="vt-painike vt-painike--pieni" data-act="oma-lisaa" data-i="' + i + '">Lisää</button></div>' +
         (omat.length ? '<div class="o-omat-lista">' + omatChipit + "</div>" : "") + "</div>") +
       "</fieldset>";
+    // Juontajan näkymässä aromiruudut ovat avattavan otsikon alla: omat valinnat eivät mene laskureihin, joten ne ovat vain testausta varten.
+    if (JT) {
+      var valmisNappi = (lukittu || sokko) ? "" : '<button class="vt-painike vt-painike--leveä o-aromit-valmis" data-act="aromit-kiinni" data-i="' + i + '">Valmis, näytä porukka</button>';
+      return '<details class="jt-aromit"' + (jtAromitAuki ? " open" : "") + '><summary><span class="jt-aromit__otsikko">Aromivalinnat</span><span class="jt-aromit__ohje">Sama näkymä kuin vierailla. Omat valintasi eivät mene laskureihin.</span></summary>' +
+        aromiOsa + valmisNappi + "</details>" + tahtiOsa + porukka;
+    }
     if (lukittu || sokko) return aromiOsa + tahtiOsa + porukka;
     return aromiOsa + tahtiOsa +
       '<button class="vt-painike vt-painike--leveä o-aromit-valmis" data-act="aromit-kiinni" data-i="' + i + '">Valmis, näytä porukka</button>' +
@@ -1616,8 +1622,11 @@
     renderOsallistuja();
     window.scrollTo(0, y);
   }
-  var ohjelmaAuki = false;
-  document.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("p-ohjelma")) ohjelmaAuki = e.target.open; }, true);
+  var ohjelmaAuki = false, jtAromitAuki = false;
+  document.addEventListener("toggle", function (e) {
+    if (e.target.classList && e.target.classList.contains("p-ohjelma")) ohjelmaAuki = e.target.open;
+    if (e.target.classList && e.target.classList.contains("jt-aromit")) jtAromitAuki = e.target.open;
+  }, true);
   function vieritaDiaan(k) {
     var el = document.getElementById("p-dia-" + k);
     if (!el) return;

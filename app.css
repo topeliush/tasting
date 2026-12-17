@@ -877,3 +877,15 @@ html[data-theme="ilta"] body.osallistuja { background: var(--tausta); color: var
 .j-purtava .j-huomio { flex: none; }
 .j-purtava__lasit { display: flex; gap: calc(10 * var(--u)); margin-top: auto; }
 .j-purtava__lasit .j-pallo { width: calc(56 * var(--u)); height: calc(56 * var(--u)); font-size: calc(32 * var(--u)); }
+
+/* Juontajan näkymä: aromiruudut avattavan otsikon alla */
+.jt-aromit { border: 2px dashed var(--jt); border-radius: var(--kulma-l); background: var(--pinta); }
+.jt-aromit > summary { display: flex; flex-direction: column; gap: 2px; padding: var(--vali-3) calc(var(--vali-4) + 28px) var(--vali-3) var(--vali-4); list-style: none; cursor: pointer; position: relative; }
+.jt-aromit > summary::-webkit-details-marker { display: none; }
+.jt-aromit > summary::after { content: "▾"; position: absolute; right: var(--vali-4); top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--jt); transition: transform 0.2s ease; }
+.jt-aromit[open] > summary::after { transform: translateY(-50%) rotate(180deg); }
+.jt-aromit__otsikko { font-family: var(--font-otsikko); font-size: 21px; line-height: 1.2; }
+.jt-aromit__ohje { font-size: 13px; color: var(--teksti-vaimea); }
+.jt-aromit[open] > summary { border-bottom: 1.5px dotted var(--viiva); }
+.jt-aromit > .o-kysymys { border: 0; background: transparent; }
+.jt-aromit > .o-aromit-valmis { margin: 0 var(--vali-4) var(--vali-4); width: calc(100% - 2 * var(--vali-4)); }
