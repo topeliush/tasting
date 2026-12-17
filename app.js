@@ -914,13 +914,16 @@
 
   /* ---------- Kiitoslahja ---------- */
   function lahjaKaytossa() { return !!(T.lahjakortti && T.lahjakortti.kaytossa); }
+  // Vaihtoehto: lahjakortti käy vain etätastingiin (juontaja videoyhteydellä, maistelukortit postissa). Koodissa tunnus -ETA-.
+  function lahjaEta() { return !!(T.lahjakortti && T.lahjakortti.vainEta); }
+  function lahjaKohde() { return lahjaEta() ? "etätastingiin" : ""; }
   function luoLahja() {
     var L = T.lahjakortti, merkit = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", loppu = "";
     var luvut = new Uint8Array(4);
     try { crypto.getRandomValues(luvut); } catch (e) { for (var k = 0; k < 4; k++) luvut[k] = Math.floor(Math.random() * 256); }
     for (var j = 0; j < 4; j++) loppu += merkit[luvut[j] % merkit.length];
     var voimassa = new Date(); voimassa.setMonth(voimassa.getMonth() + (L.voimassaKk || 12));
-    return { koodi: "VT" + L.arvo + "-" + (L.tunnus || "TASTING").toUpperCase() + "-" + loppu, voimassa: voimassa.toISOString(), valinta: null, kenelle: "", tervehdys: "" };
+    return { koodi: "VT" + L.arvo + (lahjaEta() ? "-ETA" : "") + "-" + (L.tunnus || "TASTING").toUpperCase() + "-" + loppu, voimassa: voimassa.toISOString(), valinta: null, kenelle: "", tervehdys: "" };
   }
   // Koodi talteen juontajalle (hallinta → Lahjakortit), jotta sen aitouden voi tarkistaa. Tallennetaan kerran.
   function tallennaLahjaTalteen() {
@@ -934,10 +937,11 @@
   function lahjaViesti() {
     var L = T.lahjakortti, l = S.lahja, osoite = lyhyt(T.varausLinkki);
     var tiedot = "Koodi: " + l.koodi + "\nVoimassa " + pvm(l.voimassa) + " asti.\nVaraa: " + osoite;
-    if (l.valinta === "itse") return "Viinitasting.com-lahjakortti " + L.arvo + " €\n\n" + tiedot + "\n\nKerro koodi, kun varaat tastingin.";
+    if (l.valinta === "itse") return "Viinitasting.com-lahjakortti " + L.arvo + " €" + (lahjaEta() ? " etätastingiin" : "") + "\n\n" + tiedot + "\n\nKerro koodi, kun varaat " + (lahjaEta() ? "etätastingin." : "tastingin.");
     var alku = l.kenelle.trim() ? "Hei " + l.kenelle.trim() + "!" : "Hei!";
     var v = alku + " Sain viinitastingissa " + L.arvo + " € lahjakortin ja annan sen sinulle. Saat " + L.arvo +
-      " € alennuksen omasta tastingista, jonka Viinitasting.com tuo teidän tiloihinne.\n\n" + tiedot;
+      (lahjaEta() ? " € alennuksen etätastingista: Viinitasting.com juontaa tastingin teille videoyhteydellä, ja maistelukortit tulevat postissa etukäteen.\n\n"
+        : " € alennuksen omasta tastingista, jonka Viinitasting.com tuo teidän tiloihinne.\n\n") + tiedot;
     if (l.tervehdys.trim()) v += "\n\n" + l.tervehdys.trim();
     if (S.nimi) v += "\n\n– " + S.nimi;
     return v;
@@ -957,8 +961,8 @@
     var L = T.lahjakortti;
     if (!S.lahja) { S.lahja = luoLahja(); tallenna(); }
     var l = S.lahja;
-    var h = '<div class="o-lahja"><div class="o-lahja__rivi"><span class="o-lahja__summa">' + L.arvo + ' €</span><span class="o-lahja__nimi">Kiitoslahja<small>alennus omasta tastingista</small></span></div>' +
-      "<p>Käytä itse tai anna kaverille lahjaksi.</p>" +
+    var h = '<div class="o-lahja"><div class="o-lahja__rivi"><span class="o-lahja__summa">' + L.arvo + ' €</span><span class="o-lahja__nimi">Kiitoslahja<small>' + (lahjaEta() ? "alennus etätastingista" : "alennus omasta tastingista") + "</small></span></div>" +
+      "<p>" + (lahjaEta() ? "Käy etätastingiin: juontaja videoyhteydellä, maistelukortit postissa etukäteen. Käytä itse tai anna kaverille lahjaksi." : "Käytä itse tai anna kaverille lahjaksi.") + "</p>" +
       '<div class="o-valinta" role="group" aria-label="Kenelle lahjakortti">' +
       '<button data-act="lahja-valinta" data-v="itse" aria-pressed="' + (l.valinta === "itse") + '">Käytän itse</button>' +
       '<button data-act="lahja-valinta" data-v="lahja" aria-pressed="' + (l.valinta === "lahja") + '">Annan lahjaksi</button></div></div>';
@@ -976,7 +980,7 @@
       (navigator.share ? '<button class="vt-painike vt-painike--leveä" data-act="lahja-jaa">' + (lahjaksi ? "Lähetä muulla tavalla" : "Jaa muulla tavalla") + "</button>" : "") +
       '<p class="o-vaimea" id="lahja-tila" role="status"></p>' +
       '<textarea class="o-kentta o-kopio" id="lahja-teksti" readonly hidden></textarea>' +
-      '<p class="o-ehdot">Voimassa ' + pvm(l.voimassa) + " asti. Yksi lahjakortti tastingvarausta kohden. Kerro koodi varauksen yhteydessä. Ei vaihdeta rahaksi. Myöntäjä " + esc(L.myontaja) + ".</p></div>";
+      '<p class="o-ehdot">Voimassa ' + pvm(l.voimassa) + " asti. " + (lahjaEta() ? "Käy vain etätastingiin. Yksi lahjakortti etätastingvarausta kohden." : "Yksi lahjakortti tastingvarausta kohden.") + " Kerro koodi varauksen yhteydessä. Ei vaihdeta rahaksi. Myöntäjä " + esc(L.myontaja) + ".</p></div>";
     return h;
   }
   function arvioLinkki() { return T.googleArvioLinkki || "https://g.page/r/Ccf877ZSMJM8ECE/review"; }
@@ -1105,7 +1109,7 @@
       var vihrea = teema === "ilta" ? (T.logo || "/logo-vihrea.png") : (T.logoValkoinen || "/logo-valkoinen.png");
       h = logo(vihrea, "j-logo") + '<div class="j-palstat"><div class="j-palsta">' +
         '<p class="j-display">Kiitos!</p><p class="j-ala">Yhteenveto ja juomalista jäävät puhelimeesi.</p>' +
-        (lahjaKaytossa() ? '<p class="j-ala">Puhelimessasi odottaa ' + T.lahjakortti.arvo + ' € kiitoslahja. Käytä se itse tai anna kaverille.</p>' : "") +
+        (lahjaKaytossa() ? '<p class="j-ala">Puhelimessasi odottaa ' + T.lahjakortti.arvo + ' € kiitoslahja' + (lahjaEta() ? " etätastingiin" : "") + '. Käytä se itse tai anna kaverille.</p>' : "") +
         '<p class="j-ala" style="font-weight:800">Varaa oma tasting: ' + esc(lyhyt(T.varausLinkki)) + "</p></div>" +
         '<div class="j-palsta j-palsta--kapea j-arvio">' + qrSvg(arvioLinkki(), "j-qr") + '<div class="j-arvio__tahdet">★★★★★</div><div class="j-ala" style="font-size:calc(36 * var(--u));font-weight:800">Anna tähdet Googlessa</div></div></div>';
     }
@@ -1473,7 +1477,7 @@
         }).join("");
     } else if (d.k === "loppu") {
       h = '<h1 class="p-h1">Kiitos ja kiitoslahja</h1>' +
-        (lahjaKaytossa() ? muistiinpano("Kiitoslahja", "Jokaisen puhelimessa on nyt " + T.lahjakortti.arvo + " € lahjakortti yhteenvedossa. Sen voi käyttää itse tai antaa kaverille.") : "") +
+        (lahjaKaytossa() ? muistiinpano("Kiitoslahja", "Jokaisen puhelimessa on nyt " + T.lahjakortti.arvo + " € lahjakortti" + (lahjaEta() ? " etätastingiin" : "") + " yhteenvedossa. Sen voi käyttää itse tai antaa kaverille.") : "") +
         muistiinpano("Sano näin", "Jos ilta oli hauska, kuva tai pari sanaa Googleen auttaa minua tosi paljon. Koodi on tuossa näytöllä, ja linkki löytyy myös puhelimen yhteenvedon ylimpänä.") +
         muistiinpano("Google-arvio", "Tärkein! Älä yhdistä pyyntöä lahjakorttiin, lahja on kaikille joka tapauksessa.") +
         muistiinpano("Varaukset", "Oma tasting: " + lyhyt(T.varausLinkki));

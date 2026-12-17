@@ -246,7 +246,8 @@
     h += '<ul class="h-lahjalista">' + lahjat.slice().sort(function (a, b) { return (b.luotuMs || 0) - (a.luotuMs || 0); }).map(function (l) {
       var vanha = l.voimassa && new Date(l.voimassa).getTime() < nyt;
       var tila = l.kaytetty ? '<span class="h-merkki h-merkki--mennyt">Käytetty</span>' : vanha ? '<span class="h-merkki h-merkki--mennyt">Vanhentunut</span>' : '<span class="h-merkki h-merkki--tuleva">Voimassa</span>';
-      return '<li data-koodi="' + esc(l.koodi) + '"><div class="h-rivi"><b class="h-lahjakoodi">' + esc(l.koodi) + "</b>" + tila + "</div>" +
+      var eta = /-ETA-/.test(String(l.koodi)) ? '<span class="h-merkki h-merkki--eta">Vain etätasting</span>' : "";
+      return '<li data-koodi="' + esc(l.koodi) + '"><div class="h-rivi"><b class="h-lahjakoodi">' + esc(l.koodi) + "</b>" + tila + eta + "</div>" +
         '<div class="h-meta">' + (l.arvo ? esc(l.arvo) + " € · " : "") + esc(l.nimi || l.tasting || "") + (l.asiakas ? " · " + esc(l.asiakas) : "") +
         (l.luotuMs ? " · otettu " + new Date(l.luotuMs).toLocaleDateString("fi-FI") : "") + (l.voimassa ? " · voimassa " + new Date(l.voimassa).toLocaleDateString("fi-FI") + " asti" : "") +
         (l.valinta ? " · " + (l.valinta === "lahja" ? "annettu lahjaksi" : "itselle") : "") + "</div>" +
@@ -446,7 +447,9 @@
       '<label class="h-valinta"><input type="checkbox" data-p="sokkotasting"' + (w.sokkotasting ? " checked" : "") + "> Sokkotasting (viinien tiedot aukeavat, kun lasit on arvioitu)</label>" +
       (w.sokkotasting ? valinta("sokkoTapa", "Paljastus", w.sokkoTapa || ((w.viinit || []).length <= 3 ? "yksi" : "pari"), [["pari", "Pareittain: 1+2, 3+4 … (viimeisen lasin viereen jokainen valitsee suosikkinsa)"], ["yksi", "Jokaisen lasin jälkeen: 1, 2, 3 …"]]) : "") +
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
-      (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" : "") +
+      (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" +
+        '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.vainEta"' + (w.lahjakortti.vainEta ? " checked" : "") + "> Lahjakortti käy vain etätastingiin</label>" +
+        (w.lahjakortti.vainEta ? '<p class="h-ohje" style="margin:0">Osallistujat näkevät, että lahja on alennus etätastingista (juontaja videoyhteydellä, maistelukortit postissa). Koodissa on tunnus ETA, esim. VT' + esc(w.lahjakortti.arvo) + "-ETA-" + esc(String(w.lahjakortti.tunnus || "TASTING").toUpperCase()) + "-AB12.</p>" : "") : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
       '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja loppukysymykset, joita setissä ei vielä ole.</span></div>' +
       "</div></section>";
