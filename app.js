@@ -914,7 +914,7 @@
 
   /* ---------- Kiitoslahja ---------- */
   function lahjaKaytossa() { return !!(T.lahjakortti && T.lahjakortti.kaytossa); }
-  // Vaihtoehto: lahjakortti käy vain etätastingiin (juontaja videoyhteydellä, maistelukortit postissa). Koodissa tunnus -ETA-.
+  // Vaihtoehto: lahjakortti käy vain etätastingiin (juontaja etäyhteydellä, jokainen mukana omalla puhelimellaan). Koodissa tunnus -ETA-.
   function lahjaEta() { return !!(T.lahjakortti && T.lahjakortti.vainEta); }
   function lahjaKohde() { return lahjaEta() ? "etätastingiin" : ""; }
   function luoLahja() {
@@ -940,7 +940,7 @@
     if (l.valinta === "itse") return "Viinitasting.com-lahjakortti " + L.arvo + " €" + (lahjaEta() ? " etätastingiin" : "") + "\n\n" + tiedot + "\n\nKerro koodi, kun varaat " + (lahjaEta() ? "etätastingin." : "tastingin.");
     var alku = l.kenelle.trim() ? "Hei " + l.kenelle.trim() + "!" : "Hei!";
     var v = alku + " Sain viinitastingissa " + L.arvo + " € lahjakortin ja annan sen sinulle. Saat " + L.arvo +
-      (lahjaEta() ? " € alennuksen etätastingista: Viinitasting.com juontaa tastingin teille videoyhteydellä, ja maistelukortit tulevat postissa etukäteen.\n\n"
+      (lahjaEta() ? " € alennuksen etätastingista: Viinitasting.com juontaa tastingin teille etäyhteydellä, ja jokainen on mukana omalla puhelimellaan.\n\n"
         : " € alennuksen omasta tastingista, jonka Viinitasting.com tuo teidän tiloihinne.\n\n") + tiedot;
     if (l.tervehdys.trim()) v += "\n\n" + l.tervehdys.trim();
     if (S.nimi) v += "\n\n– " + S.nimi;
@@ -962,7 +962,7 @@
     if (!S.lahja) { S.lahja = luoLahja(); tallenna(); }
     var l = S.lahja;
     var h = '<div class="o-lahja"><div class="o-lahja__rivi"><span class="o-lahja__summa">' + L.arvo + ' €</span><span class="o-lahja__nimi">Kiitoslahja<small>' + (lahjaEta() ? "alennus etätastingista" : "alennus omasta tastingista") + "</small></span></div>" +
-      "<p>" + (lahjaEta() ? "Käy etätastingiin: juontaja videoyhteydellä, maistelukortit postissa etukäteen. Käytä itse tai anna kaverille lahjaksi." : "Käytä itse tai anna kaverille lahjaksi.") + "</p>" +
+      "<p>" + (lahjaEta() ? "Käy etätastingiin: juontaja etäyhteydellä, jokainen mukana omalla puhelimellaan. Käytä itse tai anna kaverille lahjaksi." : "Käytä itse tai anna kaverille lahjaksi.") + "</p>" +
       '<div class="o-valinta" role="group" aria-label="Kenelle lahjakortti">' +
       '<button data-act="lahja-valinta" data-v="itse" aria-pressed="' + (l.valinta === "itse") + '">Käytän itse</button>' +
       '<button data-act="lahja-valinta" data-v="lahja" aria-pressed="' + (l.valinta === "lahja") + '">Annan lahjaksi</button></div></div>';

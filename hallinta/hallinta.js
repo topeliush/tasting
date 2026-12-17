@@ -449,7 +449,7 @@
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
       (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" +
         '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.vainEta"' + (w.lahjakortti.vainEta ? " checked" : "") + "> Lahjakortti käy vain etätastingiin</label>" +
-        (w.lahjakortti.vainEta ? '<p class="h-ohje" style="margin:0">Osallistujat näkevät, että lahja on alennus etätastingista (juontaja videoyhteydellä, maistelukortit postissa). Koodissa on tunnus ETA, esim. VT' + esc(w.lahjakortti.arvo) + "-ETA-" + esc(String(w.lahjakortti.tunnus || "TASTING").toUpperCase()) + "-AB12.</p>" : "") : "") +
+        (w.lahjakortti.vainEta ? '<p class="h-ohje" style="margin:0">Osallistujat näkevät, että lahja on alennus etätastingista (juontaja etäyhteydellä, jokainen mukana omalla puhelimellaan). Koodissa on tunnus ETA, esim. VT' + esc(w.lahjakortti.arvo) + "-ETA-" + esc(String(w.lahjakortti.tunnus || "TASTING").toUpperCase()) + "-AB12.</p>" : "") : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
       '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja loppukysymykset, joita setissä ei vielä ole.</span></div>' +
       "</div></section>";
