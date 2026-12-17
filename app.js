@@ -617,6 +617,8 @@
       return '<button class="o-purtava__lasi" data-act="siirry" data-v="' + i + '"><span class="vt-pallo">' + nro(i) + "</span>" + esc(nakyvissa(i) ? lyhytNimi(i) : "Lasi " + nro(i)) + "</button>";
     }).join("") + "</p>";
   }
+  // Isolle näytölle riittää kuvauksen ensimmäinen virke; koko teksti on puhelimissa.
+  function ensimmainenVirke(t) { var m = String(t).match(/^[\s\S]*?[.!?](?=\s+[A-ZÅÄÖ0-9])/); return (m ? m[0] : String(t)).trim(); }
   function purtavatNakyma() {
     var h = '<section class="o-osio"><h1 class="o-h1">Purtavat</h1>' +
       '<p class="o-ingressi">' + (T.purtavat.length === 1 ? "Pöydässä tänään lasien seurana." : T.purtavat.length + " makua pöydässä tänään lasien seurana.") + " Maista välillä viiniä ja suupalaa yhdessä: moni viini muuttuu ruoan kanssa ihan toiseksi.</p>";
@@ -1060,12 +1062,12 @@
           tulosKortit(d, "").replace(/^<div class="j-tulokset" style="[^"]*">/, "").replace(/<\/div>$/, "") +
           '<div class="j-tulos">' + ((v.kuvat || [])[0] ? kuvaTag(v.kuvat[0], "j-kuva") : "") + "<b>Mitä lasista voi löytää</b><span class=\"j-huomio\">" + esc(v.maistele || "") + "</span></div></div>";
     } else if (d.k === "purtavat") {
-      var np = T.purtavat.length, sarakkeet = np <= 3 ? np : np === 4 ? 2 : 3;
+      var np = T.purtavat.length, sarakkeet = np <= 4 ? np : 3;
       h = '<div class="j-rivi"><span class="j-ylatunniste">Lasien seurana</span></div>' +
         '<h1 class="j-otsikko">Purtavat</h1>' +
-        '<div class="j-purtavat' + (np > 3 ? " j-purtavat--monta" : "") + '" style="grid-template-columns:repeat(' + sarakkeet + ', minmax(0, 1fr))">' + T.purtavat.map(function (p) {
+        '<div class="j-purtavat' + (np > 4 ? " j-purtavat--monta" : np === 4 ? " j-purtavat--nelja" : "") + '" style="grid-template-columns:repeat(' + sarakkeet + ', minmax(0, 1fr))">' + T.purtavat.map(function (p) {
           return '<div class="j-tulos j-purtava">' + (p.kuvat[0] ? kuvaTag(p.kuvat[0], "j-kuva") : "") + "<b>" + esc(p.nimi) + "</b>" +
-            (p.kuvaus ? '<span class="j-huomio">' + esc(p.kuvaus) + "</span>" : "") +
+            (p.kuvaus ? '<span class="j-huomio">' + esc(ensimmainenVirke(p.kuvaus)) + "</span>" : "") +
             (p.lasit.length ? '<span class="j-purtava__lasit">' + p.lasit.slice().sort(function (a, b) { return a - b; }).map(function (i) { return '<span class="j-pallo">' + nro(i) + "</span>"; }).join("") + "</span>" : "") + "</div>";
         }).join("") + "</div>";
     } else if (d.k === "vertailu") {

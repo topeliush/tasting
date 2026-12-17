@@ -448,7 +448,7 @@
       '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.kaytossa"' + (w.lahjakortti.kaytossa ? " checked" : "") + "> Kiitoslahja lopussa (lahjakortti)</label>" +
       (w.lahjakortti.kaytossa ? '<div class="h-kaksi">' + kentta("lahjakortti.arvo", "Lahjakortin arvo (€)", w.lahjakortti.arvo, "number") + kentta("lahjakortti.tunnus", "Tunnus koodiin (esim. TEK)", w.lahjakortti.tunnus) + "</div>" : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
-      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat.</span></div>' +
+      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat ja purtavat valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat, joita setissä ei vielä ole.</span></div>' +
       "</div></section>";
 
     // Aromit
@@ -779,6 +779,23 @@
     });
   }
 
+  // Tämän setin oman pohjan (pohjat/<tunnus>.json) purtavat, joita setissä ei vielä ole. Sama purtava tunnistetaan nimestä.
+  function haePohjanPurtavat() {
+    return fetch("/pohjat/" + encodeURIComponent(muokId) + ".json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; }, function () { return {}; })
+      .then(function (d) {
+        var olemassa = (muok.purtavat || []).map(function (p) { return nimiAvain(p.nimi); }), n = 0;
+        (Array.isArray(d.purtavat) ? d.purtavat : []).forEach(function (p) {
+          if (!p || !p.nimi || olemassa.indexOf(nimiAvain(p.nimi)) >= 0) return;
+          muok.purtavat.push({ nimi: p.nimi, kuvaus: p.kuvaus || "", juontajalle: p.juontajalle || "",
+            lasit: (p.lasit || []).filter(function (i) { return typeof i === "number" && i >= 0 && i < muok.viinit.length; }), kuvat: (p.kuvat || []).slice() });
+          n++;
+        });
+        if (n) muutettu = true;
+        return n;
+      });
+  }
+
   /* ---------- Tapahtumat ---------- */
   app.addEventListener("click", function (e) {
     var t = e.target.closest("[data-act]");
@@ -857,10 +874,14 @@
       case "pohja-kuvat":
         t.disabled = true;
         ilmoita("Haetaan kuvia…");
-        haeAiemmatKuvat().then(function (lisatty) {
-          if (lisatty) { rakenne(); ilmoita(lisatty + " kuvaa lisätty. Muista tallentaa."); }
-          else { t.disabled = false; ilmoita("Ei uusia kuvia lisättäväksi."); }
-        }, function () { t.disabled = false; ilmoita("Kuvien haku epäonnistui."); });
+        var uusiaPurtavia = 0;
+        haePohjanPurtavat().catch(function () { return 0; }).then(function (n) { uusiaPurtavia = n; return haeAiemmatKuvat(); }).then(function (lisatty) {
+          var osat = [];
+          if (lisatty) osat.push(lisatty + " kuvaa");
+          if (uusiaPurtavia) osat.push(uusiaPurtavia + (uusiaPurtavia === 1 ? " purtava" : " purtavaa"));
+          if (osat.length) { rakenne(); ilmoita(osat.join(" ja ") + " lisätty. Muista tallentaa."); }
+          else { t.disabled = false; ilmoita("Ei uusia kuvia tai purtavia lisättäväksi."); }
+        }, function () { t.disabled = false; if (uusiaPurtavia) rakenne(); ilmoita("Kuvien haku epäonnistui."); });
         break;
       case "takaisin":
         if (muutettu && !window.confirm("Sinulla on tallentamattomia muutoksia. Poistutaanko silti?")) { e.preventDefault(); return; }

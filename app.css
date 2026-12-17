@@ -870,5 +870,10 @@ html[data-theme="ilta"] body.osallistuja { background: var(--tausta); color: var
 .j-purtavat--monta .j-kuva { height: calc(150 * var(--u)); }
 .j-purtava .j-huomio { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(28 * var(--u)); }
 .j-purtavat--monta .j-huomio { -webkit-line-clamp: 2; }
+.j-purtavat--nelja { gap: calc(24 * var(--u)); }
+.j-purtavat--nelja .j-tulos { padding: calc(24 * var(--u)) calc(26 * var(--u)); }
+.j-purtavat--nelja .j-kuva { height: calc(280 * var(--u)); }
+.j-purtavat--nelja .j-huomio { font-size: calc(25 * var(--u)); -webkit-line-clamp: 5; }
+.j-purtava .j-huomio { flex: none; }
 .j-purtava__lasit { display: flex; gap: calc(10 * var(--u)); margin-top: auto; }
 .j-purtava__lasit .j-pallo { width: calc(56 * var(--u)); height: calc(56 * var(--u)); font-size: calc(32 * var(--u)); }

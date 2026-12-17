@@ -149,5 +149,56 @@
     "/kuvat/viinit-1812/kartta-5-langhe-monferrato.jpg"
    ]
   }
+ ],
+ "purtavat": [
+  {
+   "nimi": "Nuori gouda",
+   "kuvaus": "Gouda on Hollannin tunnetuin juusto, ja sen maku riippuu ennen kaikkea iästä. Nuori gouda on kypsynyt vain viikkoja tai muutaman kuukauden, joten se on mieto, makeahko ja kermainen. Se on illan lähtöpiste: maista sitä ennen vanhaa Beemsteriä, niin huomaat, mitä aika tekee juustolle.",
+   "lasit": [
+    0,
+    2
+   ],
+   "juontajalle": "Kokeile Zweigeltin ja Beaujolais'n kanssa: mieto juusto ei peitä kevyitä punaviinejä. Tarkkaa merkkiä ja kypsytysaikaa ei ole tiedossa (Juustosoppi). Hollantilainen ikäluokitus: jong 4 vk, jong belegen 8–10 vk, belegen 16–18 vk, extra belegen 7–9 kk, oud 10–12 kk, overjarig yli 12 kk.",
+   "kuvat": [
+    "/kuvat/purtavat-1812/nuori-gouda.jpg"
+   ]
+  },
+  {
+   "nimi": "Beemster Royaal Grand Cru",
+   "kuvaus": "Kypsä hollantilainen gouda Beemsterin polderista Pohjois-Hollannista. Lehmät laiduntavat 1600-luvun alussa kuivatetun järven pohjalla, noin neljä metriä merenpinnan alapuolella, ja juusto kypsyy noin vuoden. Suussa rapisevat kiteet syntyvät pitkästä kypsytyksestä. Maaliskuussa 2026 Royaal Grand Cru valittiin Wisconsinin World Championship Cheese Contestissa maailmanmestarijuustoksi.",
+   "lasit": [
+    3,
+    4
+   ],
+   "juontajalle": "Parhaimmillaan Campofiorinin ja Barberan kanssa: kiteet ja karamelli kestävät täyteläisemmät viinit. Kypsytys 12 kk (Beemster). Tekijä CONO Kaasmakers, viljelijöiden osuuskunta vuodesta 1901. Polderi kuivatettiin tuulimyllyillä 1609–1612, ja se on UNESCOn maailmanperintökohde vuodesta 1999. Lisäksi World Cheese Awardsin Super Gold 2024. Vertaa nuoreen goudaan: sama juustotyyppi, eri ikä.",
+   "kuvat": [
+    "/kuvat/purtavat-1812/beemster-royaal-grand-cru.jpg"
+   ]
+  },
+  {
+   "nimi": "Almnäs Tegel",
+   "kuvaus": "Ruotsalainen alppityylinen kova juusto Almnäsin luomutilalta Vättern-järven rannalta. Tegel tarkoittaa tiiltä: tilalla oli 1700-luvulla tiilitehdas, ja auringossa kuivuvien tiilien yli juoksi leikkiviä lapsia. Heidän jalanjäljestään tuli tiilitehtaan merkki, ja sama jalanjälki painetaan nyt jokaiseen juustoon. Pitkä kypsytys tuo makeutta, karamellia ja rapisevia kiteitä.",
+   "lasit": [
+    1,
+    4
+   ],
+   "juontajalle": "Kokeile Tavelin kanssa: pähkinäinen alppijuusto ja ruokaisa rosé ovat klassinen pari. Toimii myös Barberan hapon kanssa. Lähteet eroavat: Culture-lehden mukaan kypsytys on 18–30 kk ja maito raakamaitoa, jälleenmyyjä Swedishness kertoo 16–22 kk ja Fine Cheese Co. termisoidusta maidosta. Älä väitä kumpaakaan. Juustoa pestään suolavedellä, ja kuori tummuu valkoisesta oranssin kautta punaruskeaksi. World Cheese Awards 2018: 4. sija ja Super Gold. Saman tilan Wrångebäck on Ruotsin vanhin rekisteröity juustonimi.",
+   "kuvat": [
+    "/kuvat/purtavat-1812/almnas-tegel-1.jpg",
+    "/kuvat/purtavat-1812/almnas-tegel-2.jpg"
+   ]
+  },
+  {
+   "nimi": "Marcona-tryffelimantelit",
+   "kuvaus": "Marcona on espanjalainen mantelilajike: pyöreämpi, pehmeämpi ja makeampi kuin tavallinen manteli. Espanjassa ne kuoritaan, paistetaan oliiviöljyssä ja suolataan tapakseksi. Näissä on mukana tryffeliä, jonka maanläheinen aromi nostaa esiin viinin vastaavia sävyjä.",
+   "lasit": [
+    1,
+    3
+   ],
+   "juontajalle": "Tryffeli ja Campofiorinin kuivahedelmä löytävät toisensa, ja Tavelin kanssa suola korostaa marjaisuutta. Ostettu Juustosopista. Tryffelin muotoa (aromi, öljy vai jauhe) ei tiedetä, joten älä lupaa aitoa tryffeliä. Suola ja rasva pehmentävät tanniinia.",
+   "kuvat": [
+    "/kuvat/purtavat-1812/marcona-tryffelimantelit.jpg"
+   ]
+  }
  ]
 }
