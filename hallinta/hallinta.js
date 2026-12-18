@@ -451,7 +451,7 @@
         '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.vainEta"' + (w.lahjakortti.vainEta ? " checked" : "") + "> Lahjakortti käy vain etätastingiin</label>" +
         (w.lahjakortti.vainEta ? '<p class="h-ohje" style="margin:0">Osallistujat näkevät, että lahja on alennus etätastingista (juontaja etäyhteydellä, missä ikinä viinihetken haluattekin pitää). Koodissa on tunnus ETA, esim. VT' + esc(w.lahjakortti.arvo) + "-ETA-" + esc(String(w.lahjakortti.tunnus || "TASTING").toUpperCase()) + "-AB12.</p>" : "") : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
-      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja loppukysymykset, joita setissä ei vielä ole.</span></div>' +
+      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja purtava-parikysymyksen, jos niitä ei setissä vielä ole. Muita kysymyksiäsi se ei muuta.</span></div>' +
       "</div></section>";
 
     // Aromit
@@ -798,10 +798,12 @@
             lasit: (p.lasit || []).filter(function (i) { return typeof i === "number" && i >= 0 && i < muok.viinit.length; }), kuvat: (p.kuvat || []).slice() });
           n++;
         });
-        // Pohjan loppukysymykset, joita setissä ei vielä ole (tunnistetaan id:stä), samalle paikalle kuin pohjassa. Enintään 4 kysymystä.
+        // Pohjan purtava-parikysymys, jos setissä ei vielä ole parikysymystä. Muita pohjan kysymyksiä ei tuoda,
+        // jotta itse poistetut tai muokatut kysymykset eivät palaa. Enintään 4 kysymystä.
         var q = 0;
         (Array.isArray(d.lopuksi) ? d.lopuksi : []).forEach(function (x, k) {
-          if (!x || !x.id || !x.kysymys || muok.lopuksi.length >= 4 || muok.lopuksi.some(function (y) { return y.id === x.id; })) return;
+          if (!x || !x.id || !x.kysymys || x.tyyppi !== "pari" || muok.lopuksi.length >= 4) return;
+          if (muok.lopuksi.some(function (y) { return y.id === x.id || y.tyyppi === "pari"; })) return;
           var f = x.fakta; if (typeof f === "string") f = { viini: f, alkoholiton: f };
           var uusi = { id: x.id, kysymys: x.kysymys, fakta: f || {}, oikea: x.oikea || {} };
           if (x.tyyppi === "pari") { uusi.tyyppi = "pari"; uusi.juustot = juustoLista(x); uusi.juustotTeksti = uusi.juustot.join("\n"); }
@@ -953,7 +955,9 @@
       case "kysymys-lisaa": muok.lopuksi.push({ id: "q" + Date.now().toString(36), kysymys: "", fakta: {}, oikea: {} }); rakenne(); break;
       case "kysymys-lisaa-pari":
         var pjj = purtavaNimet();
-        muok.lopuksi.push({ id: "pari" + Date.now().toString(36), kysymys: pjj.length ? "Mikä oli illan paras viini- ja purtavapari?" : "Mikä viini- ja juustopari toimi parhaiten?", fakta: {}, oikea: {}, tyyppi: "pari", juustot: pjj, juustotTeksti: pjj.join("\n") });
+        var vainAlkoholittomia = muok.viinit.length > 0 && muok.viinit.every(function (v) { return v.alkoholiton; });
+        var juomaSana = vainAlkoholittomia ? "juoma" : "viini";
+        muok.lopuksi.push({ id: "pari" + Date.now().toString(36), kysymys: pjj.length ? "Mikä oli illan paras " + juomaSana + "- ja purtavapari?" : "Mikä " + juomaSana + "- ja juustopari toimi parhaiten?", fakta: {}, oikea: {}, tyyppi: "pari", juustot: pjj, juustotTeksti: pjj.join("\n") });
         rakenne(); break;
       case "pari-purtavat":
         var pq = muok.lopuksi[i], pn = purtavaNimet();
