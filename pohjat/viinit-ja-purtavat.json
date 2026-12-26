@@ -1,0 +1,128 @@
+{
+ "nimi": "Viinit ja purtavat",
+ "kuvaus": "Viisi viiniä ja viisi purtavaa: neljä juustoa ja tryffelisalami. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "juontaja": "Topias Haavisto",
+ "kaytaPaljastussanaa": false,
+ "varausLinkki": "https://viinitasting.com",
+ "varausTeksti": "Tuon tastingin teille, te valitsette porukan.",
+ "googleArvioLinkki": "https://g.page/r/Ccf877ZSMJM8ECE/review",
+ "lahjakortti": {
+  "kaytossa": true,
+  "arvo": 40,
+  "tunnus": "VIINIT",
+  "voimassaKk": 12,
+  "myontaja": "Il Top Oy"
+ },
+ "aromit": [
+  "Sitrus",
+  "Omena ja päärynä",
+  "Persikka ja aprikoosi",
+  "Punaiset marjat",
+  "Kirsikka",
+  "Tummat marjat ja luumu",
+  "Kukat",
+  "Yrtit",
+  "Pippuri ja mausteet",
+  "Vanilja ja tammi",
+  "Maa ja sieni",
+  "Mineraalisuus ja kivi"
+ ],
+ "lopuksi": [
+  {
+   "id": "paras",
+   "kysymys": "Mikä viidestä oli paras?"
+  },
+  {
+   "id": "paras-pari",
+   "kysymys": "Mikä oli illan paras viini- ja purtavapari?",
+   "tyyppi": "pari",
+   "juustot": [
+    "Almnäs Tegel",
+    "Marmori",
+    "Keisarinna",
+    "Beemster",
+    "Salame Tartufo"
+   ],
+   "fakta": {
+    "viini": "Suola ja rasva pehmentävät tanniinia, ja juuston makeus korostaa viinin happoa. Siksi sama viini voi maistua eri suupalan kanssa aivan erilaiselta."
+   }
+  }
+ ],
+ "pvm": "",
+ "asiakas": "Luonnos",
+ "sokkotasting": false,
+ "viinit": [
+  {
+   "nimi": "Viini 1",
+   "lyhyt": "Viini 1",
+   "juontajalle": "Luonnos: viini valitsematta.",
+   "kuvat": []
+  },
+  {
+   "nimi": "Viini 2",
+   "lyhyt": "Viini 2",
+   "juontajalle": "Luonnos: viini valitsematta.",
+   "kuvat": []
+  },
+  {
+   "nimi": "Viini 3",
+   "lyhyt": "Viini 3",
+   "juontajalle": "Luonnos: viini valitsematta.",
+   "kuvat": []
+  },
+  {
+   "nimi": "Viini 4",
+   "lyhyt": "Viini 4",
+   "juontajalle": "Luonnos: viini valitsematta.",
+   "kuvat": []
+  },
+  {
+   "nimi": "Viini 5",
+   "lyhyt": "Viini 5",
+   "juontajalle": "Luonnos: viini valitsematta.",
+   "kuvat": []
+  }
+ ],
+ "purtavat": [
+  {
+   "nimi": "Almnäs Tegel",
+   "kuvaus": "Ruotsalainen alppityylinen kova juusto Almnäsin luomutilalta Vättern-järven rannalta. Tegel tarkoittaa tiiltä: tilalla oli 1700-luvulla tiilitehdas, ja auringossa kuivuvien tiilien yli juoksi leikkiviä lapsia. Heidän jalanjäljestään tuli tiilitehtaan merkki, ja sama jalanjälki painetaan nyt jokaiseen juustoon. Pitkä kypsytys tuo makeutta, karamellia ja rapisevia kiteitä.",
+   "lasit": [],
+   "juontajalle": "Lähteet eroavat: Culture-lehden mukaan kypsytys on 18–30 kk ja maito raakamaitoa, jälleenmyyjä Swedishness kertoo 16–22 kk ja Fine Cheese Co. termisoidusta maidosta. Älä väitä kumpaakaan. Juustoa pestään suolavedellä, ja kuori tummuu valkoisesta oranssin kautta punaruskeaksi. World Cheese Awards 2018: 4. sija ja Super Gold. Saman tilan Wrångebäck on Ruotsin vanhin rekisteröity juustonimi.",
+   "kuvat": [
+    "/kuvat/purtavat-1812/almnas-tegel-1.jpg",
+    "/kuvat/purtavat-1812/almnas-tegel-2.jpg"
+   ]
+  },
+  {
+   "nimi": "Herkkujuustolan Marmori",
+   "kuvaus": "Suomalainen käsityöjuusto Sastamalan Häijäästä. Harmaa marmorikuvio syntyy tuhkasta, ja siitä juusto on saanut nimensäkin. Tekijä on Sveitsissä syntynyt juustomestari Peter Dörig, joka perusti Herkkujuustolan vaimonsa Jennin kanssa vuonna 2002. Marmori on juustolan uutuus, joka kävi esittäytymässä New Yorkissa jo kesällä 2025.",
+   "lasit": [],
+   "juontajalle": "Koukku: Dörig on kertonut, että lapsuuden pahin rangaistus oli viikko ilman juustoa (wanhattalot.fi). Ennen juustolaa hän ajoi rekkaa ympäri Eurooppaa (Juustoseura, Caseus 2/2023). Lähteet eroavat kypsytyksestä: Rolling Cheese kertoo noin 4 kk, yhdysvaltalainen Caputo's 6 kk. Myös tuhkan paikasta on kaksi versiota: Rolling Cheesen mukaan tuhkaa käytetään kuoreen, Caputo'sin mukaan puolet juustomassasta värjätään kasvituhkalla ja massat puristetaan yhteen. Tarkista juustolasta ennen kuin väität kumpaakaan. Caputo's kuvaa makua makeaksi, maanläheiseksi ja pähkinäiseksi.",
+   "kuvat": []
+  },
+  {
+   "nimi": "Valio Keisarinna",
+   "kuvaus": "Suomalainen goudatyylinen juusto, joka lainaa makunsa Italian kovilta juustoilta: karamellia ja hedelmäisyyttä, mutta kimmoisa rakenne. Pienet rapisevat kiteet eivät ole suolaa vaan aminohappoa, jota syntyy, kun juusto kypsyy pitkään. Keisarinna tuli kauppoihin jouluksi 2015.",
+   "lasit": [],
+   "juontajalle": "Kypsytys vähintään 7 kk (Valio). Hienoin Keisarinna on eri tuote ja kypsyy 14 kk: tarkista paketista, kumpi on pöydässä. Kiteet ovat tyrosiinia. Koe-eriä tehtiin lähes kymmenen ennen kuin tuotanto alkoi 2015 (juustonvalmistajat.fi). Lempinimi: gourmesan (Valio). Vertaa Beemsteriin: sama tyyli, eri ikä ja eri maa. Kysy: kummassa on enemmän karamellia? Valion oma viinivinkki on hedelmäinen Riesling tai portviini.",
+   "kuvat": []
+  },
+  {
+   "nimi": "Beemster Royaal Grand Cru",
+   "kuvaus": "Kypsä hollantilainen gouda Beemsterin polderista Pohjois-Hollannista. Lehmät laiduntavat 1600-luvun alussa kuivatetun järven pohjalla, noin neljä metriä merenpinnan alapuolella, ja juusto kypsyy noin vuoden. Suussa rapisevat kiteet syntyvät pitkästä kypsytyksestä. Maaliskuussa 2026 Royaal Grand Cru valittiin Wisconsinin World Championship Cheese Contestissa maailmanmestarijuustoksi.",
+   "lasit": [],
+   "juontajalle": "Kypsytys 12 kk (Beemster). Tekijä CONO Kaasmakers, viljelijöiden osuuskunta vuodesta 1901. Polderi kuivatettiin tuulimyllyillä 1609–1612, ja se on UNESCOn maailmanperintökohde vuodesta 1999. Lisäksi World Cheese Awardsin Super Gold 2024. Vertaa Keisarinnaan: kaksi goudatyylistä juustoa, noin 12 kk ja vähintään 7 kk.",
+   "kuvat": [
+    "/kuvat/purtavat-1812/beemster-royaal-grand-cru.jpg"
+   ]
+  },
+  {
+   "nimi": "Simonini Salame Tartufo",
+   "kuvaus": "Italialainen salami, jossa on mustaa tryffeliä. Simoninin tarina alkoi vuonna 1927, kun Celestino ja Cesarina Simonini avasivat pienen teurastamon Castelvetrossa, Modenan kupeessa. Sama suku tekee leikkeleitä yhä, nyt neljännessä polvessa. Tuoksussa kohtaavat pippuri ja tryffeli, ja suola ja rasva pehmentävät viinin tanniinia.",
+   "lasit": [],
+   "juontajalle": "Sianlihaa: kerro ja kysy ruokavaliot ennen tarjoilua. Ainekset jälleenmyyjän (Cibi Market) mukaan: sianliha, suola, musta tryffeli, pippuri ja mausteet. Tarkista oman paketin aineluettelo, erityisesti tryffelin määrä ja mahdolliset aromit. Ota huoneenlämpöön noin 15 min ennen tarjoilua. Castelvetro tunnetaan myös Lambruscosta (Grasparossa di Castelvetro): paikallinen pari, jos etsit viiniä tälle. Simonini on nykyään iso talo, ei pieni käsityöpaja: viisi tuotantolaitosta ja yli 2 000 tuotetta (isas.it).",
+   "kuvat": []
+  }
+ ]
+}
