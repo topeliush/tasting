@@ -1,6 +1,6 @@
 {
- "nimi": "Viinit ja purtavat",
- "kuvaus": "Viisi viiniä ja viisi purtavaa: neljä juustoa ja tryffelisalami. Löydä aromit, anna tähdet. Lopuksi nähdään, mitä porukka löysi.",
+ "nimi": "Viini ja purtavat",
+ "kuvaus": "Yksi viini ja viisi purtavaa: neljä juustoa ja tryffelisalami. Löydä aromit, anna tähdet ja valitse lopuksi paras purtava.",
  "juontaja": "Topias Haavisto",
  "kaytaPaljastussanaa": false,
  "varausLinkki": "https://viinitasting.com",
@@ -9,7 +9,7 @@
  "lahjakortti": {
   "kaytossa": true,
   "arvo": 40,
-  "tunnus": "VIINIT",
+  "tunnus": "VIINI",
   "voimassaKk": 12,
   "myontaja": "Il Top Oy"
  },
@@ -29,13 +29,9 @@
  ],
  "lopuksi": [
   {
-   "id": "paras",
-   "kysymys": "Mikä viidestä oli paras?"
-  },
-  {
-   "id": "paras-pari",
-   "kysymys": "Mikä oli illan paras viini- ja purtavapari?",
-   "tyyppi": "pari",
+   "id": "paras-purtava",
+   "kysymys": "Mikä oli paras purtava?",
+   "tyyppi": "purtava",
    "juustot": [
     "Almnäs Tegel",
     "Marmori",
@@ -55,30 +51,6 @@
   {
    "nimi": "Viini 1",
    "lyhyt": "Viini 1",
-   "juontajalle": "Luonnos: viini valitsematta.",
-   "kuvat": []
-  },
-  {
-   "nimi": "Viini 2",
-   "lyhyt": "Viini 2",
-   "juontajalle": "Luonnos: viini valitsematta.",
-   "kuvat": []
-  },
-  {
-   "nimi": "Viini 3",
-   "lyhyt": "Viini 3",
-   "juontajalle": "Luonnos: viini valitsematta.",
-   "kuvat": []
-  },
-  {
-   "nimi": "Viini 4",
-   "lyhyt": "Viini 4",
-   "juontajalle": "Luonnos: viini valitsematta.",
-   "kuvat": []
-  },
-  {
-   "nimi": "Viini 5",
-   "lyhyt": "Viini 5",
    "juontajalle": "Luonnos: viini valitsematta.",
    "kuvat": []
   }

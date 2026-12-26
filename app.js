@@ -116,11 +116,13 @@
   function lasinPurtavat(i) { return T.purtavat.filter(function (p) { return p.lasit.indexOf(i) >= 0; }); }
   function lyhytNimi(i) { var w = T.viinit[i]; return w.lyhyt || w.nimi; }
   function lVaihtoehdot(l) { return linjanViinit(l).map(function (i) { return "Lasi " + nro(i) + " · " + lyhytNimi(i); }); }
-  function lOikea(q, l) { return !onPari(q) && q.oikea && typeof q.oikea[l] === "number" ? q.oikea[l] : null; }
+  function lOikea(q, l) { return !onPari(q) && !onPurtavaKysymys(q) && q.oikea && typeof q.oikea[l] === "number" ? q.oikea[l] : null; }
   // Viini + juusto -parikysymys: vastaus on yksi luku (viinin indeksi × juustojen määrä + juuston indeksi),
   // joten yhteiset laskurit, jakaminen ja yhteenvedot toimivat samalla tavalla kuin tavallisissa kysymyksissä.
   function qJuustot(q) { return (q && Array.isArray(q.juustot) ? q.juustot : []).map(function (x) { return String(x || "").trim(); }).filter(Boolean); }
   function onPari(q) { return !!q && q.tyyppi === "pari" && qJuustot(q).length > 0; }
+  // Purtavakysymys: valitaan yksi setin purtava ilman viiniä (vastaus = purtavan indeksi, lopussa En osaa sanoa).
+  function onPurtavaKysymys(q) { return !!q && q.tyyppi === "purtava" && qJuustot(q).length > 0; }
   // Parikysymyksen toinen puoli voi olla juusto tai mikä tahansa setin purtava (esim. mantelit).
   function nimiAvain(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
   function onPurtavaNimi(j) {
@@ -132,7 +134,7 @@
     var k = nimiAvain(nimi);
     if (/mantel|pahkin|cashew|pistaasi/.test(k)) return "🌰";
     if (/oliivi/.test(k)) return "🫒";
-    if (/kinkku|salami|prosciutto|leike|chorizo|makkara|jamon/.test(k)) return "🥓";
+    if (/kinkku|salami|salame|prosciutto|leike|chorizo|makkara|jamon/.test(k)) return "🥓";
     if (/suklaa/.test(k)) return "🍫";
     if (/rypale|viikuna|omena|paarynaa|hedelm|hillo/.test(k)) return "🍇";
     return "🧀";
@@ -140,6 +142,7 @@
   // Tavallisessa loppukysymyksessä viinien perässä on aina vaihtoehto "En osaa sanoa" (indeksi = lasien määrä).
   var EOS = "En osaa sanoa";
   function qVaihtoehdot(q, l) {
+    if (onPurtavaKysymys(q)) return qJuustot(q).concat([EOS]);
     if (!onPari(q)) return lVaihtoehdot(l).concat([EOS]);
     var jj = qJuustot(q), r = [];
     linjanViinit(l).forEach(function (i) { jj.forEach(function (j) { r.push(lyhytNimi(i) + " + " + j); }); });
@@ -798,12 +801,12 @@
     var h = '<section class="o-osio"><h1 class="o-h1">Yhteenveto</h1>';
     if (!L.lukittu) {
       var kaikkiLasit = omat().length, arvioidut = omat().filter(function (i) { return S.lukittu[i] || S.arviot[i] != null || (S.aromit[i] || []).length || omatAromit(i).length; }).length;
-      h += '<p class="o-ingressi">' + (arvioidut >= kaikkiLasit ? "Kaikki " + kaikkiLasit + " lasia takana. Nyt saa vertailla, ja maistaa vielä kerran, jos muisti pätkii." :
+      h += '<p class="o-ingressi">' + (kaikkiLasit === 1 ? "Lasi maisteltu? Vastaa vielä lopuksi, ja maista vaikka kerran uudelleen, jos muisti pätkii." : arvioidut >= kaikkiLasit ? "Kaikki " + kaikkiLasit + " lasia takana. Nyt saa vertailla, ja maistaa vielä kerran, jos muisti pätkii." :
         arvioidut + "/" + kaikkiLasit + " lasia arvioitu. Puuttuviin pääset yläreunan numeroista, tai voit vastata alla jo nyt.") + "</p>";
       h += lopuksi().map(function (q) {
         if (onPari(q)) return pariKysymys(q, l, L);
         var napit = qVaihtoehdot(q, l).map(function (v, o) {
-          return '<button class="o-vaihtoehto' + (o === vv.length ? " o-vaihtoehto--eos" : "") + '" data-act="l-valitse" data-id="' + esc(q.id) + '" data-o="' + o + '" aria-pressed="' + (L.v[q.id] === o) + '">' + esc(v) + "</button>";
+          return '<button class="o-vaihtoehto' + (v === EOS ? " o-vaihtoehto--eos" : "") + '" data-act="l-valitse" data-id="' + esc(q.id) + '" data-o="' + o + '" aria-pressed="' + (L.v[q.id] === o) + '">' + (onPurtavaKysymys(q) && v !== EOS ? '<span aria-hidden="true">' + pariEmoji(v) + "</span> " : "") + esc(v) + "</button>";
         }).join("");
         return '<fieldset class="o-kysymys"><legend>' + esc(q.kysymys) + '</legend><div class="o-vaihtoehdot o-vaihtoehdot--yksi">' + napit + "</div></fieldset>";
       }).join("");

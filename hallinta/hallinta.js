@@ -117,7 +117,9 @@
       var x = { id: q.id || "q" + Math.random().toString(36).slice(2, 7), kysymys: q.kysymys.trim() };
       if (Object.keys(f).length) x.fakta = f;
       var jj = q.tyyppi === "pari" ? juustoLista(q) : [];
+      var pk = q.tyyppi === "purtava" ? juustoLista(q) : [];
       if (jj.length) { x.tyyppi = "pari"; x.juustot = jj; }
+      else if (pk.length) { x.tyyppi = "purtava"; x.juustot = pk; }
       else if (Object.keys(o).length) x.oikea = o;
       return x;
     });
@@ -132,7 +134,7 @@
       var f = q.fakta;
       if (typeof f === "string") f = { viini: f, alkoholiton: f };
       var x = { id: q.id, kysymys: q.kysymys || "", fakta: f || {}, oikea: q.oikea || {} };
-      if (q.tyyppi === "pari") { x.tyyppi = "pari"; x.juustot = juustoLista(q); x.juustotTeksti = x.juustot.join("\n"); }
+      if (q.tyyppi === "pari" || q.tyyppi === "purtava") { x.tyyppi = q.tyyppi; x.juustot = juustoLista(q); x.juustotTeksti = x.juustot.join("\n"); }
       return x;
     });
     d.lahjakortti = Object.assign({}, PERUS.lahjakortti, d.lahjakortti || {});
@@ -365,8 +367,11 @@
       (t.lopuksi || []).forEach(function (q) {
         var d = ((loppu.L || {})[q.id + "-" + l]) || {};
         if (!Object.keys(d).some(function (x) { return d[x] > 0; })) { var vk = vKysymys(q, l, ii); if (Object.keys(vk).length) { d = vk; lahdeVastaukset = true; } }
-        var jj = q.tyyppi === "pari" ? juustoLista(q) : [], rivit;
-        if (jj.length) {
+        var jj = q.tyyppi === "pari" ? juustoLista(q) : [], pk = q.tyyppi === "purtava" ? juustoLista(q) : [], rivit;
+        if (pk.length) {
+          rivit = pk.concat(["En osaa sanoa"]).map(function (nm, n) { return { nimi: nm, n: Math.max(0, d[n] || 0) }; });
+          if (!rivit[pk.length].n) rivit.pop();
+        } else if (jj.length) {
           rivit = [];
           ii.forEach(function (i, n) { jj.forEach(function (ju, k) { rivit.push({ nimi: nimi(i) + " + " + ju, n: Math.max(0, d[n * jj.length + k] || 0) }); }); });
           rivit = rivit.filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; });
@@ -478,11 +483,11 @@
 
     // Lopuksi
     var V = w.viinit.filter(function (x) { return !x.alkoholiton; }), Al = w.viinit.filter(function (x) { return x.alkoholiton; });
-    h += '<section class="h-osio"><h2 class="h-alaotsikko">Lopuksi-kysymykset</h2><p class="h-ohje">1–4 kysymystä kaikista lasien juomista. Vastausvaihtoehdot ovat osallistujan omat juomat ja lopussa En osaa sanoa. Parikysymyksessä osallistuja valitsee ensin viinin ja sitten sille juuston tai purtavan. Tähtien keskiarvot näytetään lopuksi automaattisesti.</p>' +
+    h += '<section class="h-osio"><h2 class="h-alaotsikko">Lopuksi-kysymykset</h2><p class="h-ohje">1–4 kysymystä kaikista lasien juomista. Vastausvaihtoehdot ovat osallistujan omat juomat ja lopussa En osaa sanoa. Parikysymyksessä osallistuja valitsee ensin viinin ja sitten sille juuston tai purtavan. Purtavakysymyksessä valitaan pelkkä purtava. Tähtien keskiarvot näytetään lopuksi automaattisesti.</p>' +
       w.lopuksi.map(function (q, i) {
-        var pari = q.tyyppi === "pari";
+        var purt = q.tyyppi === "purtava", pari = q.tyyppi === "pari" || purt;
         return '<div class="h-kysymys">' + kentta("lopuksi." + i + ".kysymys", "Kysymys " + (i + 1), q.kysymys) +
-          valinta("lopuksi." + i + ".tyyppi", "Vastaustapa", pari ? "pari" : "", [["", "Valitaan yksi lasi"], ["pari", "Viini + juusto/purtava -pari"]]) +
+          valinta("lopuksi." + i + ".tyyppi", "Vastaustapa", purt ? "purtava" : pari ? "pari" : "", [["", "Valitaan yksi lasi"], ["pari", "Viini + juusto/purtava -pari"], ["purtava", "Valitaan yksi purtava"]]) +
           (pari ? kentta("lopuksi." + i + ".juustotTeksti", "Juustot tai purtavat (yksi per rivi, 2–6)", q.juustotTeksti != null ? q.juustotTeksti : (q.juustot || []).join("\n"), "textarea") +
             (w.purtavat.length ? '<div class="h-rivi"><button class="h-pieni" data-act="pari-purtavat" data-i="' + i + '">Käytä setin purtavia</button></div>' : "") : "") +
           kentta("lopuksi." + i + ".fakta.viini", alkOn ? "Fakta vastauksen jälkeen · viinit" : "Fakta vastauksen jälkeen (valinnainen)", q.fakta.viini, "textarea") +
@@ -1029,7 +1034,7 @@
       aseta(p, /\.oikea\./.test(p) ? (v === "" ? null : +v) : v);
       if (/^lopuksi\.\d+\.tyyppi$/.test(p)) {
         var tq = muok.lopuksi[+p.split(".")[1]];
-        if (v === "pari") { tq.juustot = juustoLista(tq); tq.juustotTeksti = tq.juustot.join("\n"); } else delete tq.tyyppi;
+        if (v === "pari" || v === "purtava") { tq.juustot = juustoLista(tq); if (!tq.juustot.length) tq.juustot = purtavaNimet(); tq.juustotTeksti = tq.juustot.join("\n"); } else delete tq.tyyppi;
         rakenne(); return;
       }
       merkitse();

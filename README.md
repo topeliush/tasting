@@ -21,6 +21,7 @@ Tastingien sisältö ja kuvat ovat Firestoressa (`tastingit/{tunnus}`, `tastingi
 ## Sokkotasting ja loppukysymykset
 - Sokkotastingissa (`sokkotasting: true`) hallinnan Paljastus-valinta: **Pareittain** (oletus: 1+2, 3+4 … ja viimeisen lasin viereen jokainen valitsee suosikkinsa) tai **Jokaisen lasin jälkeen** (`sokkoTapa: "yksi"`: viini paljastuu heti, kun se on arvioitu). Jos valintaa ei ole tallennettu, enintään kolmen lasin setti paljastetaan lasi kerrallaan ja isompi pareittain.
 - Tavallisten loppukysymysten vaihtoehdoissa on lasien perässä aina **En osaa sanoa** (vastausindeksi = lasien määrä). Se ei voi olla suosituin. Viini + juusto -parikysymyksissä sitä ei ole.
+- Purtavakysymys (`tyyppi: "purtava"`, vaihtoehdot listassa `juustot`): valitaan yksi purtava ilman viiniä, lopussa En osaa sanoa.
 
 ## Julkaisu ja välimuisti
 - Selain voi pitää HTML-sivua välimuistissa noin 10 minuuttia. Siksi `index.html` ja `hallinta/index.html` tarkistavat avautuessaan (ja kun välilehti palaa näkyviin) tiedoston `versio.json`. Jos sen numero on suurempi kuin sivun `VT_VERSIO`, sivu latautuu uudelleen uudella osoitteella (`?_v=`). Kesken olevaa hallinnan muokkausta tai kirjoitusta ei keskeytetä.
