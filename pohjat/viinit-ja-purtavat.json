@@ -14,18 +14,18 @@
   "myontaja": "Il Top Oy"
  },
  "aromit": [
-  "Sitrus",
-  "Omena ja päärynä",
-  "Persikka ja aprikoosi",
-  "Punaiset marjat",
   "Kirsikka",
-  "Tummat marjat ja luumu",
+  "Mansikka ja vadelma",
+  "Karhunvatukka",
+  "Mustikka",
+  "Luumu",
+  "Hillo",
   "Kukat",
   "Yrtit",
   "Pippuri ja mausteet",
   "Vanilja ja tammi",
-  "Maa ja sieni",
-  "Mineraalisuus ja kivi"
+  "Suklaa ja kahvi",
+  "Maa ja sieni"
  ],
  "lopuksi": [
   {
@@ -49,9 +49,19 @@
  "sokkotasting": false,
  "viinit": [
   {
-   "nimi": "Viini 1",
-   "lyhyt": "Viini 1",
-   "juontajalle": "Luonnos: viini valitsematta.",
+   "nimi": "JP. Chenet Merlot 8 %",
+   "lyhyt": "JP. Chenet Merlot",
+   "tyyppi": "punainen",
+   "tyyppiNimi": "Merlot 8 %",
+   "tuottaja": "Les Grands Chais de France",
+   "maa": "Ranska",
+   "rypaleet": "Merlot",
+   "tarina": "JP. Chenetin tunnistaa pullosta: kaula on vinossa ja vartalo pyöreä. Muodon keksi vuonna 1984 Joseph Helfrich, viinitalo Les Grands Chais de Francen perustaja, ja pullo sai nimekseen Joséphine. Se oli niin omituinen, että sille piti rakentaa oma tuotantolinja. Tässä versiossa on toinenkin juju. Viini on ensin tehty tavalliseen tapaan ja vasta sitten siitä on poistettu osa alkoholista. Siksi pullo mahtuu 8 prosentin rajaan ja sitä saa myydä Suomessa ruokakaupassa.",
+   "maistele": "Karhunvatukkaa, mustikkaa ja kypsää luumua, hillomaista pehmeyttä ja hento yrttisyys. Tunnustele, miltä 8 prosenttia tuntuu suussa: onko viini kevyempi kuin punaviini yleensä?",
+   "ruoaksi": "Grilliruoka, porsas, makkara, pizza, pataruoat, juustot",
+   "sokko": false,
+   "paljastussana": "",
+   "juontajalle": "Virallinen nimitys on Punaviini, alkoholi poistettu osittain (Kespro). Kyse ei siis ole aikaisin korjatusta kevyestä viinistä. Vertailukohta: saman talon tavallinen Merlot 2021 oli 13,5 % (Wine-Searcher). Sokeri 20 g/l (Kespro, 0,75 l) ja hapot 5,0 g/l (Kespro, 1,5 l pakkaus). Ainesosissa on sakkaroosia ja tiivistettyä rypälemehua. Kysy: maistuuko makeus, ja huomaisiko alhaisen alkoholin, jos sitä ei lukisi pullossa? Vinkki purtaviin: suolainen juusto ja salami tasapainottavat viinin makeutta, joten kysy, kenen kanssa hillomaisuus tuntuu vähiten. Lähteet eroavat tanniinista: Alkon mukaan keskitanniininen (2/4), Keskon mukaan kevyt. Aluetta tai vuosikertaa etuetiketissä ei ole, vain Ranska. Nimitarina talon omilta sivuilta: merkki oli aluksi J.P. Chanel, Helfrichin läheisimmän työtoverin Jean-Paul Chanelin mukaan. Vuoden Viinit 2026: kunniamaininta ruokakaupan punaviinien sarjassa. Hinta Alkossa 9,29 €. Tarjoilu: maahantuoja sanoo tuotesivulla 16–18 °C, mainosartikkelissa hieman viilennettynä.",
    "kuvat": []
   }
  ],

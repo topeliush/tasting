@@ -456,7 +456,7 @@
         '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.vainEta"' + (w.lahjakortti.vainEta ? " checked" : "") + "> Lahjakortti käy vain etätastingiin</label>" +
         (w.lahjakortti.vainEta ? '<p class="h-ohje" style="margin:0">Osallistujat näkevät, että lahja on alennus etätastingista (juontaja etäyhteydellä, missä ikinä viinihetken haluattekin pitää). Koodissa on tunnus ETA, esim. VT' + esc(w.lahjakortti.arvo) + "-ETA-" + esc(String(w.lahjakortti.tunnus || "TASTING").toUpperCase()) + "-AB12.</p>" : "") : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
-      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja purtava-parikysymyksen, jos niitä ei setissä vielä ole. Muita kysymyksiäsi se ei muuta.</span></div>' +
+      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae viinit, kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja purtava-parikysymyksen, jos niitä ei setissä vielä ole. Täyttää myös tyhjät viiniluonnokset (Viini 1, Viini 2 …). Muita kysymyksiäsi se ei muuta.</span></div>' +
       "</div></section>";
 
     // Aromit
@@ -815,8 +815,18 @@
           muok.lopuksi.splice(Math.min(k, muok.lopuksi.length), 0, uusi);
           q++;
         });
-        if (n || q) muutettu = true;
-        return { purtavat: n, kysymykset: q };
+        // Tyhjä viiniluonnos (nimi "Viini 1" eikä tuottajaa) täytetään pohjan samalla paikalla olevalla viinillä.
+        var j = 0;
+        function luonnos(w) { return !!w && /^viini \d+$/i.test(String(w.nimi || "").trim()) && !w.tuottaja; }
+        (Array.isArray(d.viinit) ? d.viinit : []).forEach(function (w, k) {
+          if (!w || !w.nimi || luonnos(w) || !luonnos(muok.viinit[k])) return;
+          var omat = (muok.viinit[k].kuvat || []).slice();
+          muok.viinit[k] = kopio(w);
+          muok.viinit[k].kuvat = omat.concat(w.kuvat || []).slice(0, MAX_KUVAT);
+          j++;
+        });
+        if (n || q || j) muutettu = true;
+        return { purtavat: n, kysymykset: q, viinit: j };
       });
   }
 
@@ -898,15 +908,16 @@
       case "pohja-kuvat":
         t.disabled = true;
         ilmoita("Haetaan kuvia…");
-        var uudet = { purtavat: 0, kysymykset: 0 };
+        var uudet = { purtavat: 0, kysymykset: 0, viinit: 0 };
         haePohjanPurtavat().catch(function () { return uudet; }).then(function (r) { uudet = r; return haeAiemmatKuvat(); }).then(function (lisatty) {
           var osat = [];
+          if (uudet.viinit) osat.push(uudet.viinit + (uudet.viinit === 1 ? " viini" : " viiniä"));
           if (lisatty) osat.push(lisatty + " kuvaa");
           if (uudet.purtavat) osat.push(uudet.purtavat + (uudet.purtavat === 1 ? " purtava" : " purtavaa"));
           if (uudet.kysymykset) osat.push(uudet.kysymykset + (uudet.kysymykset === 1 ? " kysymys" : " kysymystä"));
           if (osat.length) { rakenne(); ilmoita(osat.join(", ") + " lisätty. Muista tallentaa."); }
           else { t.disabled = false; ilmoita("Ei uutta lisättävää."); }
-        }, function () { t.disabled = false; if (uudet.purtavat || uudet.kysymykset) rakenne(); ilmoita("Kuvien haku epäonnistui."); });
+        }, function () { t.disabled = false; if (uudet.purtavat || uudet.kysymykset || uudet.viinit) rakenne(); ilmoita("Kuvien haku epäonnistui."); });
         break;
       case "takaisin":
         if (muutettu && !window.confirm("Sinulla on tallentamattomia muutoksia. Poistutaanko silti?")) { e.preventDefault(); return; }
