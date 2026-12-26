@@ -456,7 +456,7 @@
         '<label class="h-valinta"><input type="checkbox" data-p="lahjakortti.vainEta"' + (w.lahjakortti.vainEta ? " checked" : "") + "> Lahjakortti käy vain etätastingiin</label>" +
         (w.lahjakortti.vainEta ? '<p class="h-ohje" style="margin:0">Osallistujat näkevät, että lahja on alennus etätastingista (juontaja etäyhteydellä, missä ikinä viinihetken haluattekin pitää). Koodissa on tunnus ETA, esim. VT' + esc(w.lahjakortti.arvo) + "-ETA-" + esc(String(w.lahjakortti.tunnus || "TASTING").toUpperCase()) + "-AB12.</p>" : "") : "") +
       kentta("googleArvioLinkki", "Google-arvion linkki", w.googleArvioLinkki || "") +
-      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae viinit, kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja purtava-parikysymyksen, jos niitä ei setissä vielä ole. Täyttää myös tyhjät viiniluonnokset (Viini 1, Viini 2 …). Muita kysymyksiäsi se ei muuta.</span></div>' +
+      '<div class="h-rivi"><button class="h-pieni" data-act="pohja-kuvat">Hae viinit, kuvat, purtavat ja kysymykset valmiista setistä</button><span class="h-ohje" style="margin:0">Lisää samoille viineille Clauden kartat ja aiemmissa seteissä lisätyt kuvat sekä Clauden valmistelemat purtavat ja purtava-parikysymyksen, jos niitä ei setissä vielä ole. Täyttää myös tyhjät viinit. Muita kysymyksiäsi se ei muuta.</span></div>' +
       "</div></section>";
 
     // Aromit
@@ -467,7 +467,9 @@
 
     // Juomat
     var nV = 0, nA = 0;
-    h += '<section class="h-osio"><h2 class="h-alaotsikko">Juomat</h2><p class="h-ohje">Järjestys on maistelujärjestys. Jos mukana on alkoholittomia, lasit parittuvat järjestyksessä: 1. viini ja 1. alkoholiton ovat lasi 1, ja niin edelleen.</p><div>' +
+    h += '<section class="h-osio"><h2 class="h-alaotsikko">Juomat</h2><p class="h-ohje">Järjestys on maistelujärjestys. Jos mukana on alkoholittomia, lasit parittuvat järjestyksessä: 1. viini ja 1. alkoholiton ovat lasi 1, ja niin edelleen.</p>' +
+      (pohjat.some(function (p) { return p && p.id === muokId; }) && (!w.viinit.length || w.viinit.some(luonnos)) ?
+        '<button class="vt-painike vt-painike--leveä" data-act="pohja-kuvat" style="margin-bottom:var(--vali-3)">Täytä tyhjät viinit valmiista setistä</button>' : "") + '<div>' +
       w.viinit.map(function (v, i) {
         var nro = v.alkoholiton ? ++nA : ++nV;
         return juomaLomake(v, i, nro);
@@ -791,6 +793,8 @@
   }
 
   function purtavaNimet() { return (muok.purtavat || []).map(function (p) { return String(p.nimi || "").trim(); }).filter(Boolean).slice(0, 6); }
+  // Luonnos: juomalla ei ole nimeä (tai nimi on "Viini 1") eikä tuottajaa tai tarinaa.
+  function luonnos(w) { return !!w && /^(viini \d+)?$/i.test(String(w.nimi || "").trim()) && !w.tuottaja && !w.tarina; }
   // Tämän setin oman pohjan (pohjat/<tunnus>.json) purtavat, joita setissä ei vielä ole. Sama purtava tunnistetaan nimestä.
   function haePohjanPurtavat() {
     return fetch("/pohjat/" + encodeURIComponent(muokId) + ".json", { cache: "no-store" })
@@ -815,9 +819,9 @@
           muok.lopuksi.splice(Math.min(k, muok.lopuksi.length), 0, uusi);
           q++;
         });
-        // Tyhjä viiniluonnos (nimi "Viini 1" eikä tuottajaa) täytetään pohjan samalla paikalla olevalla viinillä.
+        // Tyhjä viiniluonnos täytetään pohjan samalla paikalla olevalla viinillä. Jos setissä ei ole yhtään juomaa, pohjan juomat lisätään.
         var j = 0;
-        function luonnos(w) { return !!w && /^viini \d+$/i.test(String(w.nimi || "").trim()) && !w.tuottaja; }
+        if (!muok.viinit.length) muok.viinit = (Array.isArray(d.viinit) ? d.viinit : []).filter(function (w) { return w && !luonnos(w); }).map(function () { return { nimi: "", kuvat: [] }; });
         (Array.isArray(d.viinit) ? d.viinit : []).forEach(function (w, k) {
           if (!w || !w.nimi || luonnos(w) || !luonnos(muok.viinit[k])) return;
           var omat = (muok.viinit[k].kuvat || []).slice();
